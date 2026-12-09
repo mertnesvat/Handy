@@ -12,7 +12,9 @@
     "autoLanguage": "自動",
     "otherLanguages": "其他語言",
     "startMeeting": "開始會議錄音",
-    "stopMeeting": "停止會議錄音"
+    "stopMeeting": "停止會議錄音",
+    "startFriendsCall": "開始錄製好友通話",
+    "stopFriendsCall": "停止錄製好友通話"
   },
   "sidebar": {
     "general": "一般",
@@ -722,7 +724,9 @@
       "dropTitle": "拖放到此處進行轉錄",
       "dropDescription": "它會出現在歷史記錄中。",
       "meeting": "會議",
-      "meetingReport": "教練報告"
+      "meetingReport": "教練報告",
+      "friendsCall": "好友通話",
+      "callRecap": "通話回顧"
     },
     "debug": {
       "title": "偵錯",

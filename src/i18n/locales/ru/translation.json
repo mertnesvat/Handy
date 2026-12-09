@@ -12,7 +12,9 @@
     "autoLanguage": "Авто",
     "otherLanguages": "Другие языки",
     "startMeeting": "Начать запись встречи",
-    "stopMeeting": "Остановить запись встречи"
+    "stopMeeting": "Остановить запись встречи",
+    "startFriendsCall": "Начать запись звонка с друзьями",
+    "stopFriendsCall": "Остановить запись звонка с друзьями"
   },
   "sidebar": {
     "general": "Общие",
@@ -722,7 +724,9 @@
       "dropTitle": "Отпустите, чтобы расшифровать",
       "dropDescription": "Он появится в истории.",
       "meeting": "Встреча",
-      "meetingReport": "Отчёт коуча"
+      "meetingReport": "Отчёт коуча",
+      "friendsCall": "Звонок с друзьями",
+      "callRecap": "Итоги звонка"
     },
     "debug": {
       "title": "Отлаживать",

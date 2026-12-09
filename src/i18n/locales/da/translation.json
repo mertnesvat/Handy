@@ -12,7 +12,9 @@
     "autoLanguage": "Automatisk",
     "otherLanguages": "Andre sprog",
     "startMeeting": "Start optagelse af møde",
-    "stopMeeting": "Stop optagelse af møde"
+    "stopMeeting": "Stop optagelse af møde",
+    "startFriendsCall": "Start optagelse af venneopkald",
+    "stopFriendsCall": "Stop optagelse af venneopkald"
   },
   "sidebar": {
     "general": "Generelt",
@@ -722,7 +724,9 @@
       "dropTitle": "Slip for at transskribere",
       "dropDescription": "Den vises i historikken.",
       "meeting": "Møde",
-      "meetingReport": "Coachrapport"
+      "meetingReport": "Coachrapport",
+      "friendsCall": "Venneopkald",
+      "callRecap": "Opkaldsresumé"
     },
     "debug": {
       "title": "Fejlfinding",

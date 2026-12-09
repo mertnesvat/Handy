@@ -12,7 +12,9 @@
     "autoLanguage": "אוטומטי",
     "otherLanguages": "שפות אחרות",
     "startMeeting": "התחל הקלטת פגישה",
-    "stopMeeting": "עצור הקלטת פגישה"
+    "stopMeeting": "עצור הקלטת פגישה",
+    "startFriendsCall": "התחל הקלטת שיחה עם חברים",
+    "stopFriendsCall": "עצור הקלטת שיחה עם חברים"
   },
   "sidebar": {
     "general": "כללי",
@@ -722,7 +724,9 @@
       "dropTitle": "שחררו כדי לתמלל",
       "dropDescription": "הוא יופיע בהיסטוריה.",
       "meeting": "פגישה",
-      "meetingReport": "דוח המאמן"
+      "meetingReport": "דוח המאמן",
+      "friendsCall": "שיחה עם חברים",
+      "callRecap": "סיכום השיחה"
     },
     "debug": {
       "title": "ניפוי שגיאות",

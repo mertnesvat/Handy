@@ -12,7 +12,9 @@
     "autoLanguage": "Tự động",
     "otherLanguages": "Ngôn ngữ khác",
     "startMeeting": "Bắt đầu ghi âm cuộc họp",
-    "stopMeeting": "Dừng ghi âm cuộc họp"
+    "stopMeeting": "Dừng ghi âm cuộc họp",
+    "startFriendsCall": "Bắt đầu ghi âm cuộc gọi với bạn bè",
+    "stopFriendsCall": "Dừng ghi âm cuộc gọi với bạn bè"
   },
   "sidebar": {
     "general": "Chung",
@@ -722,7 +724,9 @@
       "dropTitle": "Thả để chép lời",
       "dropDescription": "Nó sẽ xuất hiện trong Lịch sử.",
       "meeting": "Cuộc họp",
-      "meetingReport": "Báo cáo của huấn luyện viên"
+      "meetingReport": "Báo cáo của huấn luyện viên",
+      "friendsCall": "Cuộc gọi với bạn bè",
+      "callRecap": "Tóm tắt cuộc gọi"
     },
     "debug": {
       "title": "Gỡ lỗi",

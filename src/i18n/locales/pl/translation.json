@@ -12,7 +12,9 @@
     "autoLanguage": "Automatycznie",
     "otherLanguages": "Inne języki",
     "startMeeting": "Rozpocznij nagrywanie spotkania",
-    "stopMeeting": "Zatrzymaj nagrywanie spotkania"
+    "stopMeeting": "Zatrzymaj nagrywanie spotkania",
+    "startFriendsCall": "Rozpocznij nagrywanie rozmowy ze znajomymi",
+    "stopFriendsCall": "Zatrzymaj nagrywanie rozmowy ze znajomymi"
   },
   "sidebar": {
     "general": "Ogólne",
@@ -722,7 +724,9 @@
       "dropTitle": "Upuść, aby transkrybować",
       "dropDescription": "Pojawi się w historii.",
       "meeting": "Spotkanie",
-      "meetingReport": "Raport coacha"
+      "meetingReport": "Raport coacha",
+      "friendsCall": "Rozmowa ze znajomymi",
+      "callRecap": "Podsumowanie rozmowy"
     },
     "debug": {
       "title": "Debugowanie",

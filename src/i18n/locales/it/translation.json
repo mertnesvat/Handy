@@ -12,7 +12,9 @@
     "autoLanguage": "Automatico",
     "otherLanguages": "Altre lingue",
     "startMeeting": "Avvia registrazione riunione",
-    "stopMeeting": "Interrompi registrazione riunione"
+    "stopMeeting": "Interrompi registrazione riunione",
+    "startFriendsCall": "Avvia registrazione chiamata con amici",
+    "stopFriendsCall": "Interrompi registrazione chiamata con amici"
   },
   "sidebar": {
     "general": "Generale",
@@ -722,7 +724,9 @@
       "dropTitle": "Rilascia per trascrivere",
       "dropDescription": "Comparirà nella cronologia.",
       "meeting": "Riunione",
-      "meetingReport": "Report del coach"
+      "meetingReport": "Report del coach",
+      "friendsCall": "Chiamata con amici",
+      "callRecap": "Riepilogo della chiamata"
     },
     "debug": {
       "title": "Debug",

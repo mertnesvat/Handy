@@ -1464,7 +1464,11 @@ export type SessionKind =
 /**
  * A meeting, analyzed by the speaking coach.
  */
-"meeting"
+"meeting" | 
+/**
+ * A call with friends on speaker, recapped for fun.
+ */
+"friends_call"
 /**
  * How the transcribe shortcut's key events drive a recording.
  */

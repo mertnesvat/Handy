@@ -20,7 +20,7 @@
 //! a hidden tray relies on tray-icon recreating it from the last applied
 //! icon/menu/tooltip, so those must only ever be set through the applier.
 
-use crate::managers::history::{HistoryEntry, HistoryManager};
+use crate::managers::history::{HistoryEntry, HistoryManager, SessionKind};
 use crate::managers::model::{ModelInfo, ModelManager};
 use crate::managers::transcription::TranscriptionManager;
 use crate::notices::{self, NoticeCode};
@@ -57,8 +57,8 @@ impl TrayIconState {
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct MenuInputs {
     busy: bool,
-    /// The recording is a meeting, which the menu offers to stop.
-    meeting_recording: bool,
+    /// The recording is a tray session, which the menu offers to stop.
+    session_recording: Option<SessionKind>,
     /// A background transcription holds the model, so it can't be switched
     /// or unloaded.
     models_locked: bool,
@@ -387,7 +387,7 @@ fn compute_desired(app: &AppHandle, icon_state: TrayIconState) -> TrayDesired {
         icon_path: get_icon_path(theme, icon_state, badge),
         menu: MenuInputs {
             busy: icon_state.is_busy(),
-            meeting_recording: crate::meeting::is_recording(),
+            session_recording: crate::session::recording(),
             models_locked,
             secure_input,
             notice: notice.map(|notice| notice.code),
@@ -700,6 +700,13 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
         true,
         None::<&str>,
     )?;
+    let start_friends_call_i = MenuItem::with_id(
+        app,
+        "start_friends_call",
+        &strings.start_friends_call,
+        true,
+        None::<&str>,
+    )?;
     let separator = || PredefinedMenuItem::separator(app);
 
     let menu = if inputs.busy {
@@ -719,18 +726,16 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &quit_i,
             ],
         )?;
-        if inputs.meeting_recording {
-            let stop_meeting_i = MenuItem::with_id(
-                app,
-                "stop_meeting",
-                &strings.stop_meeting,
-                true,
-                None::<&str>,
-            )?;
-            // One misclick on Cancel would throw the meeting away, so it
-            // gives way to Stop; a meeting is discarded by deleting it.
+        if let Some(kind) = inputs.session_recording {
+            let (id, label) = match kind {
+                SessionKind::Meeting => ("stop_meeting", &strings.stop_meeting),
+                SessionKind::FriendsCall => ("stop_friends_call", &strings.stop_friends_call),
+            };
+            let stop_i = MenuItem::with_id(app, id, label, true, None::<&str>)?;
+            // One misclick on Cancel would throw the session away, so it
+            // gives way to Stop; a session is discarded by deleting it.
             menu.remove(&cancel_i)?;
-            menu.insert(&stop_meeting_i, 2)?;
+            menu.insert(&stop_i, 2)?;
         }
         menu
     } else {
@@ -765,6 +770,7 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &version_i,
                 &separator()?,
                 &start_meeting_i,
+                &start_friends_call_i,
                 &separator()?,
                 &copy_last_transcript_i,
                 &separator()?,
@@ -777,10 +783,10 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &quit_i,
             ],
         )?;
-        // Right below the model submenu: version, separator, meeting,
-        // separator, copy, separator, model.
+        // Right below the model submenu: version, separator, meeting, friends
+        // call, separator, copy, separator, model.
         if let Some(language) = &inputs.language {
-            menu.insert(&language_submenu(app, &strings, language)?, 7)?;
+            menu.insert(&language_submenu(app, &strings, language)?, 8)?;
         }
         menu
     };
@@ -963,7 +969,7 @@ mod tests {
         get_icon_path, language_menu, last_transcript_text, load_tray_icon, AppTheme, MenuInputs,
         TrayDesired, TrayIconState,
     };
-    use crate::managers::history::HistoryEntry;
+    use crate::managers::history::{HistoryEntry, SessionKind};
     use crate::managers::model::{ModelInfo, ModelSource};
     use crate::settings::{get_default_settings, AppSettings};
 
@@ -1078,7 +1084,7 @@ mod tests {
     fn inputs(busy: bool) -> MenuInputs {
         MenuInputs {
             busy,
-            meeting_recording: false,
+            session_recording: None,
             models_locked: false,
             secure_input: false,
             notice: None,
@@ -1156,9 +1162,22 @@ mod tests {
     #[test]
     fn meeting_menu_differs_from_dictation_menu() {
         let meeting = MenuInputs {
-            meeting_recording: true,
+            session_recording: Some(SessionKind::Meeting),
             ..inputs(true)
         };
         assert_ne!(meeting, inputs(true));
+    }
+
+    #[test]
+    fn friends_call_menu_differs_from_meeting_menu() {
+        let meeting = MenuInputs {
+            session_recording: Some(SessionKind::Meeting),
+            ..inputs(true)
+        };
+        let call = MenuInputs {
+            session_recording: Some(SessionKind::FriendsCall),
+            ..inputs(true)
+        };
+        assert_ne!(meeting, call);
     }
 }

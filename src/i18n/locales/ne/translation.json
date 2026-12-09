@@ -12,7 +12,9 @@
     "autoLanguage": "स्वतः",
     "otherLanguages": "अन्य भाषाहरू",
     "startMeeting": "बैठक रेकर्डिङ सुरु गर्नुहोस्",
-    "stopMeeting": "बैठक रेकर्डिङ रोक्नुहोस्"
+    "stopMeeting": "बैठक रेकर्डिङ रोक्नुहोस्",
+    "startFriendsCall": "साथीहरूसँगको कल रेकर्डिङ सुरु गर्नुहोस्",
+    "stopFriendsCall": "साथीहरूसँगको कल रेकर्डिङ रोक्नुहोस्"
   },
   "sidebar": {
     "general": "सामान्य",
@@ -722,7 +724,9 @@
       "dropTitle": "ट्रान्सक्राइब गर्न छोड्नुहोस्",
       "dropDescription": "यो इतिहासमा देखिनेछ।",
       "meeting": "बैठक",
-      "meetingReport": "कोच रिपोर्ट"
+      "meetingReport": "कोच रिपोर्ट",
+      "friendsCall": "साथीहरूसँगको कल",
+      "callRecap": "कलको सारांश"
     },
     "debug": {
       "title": "डिबग",

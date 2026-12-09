@@ -12,7 +12,9 @@
     "autoLanguage": "Automatique",
     "otherLanguages": "Autres langues",
     "startMeeting": "Démarrer l'enregistrement de la réunion",
-    "stopMeeting": "Arrêter l'enregistrement de la réunion"
+    "stopMeeting": "Arrêter l'enregistrement de la réunion",
+    "startFriendsCall": "Démarrer l'enregistrement de l'appel entre amis",
+    "stopFriendsCall": "Arrêter l'enregistrement de l'appel entre amis"
   },
   "sidebar": {
     "general": "Général",
@@ -722,7 +724,9 @@
       "dropTitle": "Déposez pour transcrire",
       "dropDescription": "Il apparaîtra dans l'historique.",
       "meeting": "Réunion",
-      "meetingReport": "Rapport du coach"
+      "meetingReport": "Rapport du coach",
+      "friendsCall": "Appel entre amis",
+      "callRecap": "Résumé de l'appel"
     },
     "debug": {
       "title": "Débogage",

@@ -12,7 +12,9 @@
     "autoLanguage": "Automático",
     "otherLanguages": "Otros idiomas",
     "startMeeting": "Iniciar grabación de reunión",
-    "stopMeeting": "Detener grabación de reunión"
+    "stopMeeting": "Detener grabación de reunión",
+    "startFriendsCall": "Iniciar grabación de llamada con amigos",
+    "stopFriendsCall": "Detener grabación de llamada con amigos"
   },
   "sidebar": {
     "general": "General",
@@ -722,7 +724,9 @@
       "dropTitle": "Suelta para transcribir",
       "dropDescription": "Aparecerá en el historial.",
       "meeting": "Reunión",
-      "meetingReport": "Informe del coach"
+      "meetingReport": "Informe del coach",
+      "friendsCall": "Llamada con amigos",
+      "callRecap": "Resumen de la llamada"
     },
     "debug": {
       "title": "Depuración",

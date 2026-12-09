@@ -12,7 +12,9 @@
     "autoLanguage": "Авто",
     "otherLanguages": "Інші мови",
     "startMeeting": "Почати запис зустрічі",
-    "stopMeeting": "Зупинити запис зустрічі"
+    "stopMeeting": "Зупинити запис зустрічі",
+    "startFriendsCall": "Почати запис дзвінка з друзями",
+    "stopFriendsCall": "Зупинити запис дзвінка з друзями"
   },
   "sidebar": {
     "general": "Загальні",
@@ -722,7 +724,9 @@
       "dropTitle": "Відпустіть, щоб розшифрувати",
       "dropDescription": "Він з'явиться в історії.",
       "meeting": "Зустріч",
-      "meetingReport": "Звіт коуча"
+      "meetingReport": "Звіт коуча",
+      "friendsCall": "Дзвінок із друзями",
+      "callRecap": "Підсумок дзвінка"
     },
     "debug": {
       "title": "Дебаг",

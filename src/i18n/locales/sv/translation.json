@@ -12,7 +12,9 @@
     "autoLanguage": "Automatiskt",
     "otherLanguages": "Andra språk",
     "startMeeting": "Starta mötesinspelning",
-    "stopMeeting": "Stoppa mötesinspelning"
+    "stopMeeting": "Stoppa mötesinspelning",
+    "startFriendsCall": "Starta inspelning av vänsamtal",
+    "stopFriendsCall": "Stoppa inspelning av vänsamtal"
   },
   "sidebar": {
     "general": "Allmänt",
@@ -722,7 +724,9 @@
       "dropTitle": "Släpp för att transkribera",
       "dropDescription": "Den visas i historiken.",
       "meeting": "Möte",
-      "meetingReport": "Coachrapport"
+      "meetingReport": "Coachrapport",
+      "friendsCall": "Samtal med vänner",
+      "callRecap": "Sammanfattning av samtalet"
     },
     "debug": {
       "title": "Felsökning",

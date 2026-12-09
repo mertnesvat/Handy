@@ -12,7 +12,9 @@
     "autoLanguage": "Automatikus",
     "otherLanguages": "További nyelvek",
     "startMeeting": "Megbeszélés felvételének indítása",
-    "stopMeeting": "Megbeszélés felvételének leállítása"
+    "stopMeeting": "Megbeszélés felvételének leállítása",
+    "startFriendsCall": "Baráti hívás felvételének indítása",
+    "stopFriendsCall": "Baráti hívás felvételének leállítása"
   },
   "sidebar": {
     "general": "Általános",
@@ -722,7 +724,9 @@
       "dropTitle": "Engedd el az átíráshoz",
       "dropDescription": "Megjelenik az Előzményekben.",
       "meeting": "Megbeszélés",
-      "meetingReport": "Coach-jelentés"
+      "meetingReport": "Coach-jelentés",
+      "friendsCall": "Baráti hívás",
+      "callRecap": "Hívás összefoglalója"
     },
     "debug": {
       "title": "Hibakeresés",

@@ -12,7 +12,9 @@
     "autoLanguage": "Automaticky",
     "otherLanguages": "Další jazyky",
     "startMeeting": "Spustit nahrávání schůzky",
-    "stopMeeting": "Zastavit nahrávání schůzky"
+    "stopMeeting": "Zastavit nahrávání schůzky",
+    "startFriendsCall": "Spustit nahrávání hovoru s přáteli",
+    "stopFriendsCall": "Zastavit nahrávání hovoru s přáteli"
   },
   "sidebar": {
     "general": "Obecné",
@@ -722,7 +724,9 @@
       "dropTitle": "Pusťte pro přepis",
       "dropDescription": "Zobrazí se v historii.",
       "meeting": "Schůzka",
-      "meetingReport": "Zpráva kouče"
+      "meetingReport": "Zpráva kouče",
+      "friendsCall": "Hovor s přáteli",
+      "callRecap": "Shrnutí hovoru"
     },
     "debug": {
       "title": "Ladění",

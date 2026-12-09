@@ -12,7 +12,9 @@
     "autoLanguage": "Automatisch",
     "otherLanguages": "Andere talen",
     "startMeeting": "Vergaderopname starten",
-    "stopMeeting": "Vergaderopname stoppen"
+    "stopMeeting": "Vergaderopname stoppen",
+    "startFriendsCall": "Opname vriendengesprek starten",
+    "stopFriendsCall": "Opname vriendengesprek stoppen"
   },
   "sidebar": {
     "general": "Algemeen",
@@ -722,7 +724,9 @@
       "dropTitle": "Loslaten om te transcriberen",
       "dropDescription": "Het verschijnt in de geschiedenis.",
       "meeting": "Vergadering",
-      "meetingReport": "Coachrapport"
+      "meetingReport": "Coachrapport",
+      "friendsCall": "Gesprek met vrienden",
+      "callRecap": "Samenvatting van het gesprek"
     },
     "debug": {
       "title": "Probleemoplossing",

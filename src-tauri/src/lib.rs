@@ -16,7 +16,6 @@ mod language_detection;
 mod languages;
 mod llm_client;
 mod managers;
-mod meeting;
 mod memory;
 mod notices;
 mod overlay;
@@ -25,6 +24,7 @@ pub mod portable;
 #[cfg(target_os = "linux")]
 mod primary_selection;
 mod secure_input;
+mod session;
 mod settings;
 mod shortcut;
 mod signal_handle;
@@ -312,6 +312,9 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             // The coordinator toggles it, like a dictation shortcut.
             "start_meeting" | "stop_meeting" => {
                 signal_handle::send_transcription_input(app, "meeting", "tray");
+            }
+            "start_friends_call" | "stop_friends_call" => {
+                signal_handle::send_transcription_input(app, "friends_call", "tray");
             }
             "unload_model" => {
                 let transcription_manager = app.state::<Arc<TranscriptionManager>>();

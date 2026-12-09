@@ -326,10 +326,10 @@ impl TranscriptionJobManager {
             cancelled,
             percent: Cell::new(0),
         };
-        let meeting = entry.session == Some(SessionKind::Meeting);
         // The coach needs the "um"s the setting would remove.
+        let keep_filler_words = entry.session == Some(SessionKind::Meeting);
         let Some(Transcription { text, language }) =
-            tm.transcribe_in_chunks(samples, &control, meeting)?
+            tm.transcribe_in_chunks(samples, &control, keep_filler_words)?
         else {
             return Ok(JobEnd::Cancelled);
         };
@@ -340,30 +340,35 @@ impl TranscriptionJobManager {
             return Ok(JobEnd::Cancelled);
         }
 
-        // A meeting gets the coach's report where a dictation gets its
+        // A tray session gets its report where a dictation gets its
         // post-processed text.
-        let (post_processed_text, post_process_prompt, post_process_error) = if meeting {
-            let result =
-                tauri::async_runtime::block_on(crate::meeting::analyze(&self.app, entry.id, &text));
-            if let Err(detail) = &result {
-                warn!("Meeting analysis for entry {} failed: {}", entry.id, detail);
-            }
-            let (report, error) =
-                crate::meeting::report_or_previous(result, entry.post_processed_text.clone());
-            (report, None, error)
-        } else {
-            let processed = tauri::async_runtime::block_on(process_transcription_output(
-                &self.app,
-                &text,
-                entry.post_process_requested,
-            ));
-            let error = processed.post_process_failed.then(String::new);
-            (
-                processed.post_processed_text,
-                processed.post_process_prompt,
-                error,
-            )
-        };
+        let (post_processed_text, post_process_prompt, post_process_error) =
+            if let Some(kind) = entry.session {
+                let result = tauri::async_runtime::block_on(crate::session::analyze(
+                    &self.app, kind, entry.id, &text,
+                ));
+                if let Err(detail) = &result {
+                    warn!(
+                        "{kind:?} analysis for entry {} failed: {}",
+                        entry.id, detail
+                    );
+                }
+                let (report, error) =
+                    crate::session::report_or_previous(result, entry.post_processed_text.clone());
+                (report, None, error)
+            } else {
+                let processed = tauri::async_runtime::block_on(process_transcription_output(
+                    &self.app,
+                    &text,
+                    entry.post_process_requested,
+                ));
+                let error = processed.post_process_failed.then(String::new);
+                (
+                    processed.post_processed_text,
+                    processed.post_process_prompt,
+                    error,
+                )
+            };
         // Post-processing can take a while; a cancel during it still wins.
         if cancelled.load(Ordering::Acquire) {
             return Ok(JobEnd::Cancelled);

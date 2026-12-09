@@ -12,7 +12,9 @@
     "autoLanguage": "อัตโนมัติ",
     "otherLanguages": "ภาษาอื่น",
     "startMeeting": "เริ่มบันทึกการประชุม",
-    "stopMeeting": "หยุดบันทึกการประชุม"
+    "stopMeeting": "หยุดบันทึกการประชุม",
+    "startFriendsCall": "เริ่มบันทึกการโทรกับเพื่อน",
+    "stopFriendsCall": "หยุดบันทึกการโทรกับเพื่อน"
   },
   "sidebar": {
     "general": "ทั่วไป",
@@ -722,7 +724,9 @@
       "dropTitle": "วางเพื่อถอดเสียง",
       "dropDescription": "รายการจะแสดงในประวัติ",
       "meeting": "การประชุม",
-      "meetingReport": "รายงานจากโค้ช"
+      "meetingReport": "รายงานจากโค้ช",
+      "friendsCall": "การโทรกับเพื่อน",
+      "callRecap": "สรุปการโทร"
     },
     "debug": {
       "title": "ดีบัก",

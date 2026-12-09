@@ -12,7 +12,9 @@
     "autoLanguage": "Automàtica",
     "otherLanguages": "Altres llengües",
     "startMeeting": "Inicia l'enregistrament de la reunió",
-    "stopMeeting": "Atura l'enregistrament de la reunió"
+    "stopMeeting": "Atura l'enregistrament de la reunió",
+    "startFriendsCall": "Inicia l'enregistrament de la trucada amb amics",
+    "stopFriendsCall": "Atura l'enregistrament de la trucada amb amics"
   },
   "sidebar": {
     "general": "General",
@@ -722,7 +724,9 @@
       "dropTitle": "Deixa anar per transcriure",
       "dropDescription": "Apareixerà a l'historial.",
       "meeting": "Reunió",
-      "meetingReport": "Informe del coach"
+      "meetingReport": "Informe del coach",
+      "friendsCall": "Trucada amb amics",
+      "callRecap": "Resum de la trucada"
     },
     "debug": {
       "title": "Depuració",

@@ -12,7 +12,9 @@
     "autoLanguage": "자동",
     "otherLanguages": "기타 언어",
     "startMeeting": "회의 녹음 시작",
-    "stopMeeting": "회의 녹음 중지"
+    "stopMeeting": "회의 녹음 중지",
+    "startFriendsCall": "친구 통화 녹음 시작",
+    "stopFriendsCall": "친구 통화 녹음 중지"
   },
   "sidebar": {
     "general": "일반",
@@ -722,7 +724,9 @@
       "dropTitle": "놓아서 받아쓰기",
       "dropDescription": "기록에 표시됩니다.",
       "meeting": "회의",
-      "meetingReport": "코치 리포트"
+      "meetingReport": "코치 리포트",
+      "friendsCall": "친구와의 통화",
+      "callRecap": "통화 요약"
     },
     "debug": {
       "title": "디버그",

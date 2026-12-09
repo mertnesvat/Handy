@@ -3,7 +3,7 @@ use crate::apple_intelligence;
 use crate::audio_feedback::{play_feedback_sound, play_feedback_sound_blocking, SoundType};
 use crate::audio_toolkit::VadPolicy;
 use crate::managers::audio::{recording_notice_code, AudioRecordingManager};
-use crate::managers::history::HistoryManager;
+use crate::managers::history::{HistoryManager, SessionKind};
 use crate::managers::model::ModelManager;
 use crate::managers::transcription::policy::{live_decode, LiveDecode, ModelTraits};
 use crate::managers::transcription::StreamWorkKind;
@@ -1101,7 +1101,12 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
     );
     map.insert(
         "meeting".to_string(),
-        Arc::new(crate::meeting::MeetingAction) as Arc<dyn ShortcutAction>,
+        Arc::new(crate::session::SessionAction(SessionKind::Meeting)) as Arc<dyn ShortcutAction>,
+    );
+    map.insert(
+        "friends_call".to_string(),
+        Arc::new(crate::session::SessionAction(SessionKind::FriendsCall))
+            as Arc<dyn ShortcutAction>,
     );
     map.insert(
         "cancel".to_string(),

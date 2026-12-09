@@ -12,7 +12,9 @@
     "autoLanguage": "Автоматично",
     "otherLanguages": "Други езици",
     "startMeeting": "Започни запис на среща",
-    "stopMeeting": "Спри записа на срещата"
+    "stopMeeting": "Спри записа на срещата",
+    "startFriendsCall": "Започни запис на разговор с приятели",
+    "stopFriendsCall": "Спри записа на разговор с приятели"
   },
   "sidebar": {
     "general": "Общи",
@@ -722,7 +724,9 @@
       "dropTitle": "Пуснете за транскрибиране",
       "dropDescription": "Ще се появи в Историята.",
       "meeting": "Среща",
-      "meetingReport": "Отчет от коуча"
+      "meetingReport": "Отчет от коуча",
+      "friendsCall": "Разговор с приятели",
+      "callRecap": "Обобщение на разговора"
     },
     "debug": {
       "title": "Отстраняване",

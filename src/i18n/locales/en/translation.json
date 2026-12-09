@@ -12,7 +12,9 @@
     "autoLanguage": "Auto",
     "otherLanguages": "Other Languages",
     "startMeeting": "Start Meeting Recording",
-    "stopMeeting": "Stop Meeting Recording"
+    "stopMeeting": "Stop Meeting Recording",
+    "startFriendsCall": "Start Friends Call Recording",
+    "stopFriendsCall": "Stop Friends Call Recording"
   },
   "sidebar": {
     "general": "General",
@@ -722,7 +724,9 @@
       "dropTitle": "Drop to transcribe",
       "dropDescription": "It'll show up in History.",
       "meeting": "Meeting",
-      "meetingReport": "Coach report"
+      "meetingReport": "Coach report",
+      "friendsCall": "Friends call",
+      "callRecap": "Call recap"
     },
     "debug": {
       "title": "Debug",

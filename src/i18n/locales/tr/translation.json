@@ -12,7 +12,9 @@
     "autoLanguage": "Otomatik",
     "otherLanguages": "Diğer Diller",
     "startMeeting": "Toplantı Kaydını Başlat",
-    "stopMeeting": "Toplantı Kaydını Durdur"
+    "stopMeeting": "Toplantı Kaydını Durdur",
+    "startFriendsCall": "Arkadaş Görüşmesi Kaydını Başlat",
+    "stopFriendsCall": "Arkadaş Görüşmesi Kaydını Durdur"
   },
   "sidebar": {
     "general": "Genel",
@@ -722,7 +724,9 @@
       "dropTitle": "Yazıya dökmek için bırakın",
       "dropDescription": "Geçmiş'te görünecek.",
       "meeting": "Toplantı",
-      "meetingReport": "Koç raporu"
+      "meetingReport": "Koç raporu",
+      "friendsCall": "Arkadaş görüşmesi",
+      "callRecap": "Görüşme özeti"
     },
     "debug": {
       "title": "Hata Ayıklama",

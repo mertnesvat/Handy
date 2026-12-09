@@ -12,7 +12,9 @@
     "autoLanguage": "ऑटो",
     "otherLanguages": "अन्य भाषाएँ",
     "startMeeting": "मीटिंग रिकॉर्डिंग शुरू करें",
-    "stopMeeting": "मीटिंग रिकॉर्डिंग रोकें"
+    "stopMeeting": "मीटिंग रिकॉर्डिंग रोकें",
+    "startFriendsCall": "दोस्तों की कॉल रिकॉर्डिंग शुरू करें",
+    "stopFriendsCall": "दोस्तों की कॉल रिकॉर्डिंग रोकें"
   },
   "sidebar": {
     "general": "सामान्य",
@@ -722,7 +724,9 @@
       "dropTitle": "ट्रांसक्राइब करने के लिए छोड़ें",
       "dropDescription": "यह इतिहास में दिखाई देगा।",
       "meeting": "मीटिंग",
-      "meetingReport": "कोच रिपोर्ट"
+      "meetingReport": "कोच रिपोर्ट",
+      "friendsCall": "दोस्तों की कॉल",
+      "callRecap": "कॉल का सार"
     },
     "debug": {
       "title": "डिबग",

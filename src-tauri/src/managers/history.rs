@@ -54,6 +54,8 @@ const ENTRY_COLUMNS: &str = "id, file_name, timestamp, saved, title, transcripti
 pub enum SessionKind {
     /// A meeting, analyzed by the speaking coach.
     Meeting,
+    /// A call with friends on speaker, recapped for fun.
+    FriendsCall,
 }
 
 impl SessionKind {
@@ -61,12 +63,13 @@ impl SessionKind {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Meeting => "meeting",
+            Self::FriendsCall => "friends_call",
         }
     }
 
     /// Reads [`as_str`](Self::as_str); `None` for anything else.
     pub fn parse(value: &str) -> Option<Self> {
-        [Self::Meeting]
+        [Self::Meeting, Self::FriendsCall]
             .into_iter()
             .find(|kind| kind.as_str() == value)
     }
@@ -999,6 +1002,14 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!(entry.session, Some(SessionKind::Meeting));
+    }
+
+    #[test]
+    fn session_kind_round_trips() {
+        for kind in [SessionKind::Meeting, SessionKind::FriendsCall] {
+            assert_eq!(SessionKind::parse(kind.as_str()), Some(kind));
+        }
+        assert_eq!(SessionKind::FriendsCall.as_str(), "friends_call");
     }
 
     #[test]

@@ -12,7 +12,9 @@
     "autoLanguage": "Otomatis",
     "otherLanguages": "Bahasa Lain",
     "startMeeting": "Mulai Rekam Rapat",
-    "stopMeeting": "Hentikan Rekam Rapat"
+    "stopMeeting": "Hentikan Rekam Rapat",
+    "startFriendsCall": "Mulai Rekam Panggilan Teman",
+    "stopFriendsCall": "Hentikan Rekam Panggilan Teman"
   },
   "sidebar": {
     "general": "Umum",
@@ -722,7 +724,9 @@
       "dropTitle": "Lepaskan untuk mentranskripsi",
       "dropDescription": "Akan muncul di Riwayat.",
       "meeting": "Rapat",
-      "meetingReport": "Laporan pelatih"
+      "meetingReport": "Laporan pelatih",
+      "friendsCall": "Panggilan teman",
+      "callRecap": "Ringkasan panggilan"
     },
     "debug": {
       "title": "Debug",

@@ -12,7 +12,9 @@
     "autoLanguage": "自動",
     "otherLanguages": "その他の言語",
     "startMeeting": "会議の録音を開始",
-    "stopMeeting": "会議の録音を停止"
+    "stopMeeting": "会議の録音を停止",
+    "startFriendsCall": "友だちとの通話の録音を開始",
+    "stopFriendsCall": "友だちとの通話の録音を停止"
   },
   "sidebar": {
     "general": "一般",
@@ -722,7 +724,9 @@
       "dropTitle": "ドロップして文字起こし",
       "dropDescription": "履歴に表示されます。",
       "meeting": "会議",
-      "meetingReport": "コーチのレポート"
+      "meetingReport": "コーチのレポート",
+      "friendsCall": "友だちとの通話",
+      "callRecap": "通話のまとめ"
     },
     "debug": {
       "title": "デバッグ",

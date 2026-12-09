@@ -12,7 +12,9 @@
     "autoLanguage": "تلقائي",
     "otherLanguages": "لغات أخرى",
     "startMeeting": "بدء تسجيل الاجتماع",
-    "stopMeeting": "إيقاف تسجيل الاجتماع"
+    "stopMeeting": "إيقاف تسجيل الاجتماع",
+    "startFriendsCall": "بدء تسجيل مكالمة الأصدقاء",
+    "stopFriendsCall": "إيقاف تسجيل مكالمة الأصدقاء"
   },
   "sidebar": {
     "general": "عام",
@@ -722,7 +724,9 @@
       "dropTitle": "أفلت الملف لنسخه",
       "dropDescription": "سيظهر في السجل.",
       "meeting": "اجتماع",
-      "meetingReport": "تقرير المدرب"
+      "meetingReport": "تقرير المدرب",
+      "friendsCall": "مكالمة أصدقاء",
+      "callRecap": "ملخص المكالمة"
     },
     "debug": {
       "title": "تصحيح الأخطاء",

@@ -12,7 +12,9 @@
     "autoLanguage": "Automatisch",
     "otherLanguages": "Weitere Sprachen",
     "startMeeting": "Meeting-Aufnahme starten",
-    "stopMeeting": "Meeting-Aufnahme beenden"
+    "stopMeeting": "Meeting-Aufnahme beenden",
+    "startFriendsCall": "Freundesanruf-Aufnahme starten",
+    "stopFriendsCall": "Freundesanruf-Aufnahme beenden"
   },
   "sidebar": {
     "general": "Allgemein",
@@ -722,7 +724,9 @@
       "dropTitle": "Zum Transkribieren ablegen",
       "dropDescription": "Es erscheint im Verlauf.",
       "meeting": "Meeting",
-      "meetingReport": "Coach-Bericht"
+      "meetingReport": "Coach-Bericht",
+      "friendsCall": "Anruf mit Freunden",
+      "callRecap": "Anruf-Zusammenfassung"
     },
     "debug": {
       "title": "Debug",
