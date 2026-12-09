@@ -9,6 +9,8 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { readFile } from "@tauri-apps/plugin-fs";
 import {
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
   FileAudio,
   FilePlus,
@@ -405,6 +407,7 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   const [cancelling, setCancelling] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
+  const [reportOpen, setReportOpen] = useState(true);
   const textRef = useRef<HTMLParagraphElement>(null);
 
   // Queued or being transcribed in the background.
@@ -546,11 +549,24 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
       </div>
 
       {report && (
-        <details open className="w-full">
-          <summary className="text-sm font-medium cursor-pointer">
+        <details
+          open={reportOpen}
+          onToggle={(e) => setReportOpen(e.currentTarget.open)}
+          className="w-full rounded-control bg-wash px-3 py-2.5"
+        >
+          <summary className="flex w-fit items-center gap-1 cursor-pointer text-xs font-medium uppercase tracking-wide text-ink-3 hover:text-text [&::-webkit-details-marker]:hidden">
+            {reportOpen ? (
+              <ChevronDown width={14} height={14} className="shrink-0" />
+            ) : (
+              <ChevronRight
+                width={14}
+                height={14}
+                className="shrink-0 rtl:rotate-180"
+              />
+            )}
             {t("settings.history.meetingReport")}
           </summary>
-          <div className="mt-2 select-text cursor-text">
+          <div className="mt-3 select-text cursor-text">
             <MarkdownContent markdown={report} />
           </div>
         </details>

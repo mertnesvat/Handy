@@ -191,8 +191,10 @@ Write the report in English, in Markdown, with exactly these sections:
 3-6 bullets: the points they made.
 
 ## Say it clearer
-Up to 5 places where they were unclear, long-winded or repeated themselves. For each: what they \
-said (quoted, shortened), a clearer and simpler way to say it, and one short line on why.
+Up to 5 places where they were unclear, long-winded or repeated themselves. Write each as:
+- **You said:** \"quote, shortened\"
+  - **Clearer:** a clearer and simpler way to say it
+  - **Why:** one short line
 
 ## Grammar
 Up to 8 real grammar or word-choice mistakes: what they said -> the correct version, and the \
