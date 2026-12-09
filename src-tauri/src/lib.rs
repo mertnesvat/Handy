@@ -16,6 +16,7 @@ mod language_detection;
 mod languages;
 mod llm_client;
 mod managers;
+mod meeting;
 mod memory;
 mod notices;
 mod overlay;
