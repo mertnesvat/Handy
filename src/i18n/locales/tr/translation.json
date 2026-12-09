@@ -720,7 +720,9 @@
       "showMore": "Daha fazla göster",
       "showLess": "Daha az göster",
       "dropTitle": "Yazıya dökmek için bırakın",
-      "dropDescription": "Geçmiş'te görünecek."
+      "dropDescription": "Geçmiş'te görünecek.",
+      "meeting": "Toplantı",
+      "meetingReport": "Koç raporu"
     },
     "debug": {
       "title": "Hata Ayıklama",

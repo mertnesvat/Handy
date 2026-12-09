@@ -720,7 +720,9 @@
       "showMore": "Xem thêm",
       "showLess": "Thu gọn",
       "dropTitle": "Thả để chép lời",
-      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử."
+      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử.",
+      "meeting": "Cuộc họp",
+      "meetingReport": "Báo cáo của huấn luyện viên"
     },
     "debug": {
       "title": "Gỡ lỗi",

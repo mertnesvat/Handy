@@ -720,7 +720,9 @@
       "showMore": "Mostrar mais",
       "showLess": "Mostrar menos",
       "dropTitle": "Solte para transcrever",
-      "dropDescription": "Ele aparecerá no histórico."
+      "dropDescription": "Ele aparecerá no histórico.",
+      "meeting": "Reunião",
+      "meetingReport": "Relatório do coach"
     },
     "debug": {
       "title": "Depuração",

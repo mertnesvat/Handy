@@ -720,7 +720,9 @@
       "showMore": "Pokaż więcej",
       "showLess": "Pokaż mniej",
       "dropTitle": "Upuść, aby transkrybować",
-      "dropDescription": "Pojawi się w historii."
+      "dropDescription": "Pojawi się w historii.",
+      "meeting": "Spotkanie",
+      "meetingReport": "Raport coacha"
     },
     "debug": {
       "title": "Debugowanie",

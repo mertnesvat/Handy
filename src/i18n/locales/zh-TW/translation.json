@@ -720,7 +720,9 @@
       "showMore": "顯示更多",
       "showLess": "收合",
       "dropTitle": "拖放到此處進行轉錄",
-      "dropDescription": "它會出現在歷史記錄中。"
+      "dropDescription": "它會出現在歷史記錄中。",
+      "meeting": "會議",
+      "meetingReport": "教練報告"
     },
     "debug": {
       "title": "偵錯",

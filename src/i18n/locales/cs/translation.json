@@ -720,7 +720,9 @@
       "showMore": "Zobrazit více",
       "showLess": "Zobrazit méně",
       "dropTitle": "Pusťte pro přepis",
-      "dropDescription": "Zobrazí se v historii."
+      "dropDescription": "Zobrazí se v historii.",
+      "meeting": "Schůzka",
+      "meetingReport": "Zpráva kouče"
     },
     "debug": {
       "title": "Ladění",

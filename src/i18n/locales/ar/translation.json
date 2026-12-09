@@ -720,7 +720,9 @@
       "showMore": "عرض المزيد",
       "showLess": "عرض أقل",
       "dropTitle": "أفلت الملف لنسخه",
-      "dropDescription": "سيظهر في السجل."
+      "dropDescription": "سيظهر في السجل.",
+      "meeting": "اجتماع",
+      "meetingReport": "تقرير المدرب"
     },
     "debug": {
       "title": "تصحيح الأخطاء",

@@ -720,7 +720,9 @@
       "showMore": "더 보기",
       "showLess": "간략히 보기",
       "dropTitle": "놓아서 받아쓰기",
-      "dropDescription": "기록에 표시됩니다."
+      "dropDescription": "기록에 표시됩니다.",
+      "meeting": "회의",
+      "meetingReport": "코치 리포트"
     },
     "debug": {
       "title": "디버그",

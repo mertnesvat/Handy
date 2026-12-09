@@ -720,7 +720,9 @@
       "showMore": "Показати більше",
       "showLess": "Показати менше",
       "dropTitle": "Відпустіть, щоб розшифрувати",
-      "dropDescription": "Він з'явиться в історії."
+      "dropDescription": "Він з'явиться в історії.",
+      "meeting": "Зустріч",
+      "meetingReport": "Звіт коуча"
     },
     "debug": {
       "title": "Дебаг",

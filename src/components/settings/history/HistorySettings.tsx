@@ -16,6 +16,7 @@ import {
   RotateCcw,
   Star,
   Trash2,
+  Users,
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -34,6 +35,7 @@ import {
 import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { MarkdownContent } from "../../whats-new/MarkdownContent";
 import { copyToClipboard } from "./clipboard";
 import {
   pickAndTranscribeFiles,
@@ -412,6 +414,9 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   }, [retrying]);
   const hasTranscription = entry.transcription_text.trim().length > 0;
   const folded = hasTranscription && !retrying && !expanded;
+  const isMeeting = entry.session === "meeting";
+  // A meeting's post-processed text is the coach's report.
+  const report = isMeeting && !retrying ? entry.post_processed_text : null;
 
   // Offer "Show more" only when the folded text is actually cut off.
   useLayoutEffect(() => {
@@ -478,6 +483,12 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
               <span className="truncate">{entry.source_name}</span>
             </span>
           )}
+          {isMeeting && (
+            <span className="flex items-center gap-1 text-sm text-ink-3">
+              <Users width={14} height={14} className="shrink-0" />
+              {t("settings.history.meeting")}
+            </span>
+          )}
         </div>
         <div className="flex items-center shrink-0">
           <IconButton
@@ -533,6 +544,17 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
           </IconButton>
         </div>
       </div>
+
+      {report && (
+        <details open className="w-full">
+          <summary className="text-sm font-medium cursor-pointer">
+            {t("settings.history.meetingReport")}
+          </summary>
+          <div className="mt-2 select-text cursor-text">
+            <MarkdownContent markdown={report} />
+          </div>
+        </details>
+      )}
 
       <div className="flex flex-col items-start gap-1 pb-2">
         <p

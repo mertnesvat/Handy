@@ -720,7 +720,9 @@
       "showMore": "Покажи повече",
       "showLess": "Покажи по-малко",
       "dropTitle": "Пуснете за транскрибиране",
-      "dropDescription": "Ще се появи в Историята."
+      "dropDescription": "Ще се появи в Историята.",
+      "meeting": "Среща",
+      "meetingReport": "Отчет от коуча"
     },
     "debug": {
       "title": "Отстраняване",

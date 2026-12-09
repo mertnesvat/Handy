@@ -720,7 +720,9 @@
       "showMore": "Több megjelenítése",
       "showLess": "Kevesebb megjelenítése",
       "dropTitle": "Engedd el az átíráshoz",
-      "dropDescription": "Megjelenik az Előzményekben."
+      "dropDescription": "Megjelenik az Előzményekben.",
+      "meeting": "Megbeszélés",
+      "meetingReport": "Coach-jelentés"
     },
     "debug": {
       "title": "Hibakeresés",

@@ -720,7 +720,9 @@
       "showMore": "और दिखाएँ",
       "showLess": "कम दिखाएँ",
       "dropTitle": "ट्रांसक्राइब करने के लिए छोड़ें",
-      "dropDescription": "यह इतिहास में दिखाई देगा।"
+      "dropDescription": "यह इतिहास में दिखाई देगा।",
+      "meeting": "मीटिंग",
+      "meetingReport": "कोच रिपोर्ट"
     },
     "debug": {
       "title": "डिबग",

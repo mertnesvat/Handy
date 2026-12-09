@@ -720,7 +720,9 @@
       "showMore": "แสดงเพิ่มเติม",
       "showLess": "แสดงน้อยลง",
       "dropTitle": "วางเพื่อถอดเสียง",
-      "dropDescription": "รายการจะแสดงในประวัติ"
+      "dropDescription": "รายการจะแสดงในประวัติ",
+      "meeting": "การประชุม",
+      "meetingReport": "รายงานจากโค้ช"
     },
     "debug": {
       "title": "ดีบัก",

@@ -720,7 +720,9 @@
       "showMore": "הצג עוד",
       "showLess": "הצג פחות",
       "dropTitle": "שחררו כדי לתמלל",
-      "dropDescription": "הוא יופיע בהיסטוריה."
+      "dropDescription": "הוא יופיע בהיסטוריה.",
+      "meeting": "פגישה",
+      "meetingReport": "דוח המאמן"
     },
     "debug": {
       "title": "ניפוי שגיאות",

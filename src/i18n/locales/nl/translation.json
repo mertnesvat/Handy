@@ -720,7 +720,9 @@
       "showMore": "Meer tonen",
       "showLess": "Minder tonen",
       "dropTitle": "Loslaten om te transcriberen",
-      "dropDescription": "Het verschijnt in de geschiedenis."
+      "dropDescription": "Het verschijnt in de geschiedenis.",
+      "meeting": "Vergadering",
+      "meetingReport": "Coachrapport"
     },
     "debug": {
       "title": "Probleemoplossing",
