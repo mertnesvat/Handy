@@ -34,11 +34,13 @@
 ### Task 1: History knows about meetings
 
 **Files:**
+
 - Modify: `src-tauri/src/managers/history.rs`
 - Modify: `src-tauri/src/tray.rs` (test helper `build_entry` gets `session: None`)
 - Modify: `src/bindings.ts` (hand-edit to match specta; regenerated on the next debug run)
 
 **Interfaces:**
+
 - Produces: `pub enum SessionKind { Meeting }` (serde `snake_case`, specta `Type`, `as_str()` / `parse()` like `LanguageSource`)
 - Produces: `HistoryEntry.session: Option<SessionKind>` (TS: `session: SessionKind | null`)
 - Produces: `HistoryManager::save_file_entry(file_name: String, source_name: Option<String>, session: Option<SessionKind>) -> Result<HistoryEntry>`
@@ -54,10 +56,12 @@
 ### Task 2: The coach prompt and analysis
 
 **Files:**
+
 - Create: `src-tauri/src/meeting.rs`
 - Modify: `src-tauri/src/lib.rs` (`mod meeting;`), `src-tauri/src/actions.rs` (`strip_think_block` → `pub(crate)`)
 
 **Interfaces:**
+
 - Produces: `fn coach_prompt(transcript: &str, previous_reports: &[String]) -> String`
 - Produces: `pub async fn analyze(app: &AppHandle, entry_id: i64, transcript: &str) -> Result<String, String>`. The error is a short English detail for the notice.
 
@@ -69,9 +73,11 @@
 ### Task 3: Jobs transcribe meetings and run the coach
 
 **Files:**
+
 - Modify: `src-tauri/src/managers/transcription_jobs.rs`, `src-tauri/src/managers/transcription/job.rs`
 
 **Interfaces:**
+
 - Consumes: `SessionKind`, `save_file_entry(.., session)` (Task 1); `meeting::analyze` (Task 2)
 - Produces: `TranscriptionJobManager::queue_recording(&self, samples: &[f32], source_name: Option<String>, session: Option<SessionKind>) -> Result<HistoryEntry>`, taken out of `transcribe_file` (partial WAV + rename, entry, queue)
 - Produces: `TranscriptionManager::transcribe_in_chunks(audio, control, keep_filler_words: bool)`
@@ -84,9 +90,11 @@
 ### Task 4: Meeting action and tray items
 
 **Files:**
+
 - Modify: `src-tauri/src/meeting.rs`, `src-tauri/src/actions.rs` (`ACTION_MAP` gets `"meeting"`), `src-tauri/src/utils.rs` (`cancel_current_operation` resets the flag), `src-tauri/src/tray.rs`, `src-tauri/src/lib.rs` (menu ids `start_meeting` / `stop_meeting`), `src/i18n/locales/*/translation.json` (`tray.startMeeting`, `tray.stopMeeting`)
 
 **Interfaces:**
+
 - Produces: `pub fn is_recording() -> bool` and `pub fn clear_recording()` in `meeting.rs` (an `AtomicBool`)
 - Produces: `MenuInputs.meeting_recording: bool`
 
@@ -99,6 +107,7 @@
 ### Task 5: History shows the report
 
 **Files:**
+
 - Modify: `src/components/settings/history/HistorySettings.tsx`, `src/i18n/locales/*/translation.json` (`settings.history.meeting`, `settings.history.meetingReport`)
 
 - [ ] A meeting entry shows a chip with the `Users` icon and "Meeting" where file entries show their file name.

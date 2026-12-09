@@ -31,7 +31,7 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 
 ## Constraints found
 
-- On a call with headphones, friends' voices never reach the mic. *(Handled by the speaker-mode decision below.)*
+- On a call with headphones, friends' voices never reach the mic. _(Handled by the speaker-mode decision below.)_
 - No speaker labels: the transcript is one stream of text. The AI has to work out who said what, so saying names helps. Recording two separate tracks (mic + call audio) would fix this, but we dropped it to avoid building system-audio capture.
 - Upstream (cjpais/Handy) has a feature freeze, so this lives in the fork. Keep new code in new modules so pulling from upstream stays easy.
 - Filler-word removal is on by default and runs during transcription (`transcription.rs`), so History text has already lost the "um / you know" that a coach should see. Whisper also tidies speech a little on its own. Coach sessions need the raw text.
@@ -39,20 +39,36 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 
 ## Decisions
 
-- 2026-12-09: Work happens on branch `mertnesvat/speech-improvements`. *(proposed)*
-- 2026-12-09: Build Feature 1 first; Feature 2 reuses its pipeline (long recording → transcript → LLM). *(proposed)*
-- 2026-12-09: **Microphone only, no system-audio capture.** For calls, put the phone or the Mac on speaker so the mic hears everyone. The AI guesses who said what from context, which is good enough for the fun feature. *(decided)*
-- 2026-12-09: In meetings, wear headphones so the mic, and the coach, hear only me. *(proposed)*
+- 2026-12-09: Work happens on branch `mertnesvat/speech-improvements`. _(decided)_
+- 2026-12-09: Build Feature 1 first; Feature 2 reuses its pipeline (long recording → transcript → LLM). _(decided)_
+- 2026-12-09: The coach learns from **meetings only**, not everyday dictations. _(decided)_
+- 2026-12-09: Start and stop from the **menu bar** (tray): "Start Meeting Recording" / "Stop Meeting Recording". Friends mode gets its own item later. _(decided)_
+- 2026-12-09: **Microphone only, no system-audio capture.** For calls, put the phone or the Mac on speaker so the mic hears everyone. The AI guesses who said what from context, which is good enough for the fun feature. _(decided)_
+- 2026-12-09: In meetings, wear headphones so the mic, and the coach, hear only me. _(proposed)_
+- 2026-12-09: Calls made while building (Claude, not yet confirmed by me):
+  - A report after each meeting. Recurring mistakes come from comparing with the last 5 reports, with no separate habits table.
+  - The coach uses the AI provider and model from **Post Process** settings. Apple Intelligence is refused (its context is too small for a meeting).
+  - No overlay, no mute and no Escape-to-cancel during a meeting. Only the tray's Stop or Cancel ends it.
+  - Meetings never get deleted by the History limit.
+  - The report is in English, shown in History above the transcript.
 
 ## Open questions
 
 1. ~~Where do meetings and calls happen?~~ Answered: Mac app or phone, on speaker. Mic only.
-2. Should the coach also learn from my everyday dictations, or only from meetings?
-3. When do I want feedback: a report after each meeting, a weekly "habits" digest, or both?
-4. Which LLM: cloud (better Turkish, but friends' talk leaves the machine) or local?
+2. ~~Should the coach also learn from my everyday dictations?~~ Answered: meetings only.
+3. ~~When do I want feedback?~~ Built as a report after each meeting; a weekly digest can come later.
+4. Which LLM? Nothing is set up in Post Process yet, so pick a provider, model and key there.
 
-## Next steps
+## Status
 
-- [ ] Answer the open questions
-- [ ] Pick a build approach for Feature 1
-- [ ] Write the design, then the implementation plan
+- [x] Feature 1, meeting coach: built on this branch. Plan: `docs/superpowers/plans/2026-12-09-meeting-coach.md`.
+- [ ] Feature 1: try a real meeting (quit the installed Handy, then `bun run tauri dev`) and tune the prompt in `src-tauri/src/meeting.rs`.
+- [ ] Feature 2, friends mode: plan it (same recording path, new tray item, translation and fun-question prompts, maybe follow-up questions about the transcript).
+
+## Known limits (v1)
+
+- The whole meeting is held in memory until Stop. Quitting Handy mid-meeting loses it.
+- Dictation is blocked while a meeting records (one microphone recording at a time).
+- History shows "Transcribing 100%" while the AI writes the report (about 30–60 s).
+- Analysis errors (such as no provider set) show as "Transcribed Without Post-Processing", with the reason in English.
+- The coach only sees what the speech model wrote. A small model like Qwen3-ASR 0.6B makes its own mistakes, and the coach is told not to blame you for them.
