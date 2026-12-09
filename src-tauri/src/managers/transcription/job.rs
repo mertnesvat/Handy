@@ -35,10 +35,12 @@ pub trait ChunkControl {
 impl TranscriptionManager {
     /// Transcribe `audio` chunk by chunk with the selected model, one
     /// paragraph per chunk. `None` if `control` stopped it.
+    /// `keep_filler_words` overrides the setting, for a coach that needs them.
     pub fn transcribe_in_chunks(
         &self,
         audio: Vec<f32>,
         control: &dyn ChunkControl,
+        keep_filler_words: bool,
     ) -> Result<Option<Transcription>> {
         let started = Instant::now();
         let total = audio.len();
@@ -53,11 +55,14 @@ impl TranscriptionManager {
         self.initiate_model_load(false);
         // Read once: the model can't change until the job ends.
         let BatchContext {
-            settings,
+            mut settings,
             active_model,
             setup,
             ..
         } = self.batch_context(&audio)?;
+        if keep_filler_words {
+            settings.filler_word_removal_enabled = false;
+        }
 
         let backend = settings.vad_backend;
         let app_handle = self.app_handle.clone();

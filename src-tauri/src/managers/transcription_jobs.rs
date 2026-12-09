@@ -18,7 +18,7 @@ use tauri_specta::Event;
 
 use crate::actions::process_transcription_output;
 use crate::audio_toolkit::{decode_audio_file, read_wav_samples, save_wav_file};
-use crate::managers::history::{HistoryEntry, HistoryManager};
+use crate::managers::history::{HistoryEntry, HistoryManager, SessionKind};
 use crate::managers::transcription::{
     panic_payload_message, ChunkControl, Transcription, TranscriptionManager,
 };
@@ -130,32 +130,44 @@ impl TranscriptionJobManager {
         if samples.is_empty() {
             return Err(anyhow!("The file has no audio"));
         }
+        let source_name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| path.display().to_string());
+        self.queue_recording(&samples, Some(source_name), None)
+    }
 
+    /// Saves `samples` as a recording, adds it to History and queues it.
+    /// The recording exists first, so no entry is ever without audio.
+    pub fn queue_recording(
+        &self,
+        samples: &[f32],
+        source_name: Option<String>,
+        session: Option<SessionKind>,
+    ) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
         let file_name = format!("handy-file-{}.wav", chrono::Utc::now().timestamp_millis());
         let recording = hm.get_audio_file_path(&file_name);
         // Written aside and renamed, so a crash never leaves a partial one.
         let partial = recording.with_extension("wav.partial");
-        if let Err(e) = save_wav_file(&partial, &samples)
+        if let Err(e) = save_wav_file(&partial, samples)
             .and_then(|()| std::fs::rename(&partial, &recording).map_err(Into::into))
         {
             remove_recording(&partial);
             return Err(e);
         }
-        drop(samples);
 
-        let source_name = path
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| path.display().to_string());
-        let entry = match hm.save_file_entry(file_name, Some(source_name), None) {
+        let entry = match hm.save_file_entry(file_name, source_name, session) {
             Ok(entry) => entry,
             Err(e) => {
                 remove_recording(&recording);
                 return Err(e);
             }
         };
-        info!("Queued file transcription for history entry {}", entry.id);
+        info!(
+            "Queued background transcription for history entry {}",
+            entry.id
+        );
         self.queue(entry.id, false);
         Ok(entry)
     }
@@ -279,15 +291,14 @@ impl TranscriptionJobManager {
                         error: e.to_string(),
                     }
                 }
-                Ok(JobEnd::Finished {
-                    post_process_failed,
-                }) => {
+                Ok(JobEnd::Finished { post_process_error }) => {
                     // Clear first, so the warning about this job survives it.
                     notices::clear(&self.app, NoticeSource::File);
-                    if post_process_failed {
+                    if let Some(detail) = post_process_error {
                         notices::raise(
                             &self.app,
-                            Notice::new(NoticeCode::FilePostProcessFailed, NoticeSource::File),
+                            Notice::new(NoticeCode::FilePostProcessFailed, NoticeSource::File)
+                                .with_detail((!detail.is_empty()).then_some(detail)),
                         );
                     }
                     TranscriptionJobStatus::Finished
@@ -315,7 +326,10 @@ impl TranscriptionJobManager {
             cancelled,
             percent: Cell::new(0),
         };
-        let Some(Transcription { text, language }) = tm.transcribe_in_chunks(samples, &control)?
+        let meeting = entry.session == Some(SessionKind::Meeting);
+        // The coach needs the "um"s the setting would remove.
+        let Some(Transcription { text, language }) =
+            tm.transcribe_in_chunks(samples, &control, meeting)?
         else {
             return Ok(JobEnd::Cancelled);
         };
@@ -326,32 +340,53 @@ impl TranscriptionJobManager {
             return Ok(JobEnd::Cancelled);
         }
 
-        let processed = tauri::async_runtime::block_on(process_transcription_output(
-            &self.app,
-            &text,
-            entry.post_process_requested,
-        ));
+        // A meeting gets the coach's report where a dictation gets its
+        // post-processed text.
+        let (post_processed_text, post_process_prompt, post_process_error) = if meeting {
+            match tauri::async_runtime::block_on(crate::meeting::analyze(
+                &self.app, entry.id, &text,
+            )) {
+                Ok(report) => (Some(report), None, None),
+                Err(detail) => {
+                    warn!("Meeting analysis for entry {} failed: {}", entry.id, detail);
+                    (None, None, Some(detail))
+                }
+            }
+        } else {
+            let processed = tauri::async_runtime::block_on(process_transcription_output(
+                &self.app,
+                &text,
+                entry.post_process_requested,
+            ));
+            let error = processed.post_process_failed.then(String::new);
+            (
+                processed.post_processed_text,
+                processed.post_process_prompt,
+                error,
+            )
+        };
         // Post-processing can take a while; a cancel during it still wins.
         if cancelled.load(Ordering::Acquire) {
             return Ok(JobEnd::Cancelled);
         }
-        let post_process_failed = processed.post_process_failed;
         hm.update_transcription(
             entry.id,
             text,
-            processed.post_processed_text,
-            processed.post_process_prompt,
+            post_processed_text,
+            post_process_prompt,
             language,
         )?;
-        Ok(JobEnd::Finished {
-            post_process_failed,
-        })
+        Ok(JobEnd::Finished { post_process_error })
     }
 }
 
 /// A cancelled job changes no notices.
 enum JobEnd {
-    Finished { post_process_failed: bool },
+    /// `post_process_error` is set when the text was saved without its
+    /// post-processing (or report); it holds the detail, if any.
+    Finished {
+        post_process_error: Option<String>,
+    },
     Cancelled,
 }
 
