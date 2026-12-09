@@ -348,11 +348,12 @@ impl HistoryManager {
 
     /// Save the entry for a file or a recorded session whose audio is
     /// already at `file_name`. Retention never removes it (only deleting it
-    /// does); never post-processed.
+    /// does). Its source name is required: older Handy builds sharing this
+    /// database spare only entries that have one.
     pub fn save_file_entry(
         &self,
         file_name: String,
-        source_name: Option<String>,
+        source_name: String,
         session: Option<SessionKind>,
     ) -> Result<HistoryEntry> {
         self.insert_entry(HistoryEntry {
@@ -365,7 +366,7 @@ impl HistoryManager {
             post_processed_text: None,
             post_process_prompt: None,
             post_process_requested: false,
-            source_name,
+            source_name: Some(source_name),
             language: None,
             language_source: None,
             session,

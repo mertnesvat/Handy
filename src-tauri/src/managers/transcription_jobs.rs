@@ -134,7 +134,7 @@ impl TranscriptionJobManager {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.display().to_string());
-        self.queue_recording(&samples, Some(source_name), None)
+        self.queue_recording(&samples, source_name, None)
     }
 
     /// Saves `samples` as a recording, adds it to History and queues it.
@@ -142,7 +142,7 @@ impl TranscriptionJobManager {
     pub fn queue_recording(
         &self,
         samples: &[f32],
-        source_name: Option<String>,
+        source_name: String,
         session: Option<SessionKind>,
     ) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
@@ -343,15 +343,14 @@ impl TranscriptionJobManager {
         // A meeting gets the coach's report where a dictation gets its
         // post-processed text.
         let (post_processed_text, post_process_prompt, post_process_error) = if meeting {
-            match tauri::async_runtime::block_on(crate::meeting::analyze(
-                &self.app, entry.id, &text,
-            )) {
-                Ok(report) => (Some(report), None, None),
-                Err(detail) => {
-                    warn!("Meeting analysis for entry {} failed: {}", entry.id, detail);
-                    (None, None, Some(detail))
-                }
+            let result =
+                tauri::async_runtime::block_on(crate::meeting::analyze(&self.app, entry.id, &text));
+            if let Err(detail) = &result {
+                warn!("Meeting analysis for entry {} failed: {}", entry.id, detail);
             }
+            let (report, error) =
+                crate::meeting::report_or_previous(result, entry.post_processed_text.clone());
+            (report, None, error)
         } else {
             let processed = tauri::async_runtime::block_on(process_transcription_output(
                 &self.app,

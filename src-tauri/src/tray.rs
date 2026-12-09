@@ -727,7 +727,9 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 true,
                 None::<&str>,
             )?;
-            // Right above Cancel: version, separator, stop, cancel.
+            // One misclick on Cancel would throw the meeting away, so it
+            // gives way to Stop; a meeting is discarded by deleting it.
+            menu.remove(&cancel_i)?;
             menu.insert(&stop_meeting_i, 2)?;
         }
         menu

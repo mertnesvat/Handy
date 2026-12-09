@@ -84,23 +84,28 @@ impl ShortcutAction for MeetingAction {
                 app.clone(),
                 Arc::clone(&app.state::<Arc<TranscriptionManager>>()),
             );
-            match rm.stop_recording(&binding_id, cancel_generation) {
-                Some(samples) if !samples.is_empty() => {
-                    info!("Meeting recording stopped: {} samples", samples.len());
-                    if let Err(e) = app.state::<Arc<TranscriptionJobManager>>().queue_recording(
-                        &samples,
-                        None,
-                        Some(SessionKind::Meeting),
-                    ) {
-                        error!("Failed to save the meeting recording: {e:#}");
-                        notices::raise(
-                            &app,
-                            Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
-                                .with_detail(format!("{e:#}")),
-                        );
-                    }
+            // `None` means it was cancelled: nothing to report.
+            if let Some(samples) = rm.stop_recording(&binding_id, cancel_generation) {
+                info!("Meeting recording stopped: {} samples", samples.len());
+                if let Some(notice) = unusable_recording(&samples, rm.last_input_silent()) {
+                    warn!(
+                        "The meeting recording can't be transcribed: {:?}",
+                        notice.code
+                    );
+                    // Never over a screen share: the overlay stays hidden.
+                    notices::raise_without_overlay(&app, notice);
+                } else if let Err(e) = app.state::<Arc<TranscriptionJobManager>>().queue_recording(
+                    &samples,
+                    MEETING_SOURCE_NAME.to_string(),
+                    Some(SessionKind::Meeting),
+                ) {
+                    error!("Failed to save the meeting recording: {e:#}");
+                    notices::raise(
+                        &app,
+                        Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
+                            .with_detail(format!("{e:#}")),
+                    );
                 }
-                _ => warn!("The meeting recording had no audio"),
             }
             set_tray_state(&app, TrayIconState::Idle);
         });
@@ -115,8 +120,43 @@ const ANALYZE_TIMEOUT: Duration = Duration::from_secs(180);
 // if patterns older than that start getting missed.
 const PREVIOUS_REPORTS: usize = 5;
 
+/// Less speech than this is a misclick or a wrong microphone, not a meeting.
+const MIN_MEETING_SAMPLES: usize = 3 * 16_000;
+
+/// What the History entry of a meeting is called. Older Handy builds share
+/// this database and only spare entries that have a source name from their
+/// retention, so a meeting must always have one.
+const MEETING_SOURCE_NAME: &str = "Meeting";
+
 const NO_PROVIDER: &str =
     "Pick an AI provider and model in Post Process settings to get meeting reports";
+
+/// Why a stopped meeting can't be transcribed, as the notice to show
+/// instead; `None` when it should be queued.
+fn unusable_recording(samples: &[f32], input_silent: bool) -> Option<Notice> {
+    if input_silent {
+        return Some(Notice::new(
+            NoticeCode::MicrophoneSilent,
+            NoticeSource::Dictation,
+        ));
+    }
+    (samples.len() < MIN_MEETING_SAMPLES).then(|| {
+        Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
+            .with_detail("The meeting recording has no speech".to_string())
+    })
+}
+
+/// The report to save and the error to report. A failed run keeps the
+/// report the meeting already had, so a retry while offline loses nothing.
+pub fn report_or_previous(
+    result: Result<String, String>,
+    previous: Option<String>,
+) -> (Option<String>, Option<String>) {
+    match result {
+        Ok(report) => (Some(report), None),
+        Err(detail) => (previous, Some(detail)),
+    }
+}
 
 /// The coach's whole request: instructions, earlier reports, transcript.
 fn coach_prompt(transcript: &str, previous_reports: &[String]) -> String {
@@ -237,6 +277,40 @@ mod tests {
         assert!(previous.contains("## Grammar\n- I am agree"));
         let transcript = prompt.split("<transcript>").nth(1).unwrap();
         assert!(transcript.contains("I am agree with this plan"));
+    }
+
+    #[test]
+    fn a_silent_microphone_is_reported_not_queued() {
+        let notice = unusable_recording(&vec![0.0; 16_000 * 60], true);
+        assert_eq!(notice.map(|n| n.code), Some(NoticeCode::MicrophoneSilent));
+    }
+
+    #[test]
+    fn a_recording_without_speech_is_reported_not_queued() {
+        let notice = unusable_recording(&vec![0.1; 16_000 * 2], false);
+        assert_eq!(
+            notice.map(|n| n.code),
+            Some(NoticeCode::FileTranscriptionFailed)
+        );
+    }
+
+    #[test]
+    fn a_real_recording_is_queued() {
+        assert_eq!(unusable_recording(&vec![0.1; 16_000 * 10], false), None);
+    }
+
+    #[test]
+    fn a_failed_rerun_keeps_the_old_report() {
+        let (report, error) = report_or_previous(Err("offline".into()), Some("old".into()));
+        assert_eq!(report.as_deref(), Some("old"));
+        assert_eq!(error.as_deref(), Some("offline"));
+    }
+
+    #[test]
+    fn a_new_report_replaces_the_old_one() {
+        let (report, error) = report_or_previous(Ok("new".into()), Some("old".into()));
+        assert_eq!(report.as_deref(), Some("new"));
+        assert_eq!(error, None);
     }
 
     #[test]
