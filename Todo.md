@@ -51,6 +51,12 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
   - No overlay, no mute and no Escape-to-cancel during a meeting. The tray shows Stop instead of Cancel, so to throw a meeting away, stop it and delete the entry.
   - Meetings never get deleted by the History limit.
   - The report is in English, shown in History above the transcript.
+- 2026-12-09: Friends mode calls (Claude, not yet confirmed by me):
+  - A second menu-bar item, "Start Friends Call Recording". It records just like a meeting: quietly, and Stop replaces Cancel.
+  - The recap is in English, with these sections: In short · What we talked about · Best moments (with the original Turkish when the wording is the joke) · Who won the argument · IQ guesses (marked as a joke) · Characters (a sketch and an image prompt per person, based on personality, never looks).
+  - Each call stands alone, with no comparison to earlier calls.
+  - The transcript uses my language setting (Auto at the moment), so Turkish stays Turkish and the AI translates it.
+  - Meetings and friends calls share one module, `src-tauri/src/session.rs`. Both prompts are in it.
 
 ## Open questions
 
@@ -62,8 +68,10 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 ## Status
 
 - [x] Feature 1, meeting coach: built on this branch. Plan: `docs/superpowers/plans/2026-12-09-meeting-coach.md`.
-- [ ] Feature 1: try a real meeting (quit the installed Handy, then `bun run tauri dev`) and tune the prompt in `src-tauri/src/meeting.rs`.
-- [ ] Feature 2, friends mode: plan it (same recording path, new tray item, translation and fun-question prompts, maybe follow-up questions about the transcript).
+- [ ] Feature 1: try a real meeting (quit the installed Handy, then `bun run tauri dev`) and tune the prompt in `src-tauri/src/session.rs`.
+- [x] Feature 2, friends mode: built on this branch. Plan: `docs/superpowers/plans/2026-12-09-friends-mode.md`.
+- [ ] Feature 2: try a real call on speaker and tune `friends_prompt` in `src-tauri/src/session.rs`.
+- [ ] Later, maybe: ask your own questions about a call or meeting from History.
 
 ## Known limits (v1)
 
@@ -73,4 +81,7 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - Analysis errors (such as no provider set) show as "Transcribed Without Post-Processing", with the reason in English. A failed re-run keeps the previous report.
 - A meeting with a silent mic, or with less than 3 s of speech, isn't saved. A notice says why.
 - The dev build and the installed Handy share one History, because both use `com.pais.handy`. Meetings are saved with the source name "Meeting", so the installed app's retention leaves them alone too.
+- Friends calls have no speaker labels. The AI works out who said what from names and context, so saying names during the call helps.
+- A friends recap translates the highlights, not the whole call. A full translation of 30 minutes wouldn't fit in one reply (Anthropic replies are capped at 4096 tokens).
+- If the language setting is changed from Auto to English, a Turkish call gets transcribed as broken English.
 - The coach only sees what the speech model wrote. A small model like Qwen3-ASR 0.6B makes its own mistakes, and the coach is told not to blame you for them.
