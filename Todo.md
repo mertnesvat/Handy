@@ -48,7 +48,7 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - 2026-12-09: Calls made while building (Claude, not yet confirmed by me):
   - A report after each meeting. Recurring mistakes come from comparing with the last 5 reports, with no separate habits table.
   - The coach uses the AI provider and model from **Post Process** settings. Apple Intelligence is refused (its context is too small for a meeting).
-  - No overlay, no mute and no Escape-to-cancel during a meeting. Only the tray's Stop or Cancel ends it.
+  - No overlay, no mute and no Escape-to-cancel during a meeting. The tray shows Stop instead of Cancel, so to throw a meeting away, stop it and delete the entry.
   - Meetings never get deleted by the History limit.
   - The report is in English, shown in History above the transcript.
 
@@ -70,5 +70,7 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - The whole meeting is held in memory until Stop. Quitting Handy mid-meeting loses it.
 - Dictation is blocked while a meeting records (one microphone recording at a time).
 - History shows "Transcribing 100%" while the AI writes the report (about 30–60 s).
-- Analysis errors (such as no provider set) show as "Transcribed Without Post-Processing", with the reason in English.
+- Analysis errors (such as no provider set) show as "Transcribed Without Post-Processing", with the reason in English. A failed re-run keeps the previous report.
+- A meeting with a silent mic, or with less than 3 s of speech, isn't saved. A notice says why.
+- The dev build and the installed Handy share one History, because both use `com.pais.handy`. Meetings are saved with the source name "Meeting", so the installed app's retention leaves them alone too.
 - The coach only sees what the speech model wrote. A small model like Qwen3-ASR 0.6B makes its own mistakes, and the coach is told not to blame you for them.
