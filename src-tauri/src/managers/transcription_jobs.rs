@@ -148,7 +148,7 @@ impl TranscriptionJobManager {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.display().to_string());
-        let entry = match hm.save_file_entry(file_name, source_name) {
+        let entry = match hm.save_file_entry(file_name, Some(source_name), None) {
             Ok(entry) => entry,
             Err(e) => {
                 remove_recording(&recording);

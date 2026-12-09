@@ -1227,7 +1227,11 @@ language: string | null;
 /**
  * How that language was chosen; `None` before it was recorded.
  */
-language_source: LanguageSource | null }
+language_source: LanguageSource | null; 
+/**
+ * The recorded session this entry is; `None` for a dictation or a file.
+ */
+session: SessionKind | null }
 export type HistoryUpdatePayload = { action: "added"; entry: HistoryEntry } | { action: "updated"; entry: HistoryEntry } | { action: "deleted"; id: number } | { action: "toggled"; id: number }
 /**
  * Result of changing keyboard implementation
@@ -1453,6 +1457,14 @@ uncovered_bindings: string[];
  * warning banner appears and explains why recording refused.
  */
 recorder_blocked: boolean }
+/**
+ * A long recording started from the tray rather than a dictation.
+ */
+export type SessionKind = 
+/**
+ * A meeting, analyzed by the speaking coach.
+ */
+"meeting"
 /**
  * How the transcribe shortcut's key events drive a recording.
  */
