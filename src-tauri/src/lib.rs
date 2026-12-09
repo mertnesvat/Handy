@@ -309,6 +309,10 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             "copy_last_transcript" => {
                 tray::copy_last_transcript(app);
             }
+            // The coordinator toggles it, like a dictation shortcut.
+            "start_meeting" | "stop_meeting" => {
+                signal_handle::send_transcription_input(app, "meeting", "tray");
+            }
             "unload_model" => {
                 let transcription_manager = app.state::<Arc<TranscriptionManager>>();
                 if !transcription_manager.is_model_loaded() {

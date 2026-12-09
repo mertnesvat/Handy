@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ ปุ่มลัดถูกบล็อกโดย Secure Input",
     "language": "ภาษา",
     "autoLanguage": "อัตโนมัติ",
-    "otherLanguages": "ภาษาอื่น"
+    "otherLanguages": "ภาษาอื่น",
+    "startMeeting": "เริ่มบันทึกการประชุม",
+    "stopMeeting": "หยุดบันทึกการประชุม"
   },
   "sidebar": {
     "general": "ทั่วไป",

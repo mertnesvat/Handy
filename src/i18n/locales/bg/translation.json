@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Бързите клавиши са блокирани от Secure Input",
     "language": "Език",
     "autoLanguage": "Автоматично",
-    "otherLanguages": "Други езици"
+    "otherLanguages": "Други езици",
+    "startMeeting": "Започни запис на среща",
+    "stopMeeting": "Спри записа на срещата"
   },
   "sidebar": {
     "general": "Общи",

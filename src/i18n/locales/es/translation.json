@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Atajos bloqueados por Secure Input",
     "language": "Idioma",
     "autoLanguage": "Automático",
-    "otherLanguages": "Otros idiomas"
+    "otherLanguages": "Otros idiomas",
+    "startMeeting": "Iniciar grabación de reunión",
+    "stopMeeting": "Detener grabación de reunión"
   },
   "sidebar": {
     "general": "General",

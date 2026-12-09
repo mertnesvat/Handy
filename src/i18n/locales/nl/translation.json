@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Sneltoetsen geblokkeerd door Secure Input",
     "language": "Taal",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Andere talen"
+    "otherLanguages": "Andere talen",
+    "startMeeting": "Vergaderopname starten",
+    "stopMeeting": "Vergaderopname stoppen"
   },
   "sidebar": {
     "general": "Algemeen",

@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Secure Input ने शॉर्टकट ब्लॉक किए हैं",
     "language": "भाषा",
     "autoLanguage": "ऑटो",
-    "otherLanguages": "अन्य भाषाएँ"
+    "otherLanguages": "अन्य भाषाएँ",
+    "startMeeting": "मीटिंग रिकॉर्डिंग शुरू करें",
+    "stopMeeting": "मीटिंग रिकॉर्डिंग रोकें"
   },
   "sidebar": {
     "general": "सामान्य",

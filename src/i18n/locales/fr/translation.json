@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Raccourcis bloqués par Secure Input",
     "language": "Langue",
     "autoLanguage": "Automatique",
-    "otherLanguages": "Autres langues"
+    "otherLanguages": "Autres langues",
+    "startMeeting": "Démarrer l'enregistrement de la réunion",
+    "stopMeeting": "Arrêter l'enregistrement de la réunion"
   },
   "sidebar": {
     "general": "Général",

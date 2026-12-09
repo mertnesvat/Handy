@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Scorciatoie bloccate da Secure Input",
     "language": "Lingua",
     "autoLanguage": "Automatico",
-    "otherLanguages": "Altre lingue"
+    "otherLanguages": "Altre lingue",
+    "startMeeting": "Avvia registrazione riunione",
+    "stopMeeting": "Interrompi registrazione riunione"
   },
   "sidebar": {
     "general": "Generale",

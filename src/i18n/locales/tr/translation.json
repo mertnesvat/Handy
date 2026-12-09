@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Kısayollar Secure Input tarafından engelleniyor",
     "language": "Dil",
     "autoLanguage": "Otomatik",
-    "otherLanguages": "Diğer Diller"
+    "otherLanguages": "Diğer Diller",
+    "startMeeting": "Toplantı Kaydını Başlat",
+    "stopMeeting": "Toplantı Kaydını Durdur"
   },
   "sidebar": {
     "general": "Genel",

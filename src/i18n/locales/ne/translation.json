@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Secure Input ले सर्टकटहरू रोकेको छ",
     "language": "भाषा",
     "autoLanguage": "स्वतः",
-    "otherLanguages": "अन्य भाषाहरू"
+    "otherLanguages": "अन्य भाषाहरू",
+    "startMeeting": "बैठक रेकर्डिङ सुरु गर्नुहोस्",
+    "stopMeeting": "बैठक रेकर्डिङ रोक्नुहोस्"
   },
   "sidebar": {
     "general": "सामान्य",

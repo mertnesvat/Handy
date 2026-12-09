@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Skróty zablokowane przez Secure Input",
     "language": "Język",
     "autoLanguage": "Automatycznie",
-    "otherLanguages": "Inne języki"
+    "otherLanguages": "Inne języki",
+    "startMeeting": "Rozpocznij nagrywanie spotkania",
+    "stopMeeting": "Zatrzymaj nagrywanie spotkania"
   },
   "sidebar": {
     "general": "Ogólne",

@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ الاختصارات محجوبة بواسطة Secure Input",
     "language": "اللغة",
     "autoLanguage": "تلقائي",
-    "otherLanguages": "لغات أخرى"
+    "otherLanguages": "لغات أخرى",
+    "startMeeting": "بدء تسجيل الاجتماع",
+    "stopMeeting": "إيقاف تسجيل الاجتماع"
   },
   "sidebar": {
     "general": "عام",

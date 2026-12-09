@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ 快捷鍵被 Secure Input 阻擋",
     "language": "語言",
     "autoLanguage": "自動",
-    "otherLanguages": "其他語言"
+    "otherLanguages": "其他語言",
+    "startMeeting": "開始會議錄音",
+    "stopMeeting": "停止會議錄音"
   },
   "sidebar": {
     "general": "一般",

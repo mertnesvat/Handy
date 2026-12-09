@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ A Biztonságos bevitel letiltotta a billentyűparancsokat",
     "language": "Nyelv",
     "autoLanguage": "Automatikus",
-    "otherLanguages": "További nyelvek"
+    "otherLanguages": "További nyelvek",
+    "startMeeting": "Megbeszélés felvételének indítása",
+    "stopMeeting": "Megbeszélés felvételének leállítása"
   },
   "sidebar": {
     "general": "Általános",

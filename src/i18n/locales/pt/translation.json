@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Atalhos bloqueados pelo Secure Input",
     "language": "Idioma",
     "autoLanguage": "Automático",
-    "otherLanguages": "Outros idiomas"
+    "otherLanguages": "Outros idiomas",
+    "startMeeting": "Iniciar gravação da reunião",
+    "stopMeeting": "Parar gravação da reunião"
   },
   "sidebar": {
     "general": "Geral",

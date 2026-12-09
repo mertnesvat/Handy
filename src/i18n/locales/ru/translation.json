@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Сочетания клавиш заблокированы Secure Input",
     "language": "Язык",
     "autoLanguage": "Авто",
-    "otherLanguages": "Другие языки"
+    "otherLanguages": "Другие языки",
+    "startMeeting": "Начать запись встречи",
+    "stopMeeting": "Остановить запись встречи"
   },
   "sidebar": {
     "general": "Общие",

@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Secure Input でショートカットがブロック中",
     "language": "言語",
     "autoLanguage": "自動",
-    "otherLanguages": "その他の言語"
+    "otherLanguages": "その他の言語",
+    "startMeeting": "会議の録音を開始",
+    "stopMeeting": "会議の録音を停止"
   },
   "sidebar": {
     "general": "一般",

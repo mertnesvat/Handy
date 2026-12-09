@@ -1,15 +1,111 @@
 //! Meeting mode: record a meeting from the tray, then a speaking coach
 //! reviews what you said.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
+use log::{error, info, warn};
 use tauri::{AppHandle, Manager};
 
-use crate::actions::strip_think_block;
+use crate::actions::{strip_think_block, FinishGuard, ShortcutAction};
+use crate::audio_toolkit::VadPolicy;
 use crate::llm_client;
-use crate::managers::history::HistoryManager;
+use crate::managers::audio::{recording_notice_code, AudioRecordingManager};
+use crate::managers::history::{HistoryManager, SessionKind};
+use crate::managers::transcription::TranscriptionManager;
+use crate::managers::transcription_jobs::TranscriptionJobManager;
+use crate::notices::{self, Notice, NoticeCode, NoticeSource};
 use crate::settings::{get_settings, APPLE_INTELLIGENCE_PROVIDER_ID};
+use crate::tray::{set_tray_state, TrayIconState};
+
+/// Set while a meeting is recording, so the tray offers to stop it.
+static RECORDING: AtomicBool = AtomicBool::new(false);
+
+pub fn is_recording() -> bool {
+    RECORDING.load(Ordering::Acquire)
+}
+
+/// A cancel ends the meeting without going through [`MeetingAction::stop`].
+pub fn clear_recording() {
+    RECORDING.store(false, Ordering::Release);
+}
+
+/// Records a meeting through the coordinator like a dictation, but quietly:
+/// no overlay (it would show in a screen share), no mute, and no Escape to
+/// cancel, so a long meeting can't be lost to a stray key. On stop it goes
+/// to the background job queue, which transcribes it and runs the coach.
+// shortcut: the whole meeting is held in memory until stop, so quitting
+// mid-meeting loses it; stream it to disk if that starts to matter.
+pub struct MeetingAction;
+
+impl ShortcutAction for MeetingAction {
+    fn start(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
+        let settings = get_settings(app);
+        if settings.selected_model.is_empty() {
+            warn!("Not starting a meeting: no model is selected");
+            app.state::<Arc<TranscriptionManager>>()
+                .raise_no_model_selected();
+            return;
+        }
+        let vad_policy = if settings.vad_enabled {
+            VadPolicy::Offline
+        } else {
+            VadPolicy::Disabled
+        };
+
+        // Set first, so the tray's busy menu already offers Stop.
+        RECORDING.store(true, Ordering::Release);
+        set_tray_state(app, TrayIconState::Recording);
+        let rm = app.state::<Arc<AudioRecordingManager>>();
+        if let Err(err) = rm.try_start_recording(binding_id, vad_policy) {
+            clear_recording();
+            set_tray_state(app, TrayIconState::Idle);
+            notices::raise(
+                app,
+                Notice::new(recording_notice_code(&err), NoticeSource::Dictation)
+                    .with_detail(format!("{err:#}")),
+            );
+            return;
+        }
+        info!("Meeting recording started");
+    }
+
+    fn stop(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
+        clear_recording();
+        set_tray_state(app, TrayIconState::Transcribing);
+        let rm = Arc::clone(&app.state::<Arc<AudioRecordingManager>>());
+        let cancel_generation = rm.cancel_generation();
+        let app = app.clone();
+        let binding_id = binding_id.to_string();
+        std::thread::spawn(move || {
+            // Ends the coordinator's stop and hands the buffers back to the OS.
+            let _guard = FinishGuard(
+                app.clone(),
+                Arc::clone(&app.state::<Arc<TranscriptionManager>>()),
+            );
+            match rm.stop_recording(&binding_id, cancel_generation) {
+                Some(samples) if !samples.is_empty() => {
+                    info!("Meeting recording stopped: {} samples", samples.len());
+                    if let Err(e) = app.state::<Arc<TranscriptionJobManager>>().queue_recording(
+                        &samples,
+                        None,
+                        Some(SessionKind::Meeting),
+                    ) {
+                        error!("Failed to save the meeting recording: {e:#}");
+                        notices::raise(
+                            &app,
+                            Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
+                                .with_detail(format!("{e:#}")),
+                        );
+                    }
+                }
+                _ => warn!("The meeting recording had no audio"),
+            }
+            set_tray_state(&app, TrayIconState::Idle);
+        });
+    }
+}
 
 /// A reasoning model on a long meeting can take a while.
 const ANALYZE_TIMEOUT: Duration = Duration::from_secs(180);

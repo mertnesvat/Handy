@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Zkratky blokuje Secure Input",
     "language": "Jazyk",
     "autoLanguage": "Automaticky",
-    "otherLanguages": "Další jazyky"
+    "otherLanguages": "Další jazyky",
+    "startMeeting": "Spustit nahrávání schůzky",
+    "stopMeeting": "Zastavit nahrávání schůzky"
   },
   "sidebar": {
     "general": "Obecné",

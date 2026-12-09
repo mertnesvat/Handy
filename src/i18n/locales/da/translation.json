@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Genveje blokeret af Secure Input",
     "language": "Sprog",
     "autoLanguage": "Automatisk",
-    "otherLanguages": "Andre sprog"
+    "otherLanguages": "Andre sprog",
+    "startMeeting": "Start optagelse af møde",
+    "stopMeeting": "Stop optagelse af møde"
   },
   "sidebar": {
     "general": "Generelt",

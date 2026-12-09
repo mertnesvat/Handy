@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Tastenkürzel durch Secure Input blockiert",
     "language": "Sprache",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Weitere Sprachen"
+    "otherLanguages": "Weitere Sprachen",
+    "startMeeting": "Meeting-Aufnahme starten",
+    "stopMeeting": "Meeting-Aufnahme beenden"
   },
   "sidebar": {
     "general": "Allgemein",

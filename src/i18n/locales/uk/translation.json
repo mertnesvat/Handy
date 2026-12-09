@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Комбінації клавіш заблоковано Secure Input",
     "language": "Мова",
     "autoLanguage": "Авто",
-    "otherLanguages": "Інші мови"
+    "otherLanguages": "Інші мови",
+    "startMeeting": "Почати запис зустрічі",
+    "stopMeeting": "Зупинити запис зустрічі"
   },
   "sidebar": {
     "general": "Загальні",

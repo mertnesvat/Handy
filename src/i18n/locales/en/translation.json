@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Shortcuts blocked by Secure Input",
     "language": "Language",
     "autoLanguage": "Auto",
-    "otherLanguages": "Other Languages"
+    "otherLanguages": "Other Languages",
+    "startMeeting": "Start Meeting Recording",
+    "stopMeeting": "Stop Meeting Recording"
   },
   "sidebar": {
     "general": "General",

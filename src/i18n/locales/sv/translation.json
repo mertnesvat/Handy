@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Kortkommandon blockeras av Secure Input",
     "language": "Språk",
     "autoLanguage": "Automatiskt",
-    "otherLanguages": "Andra språk"
+    "otherLanguages": "Andra språk",
+    "startMeeting": "Starta mötesinspelning",
+    "stopMeeting": "Stoppa mötesinspelning"
   },
   "sidebar": {
     "general": "Allmänt",
