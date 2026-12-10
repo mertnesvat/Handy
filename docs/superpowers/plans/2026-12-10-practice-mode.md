@@ -9,6 +9,7 @@
 **Tech Stack:** Rust (Tauri 2, tauri-specta, rusqlite), React + TypeScript, zustand, Tailwind v4, i18next.
 
 **Spec:** the conversation of 2026-12-09/10, as played back and approved by Mert:
+
 - For everyday talk (work, friends, family) and for learning the frameworks; app only, not the menu bar.
 - The framework is picked before speaking and its steps stay on screen; a small "How it works" explains each step.
 - Six frameworks: PREP, STAR, What? So what? Now what?, BLUF, SCQA, Past–Present–Future.
@@ -37,10 +38,12 @@
 ### Task 1: Backend
 
 **Files:**
+
 - Create: `src-tauri/src/practice.rs`
 - Modify: `src-tauri/src/managers/history.rs`, `src-tauri/src/session.rs`, `src-tauri/src/managers/transcription_jobs.rs`, `src-tauri/src/actions.rs`, `src-tauri/src/tray.rs`, `src-tauri/src/utils.rs`, `src-tauri/src/lib.rs`
 
 **Interfaces (produces):**
+
 - `SessionKind::Practice` (`"practice"`).
 - `PracticeFramework { Prep, Star, WhatSoWhatNowWhat, Bluf, Scqa, PastPresentFuture }` (snake_case serde) and `PracticeSetup { framework, topic: String }`.
 - `HistoryEntry.practice: Option<PracticeSetup>`.
@@ -56,6 +59,7 @@
 ### Task 2: Practice page, History label, translations
 
 **Files:**
+
 - Create: `src/components/settings/practice/PracticeSettings.tsx`, `src/stores/practiceStore.ts`
 - Modify: `src/components/Sidebar.tsx`, `src/components/settings/index.ts`, `src/components/settings/history/HistorySettings.tsx`, `src/bindings.ts` (regenerated), `src/i18n/locales/*/translation.json`
 

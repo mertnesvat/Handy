@@ -2,7 +2,7 @@
 
 Living doc. Every decision gets a date. Open questions stay here until answered.
 
-## The two features
+## The features
 
 ### 1. Speech Coach (main)
 
@@ -20,6 +20,10 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - translate and summarize what we talked about, and pull out the interesting bits
 - ask fun questions: who won the argument, IQ guesses, ...
 - generate character prompts for each of us from the talk
+
+### 3. Practice (learn)
+
+Pick a speaking framework, get a random everyday topic, talk for one minute, and get feedback on how well I followed the framework. For everyday talk with friends and family as well as work, and to learn the frameworks themselves.
 
 ## What Handy already has (checked 2026-12-09)
 
@@ -57,6 +61,18 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
   - Each call stands alone, with no comparison to earlier calls.
   - The transcript uses my language setting (Auto at the moment), so Turkish stays Turkish and the AI translates it.
   - Meetings and friends calls share one module, `src-tauri/src/session.rs`. Both prompts are in it.
+- 2026-12-10: Practice, from the conversation _(decided)_:
+  - It lives on its own **Practice** page in the app, not in the menu bar.
+  - I pick the framework **before** I speak, and its steps stay on screen. A "How it works" fold explains each step.
+  - Six frameworks: PREP, STAR, What? So what? Now what?, BLUF, SCQA, Past–Present–Future. PAS, BAB, Hook–Story–Offer and Monroe's are left out because they're for selling.
+  - It stops by itself at 1:00, and I can stop early.
+  - The feedback covers structure and clarity, not grammar, and rewrites my answer in the framework. I can answer in English or Turkish; the feedback is in English.
+- 2026-12-10: Practice calls (Claude, not yet confirmed by me):
+  - The AI writes each topic, so it fits the framework (an opinion for PREP, a story for STAR). A random everyday theme (family, food, money…) keeps topics varied. Asking for a topic needs the Post Process provider, like the feedback does.
+  - Each practice is saved in History as "Practice", with its framework and topic, so it can be re-run from there.
+  - Practices keep filler words, so the feedback can mention them.
+  - While a practice records, the menu bar keeps Cancel (no Stop item); the page has Stop.
+  - The code is in `src-tauri/src/practice.rs` (frameworks, prompts, timer) and `src/components/settings/practice/`.
 
 ## Open questions
 
@@ -71,7 +87,10 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - [ ] Feature 1: try a real meeting (quit the installed Handy, then `bun run tauri dev`) and tune the prompt in `src-tauri/src/session.rs`.
 - [x] Feature 2, friends mode: built on this branch. Plan: `docs/superpowers/plans/2026-12-09-friends-mode.md`.
 - [ ] Feature 2: try a real call on speaker and tune `friends_prompt` in `src-tauri/src/session.rs`.
+- [x] Feature 3, practice: built on this branch. Plan: `docs/superpowers/plans/2026-12-10-practice-mode.md`.
+- [ ] Feature 3: try a few practices and tune `topic_prompt` and `feedback_prompt` in `src-tauri/src/practice.rs`.
 - [ ] Later, maybe: ask your own questions about a call or meeting from History.
+- [ ] Later, maybe: track practice results over time (which steps I keep missing).
 
 ## Known limits (v1)
 
@@ -84,4 +103,6 @@ Record a 20–30 min WhatsApp call with friends (often in Turkish), then:
 - Friends calls have no speaker labels. The AI works out who said what from names and context, so saying names during the call helps.
 - A friends recap translates the highlights, not the whole call. A full translation of 30 minutes wouldn't fit in one reply (Anthropic replies are capped at 4096 tokens).
 - If the language setting is changed from Auto to English, a Turkish call gets transcribed as broken English.
+- A practice compares nothing with earlier practices yet; each one stands alone.
+- Topics are written by the AI, so they need the Post Process provider and take a few seconds each.
 - The coach only sees what the speech model wrote. A small model like Qwen3-ASR 0.6B makes its own mistakes, and the coach is told not to blame you for them.

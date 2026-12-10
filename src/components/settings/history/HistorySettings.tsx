@@ -15,6 +15,7 @@ import {
   FileAudio,
   FilePlus,
   FolderOpen,
+  GraduationCap,
   PhoneCall,
   RotateCcw,
   Star,
@@ -33,6 +34,7 @@ import {
   type SessionKind,
 } from "@/bindings";
 import { useOsType } from "@/hooks/useOsType";
+import { FRAMEWORK_KEYS } from "@/lib/practice";
 import {
   useTranscriptionJobsStore,
   type ActiveJobStatus,
@@ -86,6 +88,11 @@ const SESSION_DISPLAY: Record<
     icon: PhoneCall,
     label: "settings.history.friendsCall",
     report: "settings.history.callRecap",
+  },
+  practice: {
+    icon: GraduationCap,
+    label: "settings.history.practice",
+    report: "settings.history.practiceFeedback",
   },
 };
 
@@ -587,7 +594,13 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
             )}
             {t(session.report)}
           </summary>
-          <div className="mt-3 select-text cursor-text">
+          <div dir="auto" className="mt-3 select-text cursor-text">
+            {entry.practice && (
+              <p className="mb-2 text-sm font-medium">
+                {t(`${FRAMEWORK_KEYS[entry.practice.framework]}.name`)} ·{" "}
+                {entry.practice.topic}
+              </p>
+            )}
             <MarkdownContent markdown={report} />
           </div>
         </details>

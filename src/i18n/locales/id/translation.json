@@ -23,7 +23,8 @@
     "postProcessing": "Pascaproses",
     "history": "Riwayat",
     "debug": "Debug",
-    "about": "Tentang"
+    "about": "Tentang",
+    "practice": "Latihan"
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
@@ -726,7 +727,9 @@
       "meeting": "Rapat",
       "meetingReport": "Laporan pelatih",
       "friendsCall": "Panggilan teman",
-      "callRecap": "Ringkasan panggilan"
+      "callRecap": "Ringkasan panggilan",
+      "practice": "Latihan",
+      "practiceFeedback": "Umpan Balik Latihan"
     },
     "debug": {
       "title": "Debug",
@@ -1004,5 +1007,61 @@
     "learnMore": "Cara memperbaiki",
     "recorderBlocked": "Pintasan tidak dapat direkam saat ini — macOS Secure Input memblokir peristiwa tombol. Selesaikan peringatan Secure Input terlebih dahulu.",
     "dismiss": "Tutup"
+  },
+  "practice": {
+    "title": "Latihan",
+    "framework": "Kerangka",
+    "howItWorks": "Cara Kerja",
+    "topic": "Topik Anda",
+    "newTopic": "Topik Baru",
+    "findingTopic": "Mencari topik...",
+    "topicFailed": "Gagal mendapatkan topik: {{error}}",
+    "start": "Mulai Bicara",
+    "stop": "Berhenti",
+    "starting": "Memulai...",
+    "hint": "Bicaralah satu menit dan ikuti langkah di atas. Berhenti sendiri.",
+    "listening": "Mendengarkan kembali...",
+    "assessing": "Mengambil umpan balik...",
+    "feedback": "Umpan Balik",
+    "noFeedback": "Handy tidak bisa mendapatkan umpan balik kali ini. Pemberitahuan menjelaskan alasannya, dan Anda bisa mencoba lagi dari Riwayat.",
+    "busy": "Handy sedang merekam. Selesaikan itu dulu.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Poin → Alasan → Contoh → Poin",
+        "when": "Pakai untuk menyampaikan pendapat agar mudah diingat.",
+        "guide": "Poin — Sampaikan pendapat Anda dalam satu kalimat.\nAlasan — Jelaskan mengapa Anda berpikir begitu.\nContoh — Beri kasus nyata atau cerita singkat.\nPoin — Ulangi pendapat Anda sebagai penutup."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situasi → Tugas → Tindakan → Hasil",
+        "when": "Pakai untuk menceritakan sesuatu yang pernah Anda lakukan.",
+        "guide": "Situasi — Di mana dan kapan kejadiannya.\nTugas — Apa yang harus Anda lakukan atau selesaikan.\nTindakan — Apa yang Anda lakukan.\nHasil — Bagaimana akhirnya dan apa yang Anda pelajari."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Apa? Lalu kenapa? Sekarang apa?",
+        "steps": "Apa? → Lalu kenapa? → Sekarang apa?",
+        "when": "Pakai untuk membagikan kabar atau hal yang terjadi.",
+        "guide": "Apa? — Apa yang terjadi, fakta apa adanya.\nLalu kenapa? — Mengapa itu penting.\nSekarang apa? — Apa yang terjadi selanjutnya, atau apa yang harus dilakukan."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Intinya → Rincian penting → Langkah berikutnya",
+        "when": "Pakai saat waktu terbatas dan pendengar butuh jawabannya lebih dulu.",
+        "guide": "Intinya — Kesimpulan atau permintaan Anda, lebih dulu.\nRincian penting — Hanya yang perlu diketahui pendengar.\nLangkah berikutnya — Apa yang terjadi sekarang, atau apa yang Anda butuhkan dari mereka."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situasi → Komplikasi → Pertanyaan → Jawaban",
+        "when": "Pakai untuk menjelaskan masalah dan solusi Anda.",
+        "guide": "Situasi — Latar yang disepakati semua orang.\nKomplikasi — Apa yang berubah atau salah.\nPertanyaan — Pertanyaan yang muncul dari situ.\nJawaban — Jawaban atau solusi Anda."
+      },
+      "pastPresentFuture": {
+        "name": "Masa Lalu, Masa Kini, Masa Depan",
+        "steps": "Masa lalu → Masa kini → Masa depan",
+        "when": "Pakai untuk memberi kabar terbaru atau menjelaskan perubahan sesuatu.",
+        "guide": "Masa lalu — Bagaimana dulunya.\nMasa kini — Bagaimana sekarang.\nMasa depan — Ke mana arahnya, atau apa yang akan Anda lakukan."
+      }
+    }
   }
 }

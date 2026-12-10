@@ -1029,6 +1029,34 @@ async updateRecordingRetentionPeriod(period: string) : Promise<Result<null, stri
 }
 },
 /**
+ * Asks the Post Process provider for a topic that suits `framework`.
+ */
+async practiceTopic(framework: PracticeFramework) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("practice_topic", { framework }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Starts recording a practice; fails while Handy is already recording.
+ */
+async startPractice(setup: PracticeSetup) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("start_practice", { setup }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Stops the practice being recorded, if there is one.
+ */
+async stopPractice() : Promise<void> {
+    await TAURI_INVOKE("stop_practice");
+},
+/**
  * Checks if the Mac is a laptop by detecting battery presence
  * 
  * This uses pmset to check for battery information.
@@ -1066,6 +1094,7 @@ async dismissOverlayNotice() : Promise<void> {
 export const events = __makeEvents__<{
 historyUpdatePayload: HistoryUpdatePayload,
 noticesChanged: NoticesChanged,
+practiceState: PracticeState,
 recordingStateEvent: RecordingStateEvent,
 streamPhaseEvent: StreamPhaseEvent,
 streamTextEvent: StreamTextEvent,
@@ -1074,6 +1103,7 @@ transcriptionJob: TranscriptionJob
 }>({
 historyUpdatePayload: "history-update-payload",
 noticesChanged: "notices-changed",
+practiceState: "practice-state",
 recordingStateEvent: "recording-state-event",
 streamPhaseEvent: "stream-phase-event",
 streamTextEvent: "stream-text-event",
@@ -1231,7 +1261,11 @@ language_source: LanguageSource | null;
 /**
  * The recorded session this entry is; `None` for a dictation or a file.
  */
-session: SessionKind | null }
+session: SessionKind | null; 
+/**
+ * What a practice was asked to do; `None` for anything else.
+ */
+practice: PracticeSetup | null }
 export type HistoryUpdatePayload = { action: "added"; entry: HistoryEntry } | { action: "updated"; entry: HistoryEntry } | { action: "deleted"; id: number } | { action: "toggled"; id: number }
 /**
  * Result of changing keyboard implementation
@@ -1398,6 +1432,32 @@ export type PostProcessApiFormat =
 "anthropic"
 export type PostProcessProvider = { id: string; label: string; base_url: string; allow_base_url_edit?: boolean; models_endpoint?: string | null; supports_structured_output?: boolean; api_format?: PostProcessApiFormat }
 /**
+ * A way to structure what you say.
+ */
+export type PracticeFramework = "prep" | "star" | "what_so_what_now_what" | "bluf" | "scqa" | "past_present_future"
+/**
+ * The framework and topic of one practice. Saved with its History entry,
+ * so a re-run still knows what was asked.
+ */
+export type PracticeSetup = { framework: PracticeFramework; topic: string }
+/**
+ * What the Practice page follows.
+ */
+export type PracticeState = 
+/**
+ * Recording; it stops by itself after `seconds`.
+ */
+{ state: "recording"; seconds: number } | 
+/**
+ * Saved to History and queued for feedback.
+ */
+{ state: "saved"; entry_id: number } | 
+/**
+ * Over with nothing to assess: it didn't start, was cancelled or had no
+ * speech. A notice says why when something went wrong.
+ */
+{ state: "ended" }
+/**
  * Recording phase events for windows that follow along (onboarding's Try it).
  */
 export type RecordingPhase = 
@@ -1468,7 +1528,12 @@ export type SessionKind =
 /**
  * A call with friends on speaker, recapped for fun.
  */
-"friends_call"
+"friends_call" | 
+/**
+ * A one-minute talk from the Practice page, assessed against a
+ * speaking framework.
+ */
+"practice"
 /**
  * How the transcribe shortcut's key events drive a recording.
  */

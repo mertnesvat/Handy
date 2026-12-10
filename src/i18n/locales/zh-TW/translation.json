@@ -23,7 +23,8 @@
     "postProcessing": "後處理",
     "history": "歷史紀錄",
     "debug": "偵錯",
-    "about": "關於"
+    "about": "關於",
+    "practice": "練習"
   },
   "onboarding": {
     "customModelDescription": "官方不支援",
@@ -726,7 +727,9 @@
       "meeting": "會議",
       "meetingReport": "教練報告",
       "friendsCall": "好友通話",
-      "callRecap": "通話回顧"
+      "callRecap": "通話回顧",
+      "practice": "練習",
+      "practiceFeedback": "練習回饋"
     },
     "debug": {
       "title": "偵錯",
@@ -1004,5 +1007,61 @@
     "learnMore": "如何解決",
     "recorderBlocked": "目前無法錄製快捷鍵——macOS 的 Secure Input 正在阻擋按鍵事件。請先解決 Secure Input 警告。",
     "dismiss": "關閉"
+  },
+  "practice": {
+    "title": "口語練習",
+    "framework": "框架",
+    "howItWorks": "使用方式",
+    "topic": "你的主題",
+    "newTopic": "換個主題",
+    "findingTopic": "正在找主題...",
+    "topicFailed": "無法取得主題：{{error}}",
+    "start": "開始說話",
+    "stop": "停止",
+    "starting": "正在開始...",
+    "hint": "照上面的步驟說一分鐘，時間到會自動停止。",
+    "listening": "正在回聽...",
+    "assessing": "正在取得回饋...",
+    "feedback": "回饋",
+    "noFeedback": "這次 Handy 無法取得回饋。原因請見通知，你可以在歷史紀錄中重試。",
+    "busy": "Handy 正在錄音，請先結束目前的錄音。",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "觀點 → 理由 → 例子 → 觀點",
+        "when": "用來表達看法，並讓人記住。",
+        "guide": "觀點 — 用一句話說出你的觀點。\n理由 — 說說為什麼這麼想。\n例子 — 舉一個真實的例子或小故事。\n觀點 — 最後再重複一次觀點。"
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "情境 → 任務 → 行動 → 結果",
+        "when": "用來講你做過的一件事。",
+        "guide": "情境 — 事情發生的時間和地點。\n任務 — 你要做什麼或解決什麼。\n行動 — 你做了什麼。\n結果 — 結果如何，你學到了什麼。"
+      },
+      "whatSoWhatNowWhat": {
+        "name": "是什麼？那又如何？接下來呢？",
+        "steps": "是什麼？ → 那又如何？ → 接下來呢？",
+        "when": "用來分享消息或剛發生的事。",
+        "guide": "是什麼？ — 發生了什麼，只說事實。\n那又如何？ — 為什麼重要。\n接下來呢？ — 接下來會怎樣，或該做什麼。"
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "結論 → 關鍵細節 → 下一步",
+        "when": "時間緊、聽的人想先聽答案時用。",
+        "guide": "結論 — 先說結論或請求。\n關鍵細節 — 只說對方需要知道的。\n下一步 — 現在會怎樣，或你需要對方做什麼。"
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "情境 → 衝突 → 問題 → 答案",
+        "when": "用來說明問題和解決辦法。",
+        "guide": "情境 — 大家都認同的背景。\n衝突 — 什麼變了，或哪裡出了問題。\n問題 — 由此引出的問題。\n答案 — 你的答案或解決辦法。"
+      },
+      "pastPresentFuture": {
+        "name": "過去、現在、未來",
+        "steps": "過去 → 現在 → 未來",
+        "when": "用來交代近況，或說明事情的變化。",
+        "guide": "過去 — 以前是什麼樣。\n現在 — 現在是什麼樣。\n未來 — 接下來會怎樣，或你打算做什麼。"
+      }
+    }
   }
 }

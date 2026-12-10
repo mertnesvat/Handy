@@ -23,7 +23,8 @@
     "postProcessing": "Post-traitement",
     "history": "Historique",
     "debug": "Débogage",
-    "about": "À propos"
+    "about": "À propos",
+    "practice": "Entraînement"
   },
   "onboarding": {
     "customModelDescription": "Non officiellement pris en charge",
@@ -726,7 +727,9 @@
       "meeting": "Réunion",
       "meetingReport": "Rapport du coach",
       "friendsCall": "Appel entre amis",
-      "callRecap": "Résumé de l'appel"
+      "callRecap": "Résumé de l'appel",
+      "practice": "Entraînement",
+      "practiceFeedback": "Retour sur l'entraînement"
     },
     "debug": {
       "title": "Débogage",
@@ -1004,5 +1007,61 @@
     "learnMore": "Comment résoudre ce problème",
     "recorderBlocked": "Impossible d'enregistrer un raccourci pour le moment : Secure Input de macOS bloque les événements clavier. Résolvez d'abord l'avertissement Secure Input.",
     "dismiss": "Ignorer"
+  },
+  "practice": {
+    "title": "Entraînement",
+    "framework": "Méthode",
+    "howItWorks": "Comment ça marche",
+    "topic": "Votre sujet",
+    "newTopic": "Nouveau sujet",
+    "findingTopic": "Recherche d'un sujet...",
+    "topicFailed": "Impossible d'obtenir un sujet : {{error}}",
+    "start": "Commencer à parler",
+    "stop": "Arrêter",
+    "starting": "Démarrage...",
+    "hint": "Parlez pendant une minute en suivant les étapes ci-dessus. Il s'arrête tout seul.",
+    "listening": "Réécoute en cours...",
+    "assessing": "Récupération du retour...",
+    "feedback": "Retour",
+    "noFeedback": "Handy n'a pas pu obtenir de retour cette fois. La notification explique pourquoi, et vous pouvez réessayer depuis l'Historique.",
+    "busy": "Handy enregistre déjà. Terminez d'abord cet enregistrement.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Point → Raison → Exemple → Point",
+        "when": "Pour donner votre avis et le faire retenir.",
+        "guide": "Point — Dites votre avis en une phrase.\nRaison — Dites pourquoi vous le pensez.\nExemple — Donnez un cas réel ou une courte histoire.\nPoint — Répétez votre avis pour conclure."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situation → Tâche → Action → Résultat",
+        "when": "Pour raconter quelque chose que vous avez fait.",
+        "guide": "Situation — Où et quand c'est arrivé.\nTâche — Ce que vous deviez faire ou résoudre.\nAction — Ce que vous avez fait.\nRésultat — Comment ça s'est fini et ce que vous avez appris."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Quoi ? Et alors ? Et maintenant ?",
+        "steps": "Quoi ? → Et alors ? → Et maintenant ?",
+        "when": "Pour partager une nouvelle ou quelque chose qui s'est passé.",
+        "guide": "Quoi ? — Ce qui s'est passé, les faits simples.\nEt alors ? — Pourquoi c'est important.\nEt maintenant ? — Ce qui suit, ou ce qu'il faut faire."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "L'essentiel → Détails clés → Prochaine étape",
+        "when": "Quand le temps manque et que l'auditeur veut d'abord la réponse.",
+        "guide": "L'essentiel — Votre conclusion ou demande, d'abord.\nDétails clés — Seulement ce que l'auditeur doit savoir.\nProchaine étape — Ce qui se passe maintenant, ou ce qu'il vous faut d'eux."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situation → Complication → Question → Réponse",
+        "when": "Pour expliquer un problème et votre solution.",
+        "guide": "Situation — Le contexte sur lequel tout le monde s'accorde.\nComplication — Ce qui a changé ou mal tourné.\nQuestion — La question que cela soulève.\nRéponse — Votre réponse ou votre solution."
+      },
+      "pastPresentFuture": {
+        "name": "Passé, présent, futur",
+        "steps": "Passé → Présent → Futur",
+        "when": "Pour faire le point ou décrire comment quelque chose a changé.",
+        "guide": "Passé — Comment c'était.\nPrésent — Comment c'est maintenant.\nFutur — Où ça va, ou ce que vous ferez."
+      }
+    }
   }
 }

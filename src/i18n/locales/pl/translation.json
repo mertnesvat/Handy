@@ -23,7 +23,8 @@
     "postProcessing": "Postproces",
     "history": "Historia",
     "debug": "Debugowanie",
-    "about": "O programie"
+    "about": "O programie",
+    "practice": "Ćwiczenia"
   },
   "onboarding": {
     "customModelDescription": "Nieoficjalnie wspierane",
@@ -726,7 +727,9 @@
       "meeting": "Spotkanie",
       "meetingReport": "Raport coacha",
       "friendsCall": "Rozmowa ze znajomymi",
-      "callRecap": "Podsumowanie rozmowy"
+      "callRecap": "Podsumowanie rozmowy",
+      "practice": "Ćwiczenie",
+      "practiceFeedback": "Opinia o ćwiczeniu"
     },
     "debug": {
       "title": "Debugowanie",
@@ -1004,5 +1007,61 @@
     "learnMore": "Jak to naprawić",
     "recorderBlocked": "Nie można teraz nagrać skrótu — Secure Input w macOS blokuje zdarzenia klawiszy. Najpierw rozwiąż ostrzeżenie o Secure Input.",
     "dismiss": "Odrzuć"
+  },
+  "practice": {
+    "title": "Ćwiczenie mówienia",
+    "framework": "Schemat",
+    "howItWorks": "Jak to działa",
+    "topic": "Twój temat",
+    "newTopic": "Nowy temat",
+    "findingTopic": "Szukam tematu...",
+    "topicFailed": "Nie udało się pobrać tematu: {{error}}",
+    "start": "Zacznij mówić",
+    "stop": "Zatrzymaj",
+    "starting": "Uruchamiam...",
+    "hint": "Mów przez minutę, trzymając się kroków powyżej. Nagranie zatrzyma się samo.",
+    "listening": "Odsłuchuję nagranie...",
+    "assessing": "Przygotowuję opinię...",
+    "feedback": "Opinia",
+    "noFeedback": "Handy nie mógł tym razem przygotować opinii. Powód jest w powiadomieniu, a ponownie spróbujesz w Historii.",
+    "busy": "Handy już nagrywa. Najpierw to zakończ.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Teza → Powód → Przykład → Teza",
+        "when": "Użyj, by przedstawić opinię i zapaść w pamięć.",
+        "guide": "Teza — Powiedz, co myślisz, jednym zdaniem.\nPowód — Powiedz, dlaczego tak uważasz.\nPrzykład — Podaj prawdziwy przypadek lub krótką historię.\nTeza — Na koniec powtórz swoją tezę."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Sytuacja → Zadanie → Działanie → Rezultat",
+        "when": "Użyj, by opowiedzieć o czymś, co zrobiłeś.",
+        "guide": "Sytuacja — Gdzie i kiedy to było.\nZadanie — Co trzeba było zrobić lub rozwiązać.\nDziałanie — Co zrobiłeś.\nRezultat — Jak się skończyło i czego się nauczyłeś."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Co? I co z tego? Co teraz?",
+        "steps": "Co? → I co z tego? → Co teraz?",
+        "when": "Użyj, by podzielić się nowiną lub tym, co się wydarzyło.",
+        "guide": "Co? — Co się stało, same fakty.\nI co z tego? — Dlaczego to ważne.\nCo teraz? — Co dalej albo co zrobić."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Wniosek → Kluczowe szczegóły → Następny krok",
+        "when": "Użyj, gdy brakuje czasu, a słuchacz chce najpierw poznać odpowiedź.",
+        "guide": "Wniosek — Najpierw wniosek lub prośba.\nKluczowe szczegóły — Tylko to, co słuchacz musi wiedzieć.\nNastępny krok — Co teraz się stanie albo czego od nich potrzebujesz."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Sytuacja → Komplikacja → Pytanie → Odpowiedź",
+        "when": "Użyj, by wyjaśnić problem i swoje rozwiązanie.",
+        "guide": "Sytuacja — Tło, z którym wszyscy się zgadzają.\nKomplikacja — Co się zmieniło lub poszło nie tak.\nPytanie — Pytanie, które z tego wynika.\nOdpowiedź — Twoja odpowiedź lub rozwiązanie."
+      },
+      "pastPresentFuture": {
+        "name": "Przeszłość, teraźniejszość, przyszłość",
+        "steps": "Przeszłość → Teraźniejszość → Przyszłość",
+        "when": "Użyj, by nadrobić zaległości lub opisać, jak coś się zmieniło.",
+        "guide": "Przeszłość — Jak było.\nTeraźniejszość — Jak jest teraz.\nPrzyszłość — Dokąd to zmierza albo co zrobisz."
+      }
+    }
   }
 }

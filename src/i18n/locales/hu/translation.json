@@ -23,7 +23,8 @@
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "practice": "Gyakorlás"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
@@ -726,7 +727,9 @@
       "meeting": "Megbeszélés",
       "meetingReport": "Coach-jelentés",
       "friendsCall": "Baráti hívás",
-      "callRecap": "Hívás összefoglalója"
+      "callRecap": "Hívás összefoglalója",
+      "practice": "Gyakorlás",
+      "practiceFeedback": "Gyakorlási visszajelzés"
     },
     "debug": {
       "title": "Hibakeresés",
@@ -1004,5 +1007,61 @@
     "learnMore": "Megoldás",
     "recorderBlocked": "Most nem lehet billentyűparancsot rögzíteni: a macOS Biztonságos bevitele blokkolja a billentyűeseményeket. Előbb szüntesd meg a Biztonságos bevitel okozta problémát.",
     "dismiss": "Elrejtés"
+  },
+  "practice": {
+    "title": "Gyakorlás",
+    "framework": "Szerkezet",
+    "howItWorks": "Hogyan működik",
+    "topic": "A témád",
+    "newTopic": "Új téma",
+    "findingTopic": "Téma keresése...",
+    "topicFailed": "Nem sikerült témát kapni: {{error}}",
+    "start": "Beszélni kezdek",
+    "stop": "Leállítás",
+    "starting": "Indítás...",
+    "hint": "Beszélj egy percig, és kövesd a fenti lépéseket. Magától leáll.",
+    "listening": "Visszahallgatás...",
+    "assessing": "Visszajelzés kérése...",
+    "feedback": "Visszajelzés",
+    "noFeedback": "A Handy ezúttal nem kapott visszajelzést. Az értesítés megmondja az okot, és az Előzményekből újra próbálhatod.",
+    "busy": "A Handy már felvesz. Előbb fejezd be azt.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Állítás → Indok → Példa → Állítás",
+        "when": "Használd, ha véleményt mondasz, és azt szeretnéd, hogy megmaradjon.",
+        "guide": "Állítás — Mondd el a véleményed egy mondatban.\nIndok — Mondd el, miért gondolod így.\nPélda — Hozz egy valós esetet vagy egy rövid történetet.\nÁllítás — Zárásként ismételd meg a véleményed."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Helyzet → Feladat → Tett → Eredmény",
+        "when": "Használd, ha elmesélsz valamit, amit megtettél.",
+        "guide": "Helyzet — Hol és mikor történt.\nFeladat — Mit kellett megtenned vagy megoldanod.\nTett — Mit tettél.\nEredmény — Hogyan végződött, és mit tanultál."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Mi történt? És akkor? És most?",
+        "steps": "Mi történt? → És akkor? → És most?",
+        "when": "Használd, ha hírt vagy megtörtént dolgot osztasz meg.",
+        "guide": "Mi történt? — Mi történt, csak a tények.\nÉs akkor? — Miért számít.\nÉs most? — Mi következik, vagy mit kell tenni."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Lényeg → Fő részletek → Következő lépés",
+        "when": "Használd, ha kevés az idő, és a hallgatónak először a válasz kell.",
+        "guide": "Lényeg — A következtetésed vagy kérésed, elsőként.\nFő részletek — Csak amit a hallgatónak tudnia kell.\nKövetkező lépés — Mi történik most, vagy mire van szükséged tőlük."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Helyzet → Bonyodalom → Kérdés → Válasz",
+        "when": "Használd, ha egy problémát és a megoldásodat magyarázod el.",
+        "guide": "Helyzet — A háttér, amiben mindenki egyetért.\nBonyodalom — Mi változott meg, vagy mi romlott el.\nKérdés — Az ebből adódó kérdés.\nVálasz — A válaszod vagy megoldásod."
+      },
+      "pastPresentFuture": {
+        "name": "Múlt, jelen, jövő",
+        "steps": "Múlt → Jelen → Jövő",
+        "when": "Használd, ha naprakésszé teszel valakit, vagy leírod, mi változott.",
+        "guide": "Múlt — Milyen volt.\nJelen — Milyen most.\nJövő — Merre tart, vagy mit fogsz tenni."
+      }
+    }
   }
 }

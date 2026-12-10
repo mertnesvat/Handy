@@ -23,7 +23,8 @@
     "postProcessing": "Naverwerking",
     "history": "Geschiedenis",
     "debug": "Probleemoplossing",
-    "about": "Over Handy"
+    "about": "Over Handy",
+    "practice": "Oefenen"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -726,7 +727,9 @@
       "meeting": "Vergadering",
       "meetingReport": "Coachrapport",
       "friendsCall": "Gesprek met vrienden",
-      "callRecap": "Samenvatting van het gesprek"
+      "callRecap": "Samenvatting van het gesprek",
+      "practice": "Oefening",
+      "practiceFeedback": "Oefenfeedback"
     },
     "debug": {
       "title": "Probleemoplossing",
@@ -1004,5 +1007,61 @@
     "learnMore": "Hoe je dit oplost",
     "recorderBlocked": "Sneltoetsen kunnen nu niet worden opgenomen — Secure Input van macOS blokkeert toetsgebeurtenissen. Los eerst de Secure Input-waarschuwing op.",
     "dismiss": "Sluiten"
+  },
+  "practice": {
+    "title": "Spreekoefening",
+    "framework": "Structuur",
+    "howItWorks": "Zo werkt het",
+    "topic": "Jouw onderwerp",
+    "newTopic": "Nieuw onderwerp",
+    "findingTopic": "Onderwerp zoeken...",
+    "topicFailed": "Kon geen onderwerp ophalen: {{error}}",
+    "start": "Begin met praten",
+    "stop": "Stop",
+    "starting": "Starten...",
+    "hint": "Praat een minuut en volg de stappen hierboven. Het stopt vanzelf.",
+    "listening": "Terugluisteren...",
+    "assessing": "Feedback ophalen...",
+    "feedback": "Feedback",
+    "noFeedback": "Handy kon deze keer geen feedback krijgen. De melding legt uit waarom. Je kunt het opnieuw proberen via Geschiedenis.",
+    "busy": "Handy neemt al op. Rond dat eerst af.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Standpunt → Reden → Voorbeeld → Standpunt",
+        "when": "Gebruik dit om je mening te geven en onthouden te worden.",
+        "guide": "Standpunt — Zeg je mening in één zin.\nReden — Zeg waarom je dat vindt.\nVoorbeeld — Geef een echt voorbeeld of een kort verhaal.\nStandpunt — Herhaal je mening om af te sluiten."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situatie → Taak → Actie → Resultaat",
+        "when": "Gebruik dit om te vertellen over iets wat je hebt gedaan.",
+        "guide": "Situatie — Waar en wanneer het gebeurde.\nTaak — Wat je moest doen of oplossen.\nActie — Wat je deed.\nResultaat — Hoe het afliep en wat je leerde."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Wat? En nu? Wat dan?",
+        "steps": "Wat? → En nu? → Wat dan?",
+        "when": "Gebruik dit om nieuws of een gebeurtenis te delen.",
+        "guide": "Wat? — Wat er gebeurde, de kale feiten.\nEn nu? — Waarom het ertoe doet.\nWat dan? — Wat er nu volgt, of wat te doen."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Conclusie → Belangrijkste details → Volgende stap",
+        "when": "Gebruik dit als er weinig tijd is en de luisteraar eerst het antwoord wil.",
+        "guide": "Conclusie — Je conclusie of vraag, als eerste.\nBelangrijkste details — Alleen wat de luisteraar moet weten.\nVolgende stap — Wat er nu gebeurt, of wat je van ze nodig hebt."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situatie → Complicatie → Vraag → Antwoord",
+        "when": "Gebruik dit om een probleem en je oplossing uit te leggen.",
+        "guide": "Situatie — De achtergrond waar iedereen het over eens is.\nComplicatie — Wat er veranderde of misging.\nVraag — De vraag die dat oproept.\nAntwoord — Jouw antwoord of oplossing."
+      },
+      "pastPresentFuture": {
+        "name": "Verleden, heden, toekomst",
+        "steps": "Verleden → Heden → Toekomst",
+        "when": "Gebruik dit om bij te praten of te laten zien hoe iets veranderd is.",
+        "guide": "Verleden — Hoe het was.\nHeden — Hoe het nu is.\nToekomst — Waar het heen gaat, of wat je gaat doen."
+      }
+    }
   }
 }

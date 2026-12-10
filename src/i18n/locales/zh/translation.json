@@ -23,7 +23,8 @@
     "postProcessing": "后处理",
     "history": "历史记录",
     "debug": "调试",
-    "about": "关于"
+    "about": "关于",
+    "practice": "练习"
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -726,7 +727,9 @@
       "meeting": "会议",
       "meetingReport": "教练报告",
       "friendsCall": "好友通话",
-      "callRecap": "通话回顾"
+      "callRecap": "通话回顾",
+      "practice": "练习",
+      "practiceFeedback": "练习反馈"
     },
     "debug": {
       "title": "调试",
@@ -1004,5 +1007,61 @@
     "learnMore": "如何解决",
     "recorderBlocked": "当前无法录制快捷键——macOS 的 Secure Input 正在阻止按键事件。请先解决 Secure Input 警告。",
     "dismiss": "关闭"
+  },
+  "practice": {
+    "title": "口语练习",
+    "framework": "框架",
+    "howItWorks": "使用方法",
+    "topic": "你的话题",
+    "newTopic": "换个话题",
+    "findingTopic": "正在找话题...",
+    "topicFailed": "没能获取话题：{{error}}",
+    "start": "开始说话",
+    "stop": "停止",
+    "starting": "正在开始...",
+    "hint": "按上面的步骤说一分钟，时间到会自动停止。",
+    "listening": "正在回听...",
+    "assessing": "正在获取反馈...",
+    "feedback": "反馈",
+    "noFeedback": "这次 Handy 没能获取反馈。原因见通知，你可以在历史记录中重试。",
+    "busy": "Handy 正在录音，请先结束当前录音。",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "观点 → 理由 → 例子 → 观点",
+        "when": "用来表达看法，并让人记住。",
+        "guide": "观点 — 用一句话说出你的观点。\n理由 — 说说为什么这么想。\n例子 — 举一个真实的例子或小故事。\n观点 — 最后再重复一次观点。"
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "情境 → 任务 → 行动 → 结果",
+        "when": "用来讲你做过的一件事。",
+        "guide": "情境 — 事情发生的时间和地点。\n任务 — 你要做什么或解决什么。\n行动 — 你做了什么。\n结果 — 结果如何，你学到了什么。"
+      },
+      "whatSoWhatNowWhat": {
+        "name": "是什么？那又怎样？接下来呢？",
+        "steps": "是什么？ → 那又怎样？ → 接下来呢？",
+        "when": "用来分享消息或刚发生的事。",
+        "guide": "是什么？ — 发生了什么，只说事实。\n那又怎样？ — 为什么重要。\n接下来呢？ — 接下来会怎样，或该做什么。"
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "结论 → 关键细节 → 下一步",
+        "when": "时间紧、听的人想先听答案时用。",
+        "guide": "结论 — 先说结论或请求。\n关键细节 — 只说对方需要知道的。\n下一步 — 现在会怎样，或你需要对方做什么。"
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "情境 → 冲突 → 问题 → 答案",
+        "when": "用来说明问题和解决办法。",
+        "guide": "情境 — 大家都认同的背景。\n冲突 — 什么变了，或哪里出了问题。\n问题 — 由此引出的问题。\n答案 — 你的答案或解决办法。"
+      },
+      "pastPresentFuture": {
+        "name": "过去、现在、未来",
+        "steps": "过去 → 现在 → 未来",
+        "when": "用来交代近况，或说明事情的变化。",
+        "guide": "过去 — 以前是什么样。\n现在 — 现在是什么样。\n未来 — 接下来会怎样，或你打算做什么。"
+      }
+    }
   }
 }

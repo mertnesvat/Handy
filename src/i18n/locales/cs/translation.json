@@ -23,7 +23,8 @@
     "postProcessing": "Následné zpracování",
     "history": "Historie",
     "debug": "Ladění",
-    "about": "O aplikaci"
+    "about": "O aplikaci",
+    "practice": "Trénink"
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
@@ -726,7 +727,9 @@
       "meeting": "Schůzka",
       "meetingReport": "Zpráva kouče",
       "friendsCall": "Hovor s přáteli",
-      "callRecap": "Shrnutí hovoru"
+      "callRecap": "Shrnutí hovoru",
+      "practice": "Trénink",
+      "practiceFeedback": "Zpětná vazba z tréninku"
     },
     "debug": {
       "title": "Ladění",
@@ -1004,5 +1007,61 @@
     "learnMore": "Jak to vyřešit",
     "recorderBlocked": "Zkratky teď nelze nahrát — Secure Input v macOS blokuje události kláves. Nejprve vyřešte upozornění na Secure Input.",
     "dismiss": "Zavřít"
+  },
+  "practice": {
+    "title": "Trénink",
+    "framework": "Struktura",
+    "howItWorks": "Jak to funguje",
+    "topic": "Vaše téma",
+    "newTopic": "Nové téma",
+    "findingTopic": "Hledám téma...",
+    "topicFailed": "Téma se nepodařilo získat: {{error}}",
+    "start": "Začít mluvit",
+    "stop": "Zastavit",
+    "starting": "Spouštím...",
+    "hint": "Mluvte jednu minutu a držte se kroků výše. Zastaví se samo.",
+    "listening": "Poslouchám nahrávku...",
+    "assessing": "Získávám zpětnou vazbu...",
+    "feedback": "Zpětná vazba",
+    "noFeedback": "Handy tentokrát nezískal zpětnou vazbu. Důvod vysvětluje oznámení a můžete to zkusit znovu z Historie.",
+    "busy": "Handy už nahrává. Nejdřív to dokončete.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Tvrzení → Důvod → Příklad → Tvrzení",
+        "when": "Použijte ji, když chcete říct názor a nechat ho zapůsobit.",
+        "guide": "Tvrzení — Řekněte svůj názor jednou větou.\nDůvod — Řekněte, proč si to myslíte.\nPříklad — Uveďte skutečný případ nebo krátký příběh.\nTvrzení — Na závěr svůj názor zopakujte."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situace → Úkol → Akce → Výsledek",
+        "when": "Použijte ji, když vyprávíte o něčem, co jste udělali.",
+        "guide": "Situace — Kde a kdy se to stalo.\nÚkol — Co jste měli udělat nebo vyřešit.\nAkce — Co jste udělali.\nVýsledek — Jak to dopadlo a co jste se naučili."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Co? No a co? Co dál?",
+        "steps": "Co? → No a co? → Co dál?",
+        "when": "Použijte ji, když sdílíte novinku nebo něco, co se stalo.",
+        "guide": "Co? — Co se stalo, prosté fakty.\nNo a co? — Proč na tom záleží.\nCo dál? — Co bude dál, nebo co udělat."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Hlavní závěr → Klíčové detaily → Další krok",
+        "when": "Použijte ji, když není čas a posluchač potřebuje nejdřív odpověď.",
+        "guide": "Hlavní závěr — Váš závěr nebo žádost, nejdřív.\nKlíčové detaily — Jen to, co posluchač potřebuje vědět.\nDalší krok — Co se stane teď, nebo co od něj potřebujete."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situace → Komplikace → Otázka → Odpověď",
+        "when": "Použijte ji, když vysvětlujete problém a jeho řešení.",
+        "guide": "Situace — Pozadí, na kterém se všichni shodnou.\nKomplikace — Co se změnilo nebo pokazilo.\nOtázka — Otázka, která z toho vyplývá.\nOdpověď — Vaše odpověď nebo řešení."
+      },
+      "pastPresentFuture": {
+        "name": "Minulost, současnost, budoucnost",
+        "steps": "Minulost → Současnost → Budoucnost",
+        "when": "Použijte ji, když chcete někoho uvést do obrazu nebo popsat, jak se něco změnilo.",
+        "guide": "Minulost — Jak to bylo.\nSoučasnost — Jak to je teď.\nBudoucnost — Kam to míří, nebo co uděláte."
+      }
+    }
   }
 }
