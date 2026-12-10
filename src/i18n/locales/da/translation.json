@@ -1015,6 +1015,7 @@
     "topic": "Dit emne",
     "newTopic": "Nyt emne",
     "findingTopic": "Finder et emne...",
+    "noProvider": "Øvelsen kræver en AI-udbyder. Slå {{experimental}} og derefter {{postProcessing}} til under {{advanced}}. Vælg så en udbyder og en model under {{postProcess}}.",
     "topicFailed": "Kunne ikke hente et emne: {{error}}",
     "start": "Begynd at tale",
     "stop": "Stop",

@@ -1015,6 +1015,7 @@
     "topic": "A témád",
     "newTopic": "Új téma",
     "findingTopic": "Téma keresése...",
+    "noProvider": "A gyakorláshoz MI-szolgáltató kell. A(z) {{advanced}} részben kapcsold be a(z) {{experimental}}, majd a(z) {{postProcessing}} lehetőséget. Ezután válassz szolgáltatót és modellt a(z) {{postProcess}} részben.",
     "topicFailed": "Nem sikerült témát kapni: {{error}}",
     "start": "Beszélni kezdek",
     "stop": "Leállítás",

@@ -1015,6 +1015,7 @@
     "topic": "お題",
     "newTopic": "新しいお題",
     "findingTopic": "お題を探しています…",
+    "noProvider": "練習にはAIプロバイダーが必要です。{{advanced}}で{{experimental}}をオンにしてから{{postProcessing}}をオンにし、{{postProcess}}でプロバイダーとモデルを選んでください。",
     "topicFailed": "お題を取得できませんでした: {{error}}",
     "start": "話し始める",
     "stop": "停止",

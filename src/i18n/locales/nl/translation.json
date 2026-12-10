@@ -1015,6 +1015,7 @@
     "topic": "Jouw onderwerp",
     "newTopic": "Nieuw onderwerp",
     "findingTopic": "Onderwerp zoeken...",
+    "noProvider": "Oefenen heeft een AI-aanbieder nodig. Zet in {{advanced}} eerst {{experimental}} en daarna {{postProcessing}} aan. Kies vervolgens een aanbieder en model in {{postProcess}}.",
     "topicFailed": "Kon geen onderwerp ophalen: {{error}}",
     "start": "Begin met praten",
     "stop": "Stop",

@@ -1015,6 +1015,7 @@
     "topic": "Твоята тема",
     "newTopic": "Нова тема",
     "findingTopic": "Търся тема...",
+    "noProvider": "Упражнението изисква доставчик на ИИ. В {{advanced}} включи {{experimental}}, а след това {{postProcessing}}. После избери доставчик и модел в {{postProcess}}.",
     "topicFailed": "Не успяхме да вземем тема: {{error}}",
     "start": "Започни да говориш",
     "stop": "Стоп",

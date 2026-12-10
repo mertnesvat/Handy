@@ -183,7 +183,7 @@ fn source_name(kind: SessionKind) -> &'static str {
     }
 }
 
-const NO_PROVIDER: &str = "Pick an AI provider and model in Post Process settings";
+pub const NO_PROVIDER: &str = "Pick an AI provider and model in Post Process settings";
 
 /// Why a stopped session can't be transcribed, as the notice to show
 /// instead; `None` when it should be queued.

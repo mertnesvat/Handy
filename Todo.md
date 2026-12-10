@@ -105,4 +105,6 @@ Pick a speaking framework, get a random everyday topic, talk for one minute, and
 - If the language setting is changed from Auto to English, a Turkish call gets transcribed as broken English.
 - A practice compares nothing with earlier practices yet; each one stands alone.
 - Topics are written by the AI, so they need the Post Process provider and take a few seconds each.
+- A practice recorded right after a long meeting waits for that meeting to finish transcribing; the page shows "Listening back..." until then.
+- In a rare race (a shortcut pressed while Handy finishes another recording), the page can stay on "Starting..." until Handy restarts.
 - The coach only sees what the speech model wrote. A small model like Qwen3-ASR 0.6B makes its own mistakes, and the coach is told not to blame you for them.

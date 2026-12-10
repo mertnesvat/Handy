@@ -1031,7 +1031,7 @@ async updateRecordingRetentionPeriod(period: string) : Promise<Result<null, stri
 /**
  * Asks the Post Process provider for a topic that suits `framework`.
  */
-async practiceTopic(framework: PracticeFramework) : Promise<Result<string, string>> {
+async practiceTopic(framework: PracticeFramework) : Promise<Result<string, TopicError>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("practice_topic", { framework }) };
 } catch (e) {
@@ -1591,6 +1591,11 @@ export type StreamWorkKind = "transcribing" | "polishing"
  * and `Dark` force one of the two palettes Handy already ships.
  */
 export type Theme = "system" | "light" | "dark"
+/**
+ * Why there's no topic. A missing provider gets its own case, so the page
+ * can explain where to set one up.
+ */
+export type TopicError = { kind: "no_provider" } | { kind: "failed"; detail: string }
 export type TranscribeAcceleratorSetting = "auto" | "cpu" | "gpu"
 /**
  * Emitted when a dictation finishes (not on cancel); onboarding uses it to measure speed.

@@ -1015,6 +1015,7 @@
     "topic": "הנושא שלך",
     "newTopic": "נושא חדש",
     "findingTopic": "מחפש נושא...",
+    "noProvider": "התרגול צריך ספק בינה מלאכותית. תחת {{advanced}}, הפעל את {{experimental}} ואז את {{postProcessing}}. לאחר מכן בחר ספק ומודל תחת {{postProcess}}.",
     "topicFailed": "לא הצלחנו לקבל נושא: {{error}}",
     "start": "התחל לדבר",
     "stop": "עצור",

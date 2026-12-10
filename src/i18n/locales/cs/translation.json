@@ -1015,6 +1015,7 @@
     "topic": "Vaše téma",
     "newTopic": "Nové téma",
     "findingTopic": "Hledám téma...",
+    "noProvider": "Trénink potřebuje poskytovatele AI. V části {{advanced}} zapněte {{experimental}} a potom {{postProcessing}}. Pak vyberte poskytovatele a model v části {{postProcess}}.",
     "topicFailed": "Téma se nepodařilo získat: {{error}}",
     "start": "Začít mluvit",
     "stop": "Zastavit",

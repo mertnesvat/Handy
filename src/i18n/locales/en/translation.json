@@ -1015,6 +1015,7 @@
     "topic": "Your topic",
     "newTopic": "New Topic",
     "findingTopic": "Finding a topic...",
+    "noProvider": "Practice needs an AI provider. In {{advanced}}, turn on {{experimental}} and then {{postProcessing}}. Then pick a provider and model under {{postProcess}}.",
     "topicFailed": "Couldn't get a topic: {{error}}",
     "start": "Start Talking",
     "stop": "Stop",

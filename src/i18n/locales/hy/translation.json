@@ -1015,6 +1015,7 @@
     "topic": "Քո թեման",
     "newTopic": "Նոր թեմա",
     "findingTopic": "Թեմա է որոնվում…",
+    "noProvider": "Վարժանքի համար անհրաժեշտ է AI մատակարար։ {{advanced}} բաժնում միացրեք {{experimental}}, ապա {{postProcessing}}։ Հետո ընտրեք մատակարար և մոդել {{postProcess}} բաժնում։",
     "topicFailed": "Չհաջողվեց թեմա ստանալ՝ {{error}}",
     "start": "Սկսել խոսել",
     "stop": "Կանգնեցնել",

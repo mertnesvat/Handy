@@ -147,9 +147,18 @@ export const PracticeSettings: React.FC = () => {
               <Spinner />
               {t("practice.findingTopic")}
             </p>
+          ) : topicError?.kind === "no_provider" ? (
+            <p className="text-sm text-warning">
+              {t("practice.noProvider", {
+                advanced: t("sidebar.advanced"),
+                experimental: t("settings.advanced.experimentalToggle.label"),
+                postProcessing: t("settings.debug.postProcessingToggle.label"),
+                postProcess: t("sidebar.postProcessing"),
+              })}
+            </p>
           ) : topicError ? (
             <p className="text-sm text-error select-text">
-              {t("practice.topicFailed", { error: topicError })}
+              {t("practice.topicFailed", { error: topicError.detail })}
             </p>
           ) : (
             // The AI writes in English, whatever the app language.

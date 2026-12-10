@@ -1015,6 +1015,7 @@
     "topic": "Konun",
     "newTopic": "Yeni Konu",
     "findingTopic": "Konu aranıyor...",
+    "noProvider": "Pratik için bir yapay zekâ sağlayıcısı gerekiyor. {{advanced}} bölümünde önce {{experimental}}, sonra {{postProcessing}} seçeneğini aç. Ardından {{postProcess}} sayfasında bir sağlayıcı ve model seç.",
     "topicFailed": "Konu alınamadı: {{error}}",
     "start": "Konuşmaya Başla",
     "stop": "Durdur",
@@ -1039,10 +1040,10 @@
         "guide": "Durum — Ne zaman ve nerede olduğunu söyle.\nGörev — Neyi yapman ya da çözmen gerekiyordu?\nEylem — Sen ne yaptın?\nSonuç — Nasıl bittiğini ve ne öğrendiğini anlat."
       },
       "whatSoWhatNowWhat": {
-        "name": "Ne? Peki ne? Şimdi ne?",
-        "steps": "Ne? → Peki ne? → Şimdi ne?",
+        "name": "Ne? Yani? Şimdi ne?",
+        "steps": "Ne? → Yani? → Şimdi ne?",
         "when": "Bir gelişmeyi ya da yaşanan bir olayı paylaşmak için kullan.",
-        "guide": "Ne? — Ne oldu, sade gerçekler.\nPeki ne? — Neden önemli?\nŞimdi ne? — Şimdi ne olacak ya da ne yapılmalı?"
+        "guide": "Ne? — Ne oldu, sade gerçekler.\nYani? — Bu neden önemli?\nŞimdi ne? — Şimdi ne olacak ya da ne yapılmalı?"
       },
       "bluf": {
         "name": "BLUF",

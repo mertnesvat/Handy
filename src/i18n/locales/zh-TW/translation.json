@@ -1015,6 +1015,7 @@
     "topic": "你的主題",
     "newTopic": "換個主題",
     "findingTopic": "正在找主題...",
+    "noProvider": "練習需要 AI 服務供應商。請在{{advanced}}中先開啟{{experimental}}，再開啟{{postProcessing}}，然後在{{postProcess}}中選擇供應商和模型。",
     "topicFailed": "無法取得主題：{{error}}",
     "start": "開始說話",
     "stop": "停止",

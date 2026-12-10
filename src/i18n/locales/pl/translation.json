@@ -1015,6 +1015,7 @@
     "topic": "Twój temat",
     "newTopic": "Nowy temat",
     "findingTopic": "Szukam tematu...",
+    "noProvider": "Ćwiczenie wymaga dostawcy AI. W sekcji {{advanced}} włącz {{experimental}}, a potem {{postProcessing}}. Następnie wybierz dostawcę i model w sekcji {{postProcess}}.",
     "topicFailed": "Nie udało się pobrać tematu: {{error}}",
     "start": "Zacznij mówić",
     "stop": "Zatrzymaj",

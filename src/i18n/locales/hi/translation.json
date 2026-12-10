@@ -1015,6 +1015,7 @@
     "topic": "आपका विषय",
     "newTopic": "नया विषय",
     "findingTopic": "विषय खोजा जा रहा है...",
+    "noProvider": "अभ्यास के लिए एक AI प्रदाता चाहिए। {{advanced}} में {{experimental}} और फिर {{postProcessing}} चालू करें। इसके बाद {{postProcess}} में एक प्रदाता और मॉडल चुनें।",
     "topicFailed": "विषय नहीं मिल सका: {{error}}",
     "start": "बोलना शुरू करें",
     "stop": "रोकें",

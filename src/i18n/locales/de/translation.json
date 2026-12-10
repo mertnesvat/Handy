@@ -1015,6 +1015,7 @@
     "topic": "Dein Thema",
     "newTopic": "Neues Thema",
     "findingTopic": "Thema wird gesucht...",
+    "noProvider": "Das Training braucht einen KI-Anbieter. Schalte unter {{advanced}} zuerst {{experimental}} und dann {{postProcessing}} ein. Wähle danach unter {{postProcess}} einen Anbieter und ein Modell.",
     "topicFailed": "Thema konnte nicht geladen werden: {{error}}",
     "start": "Losreden",
     "stop": "Stopp",

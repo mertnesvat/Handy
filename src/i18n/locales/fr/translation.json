@@ -1015,6 +1015,7 @@
     "topic": "Votre sujet",
     "newTopic": "Nouveau sujet",
     "findingTopic": "Recherche d'un sujet...",
+    "noProvider": "L'entraînement nécessite un fournisseur d'IA. Dans {{advanced}}, activez {{experimental}} puis {{postProcessing}}. Choisissez ensuite un fournisseur et un modèle dans {{postProcess}}.",
     "topicFailed": "Impossible d'obtenir un sujet : {{error}}",
     "start": "Commencer à parler",
     "stop": "Arrêter",

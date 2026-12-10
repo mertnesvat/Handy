@@ -1,5 +1,10 @@
 import { create } from "zustand";
-import { commands, events, type PracticeFramework } from "@/bindings";
+import {
+  commands,
+  events,
+  type PracticeFramework,
+  type TopicError,
+} from "@/bindings";
 
 export type PracticePhase =
   | { kind: "ready" }
@@ -14,7 +19,7 @@ interface PracticeStore {
   framework: PracticeFramework;
   topic: string | null;
   topicLoading: boolean;
-  topicError: string | null;
+  topicError: TopicError | null;
   phase: PracticePhase;
   feedback: string | null;
   // Why the last try gave nothing: Handy was already recording, or no
@@ -109,13 +114,13 @@ export const usePracticeStore = create<PracticeStore>()((set, get) => ({
     const request = ++topicRequest;
     set({ topicLoading: true, topicError: null });
     let topic: string | null = null;
-    let topicError: string | null = null;
+    let topicError: TopicError | null = null;
     try {
       const result = await commands.practiceTopic(get().framework);
       if (result.status === "ok") topic = result.data;
       else topicError = result.error;
     } catch (error) {
-      topicError = String(error);
+      topicError = { kind: "failed", detail: String(error) };
     }
     if (request !== topicRequest) return;
     set({ topic, topicError, topicLoading: false });

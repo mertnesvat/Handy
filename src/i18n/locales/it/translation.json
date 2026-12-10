@@ -1015,6 +1015,7 @@
     "topic": "Il tuo argomento",
     "newTopic": "Nuovo argomento",
     "findingTopic": "Ricerca di un argomento...",
+    "noProvider": "La pratica richiede un fornitore di IA. In {{advanced}}, attiva {{experimental}} e poi {{postProcessing}}. Quindi scegli un fornitore e un modello in {{postProcess}}.",
     "topicFailed": "Impossibile ottenere un argomento: {{error}}",
     "start": "Inizia a parlare",
     "stop": "Interrompi",

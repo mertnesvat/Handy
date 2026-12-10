@@ -1015,6 +1015,7 @@
     "topic": "Ditt ämne",
     "newTopic": "Nytt ämne",
     "findingTopic": "Letar efter ett ämne...",
+    "noProvider": "Övningen behöver en AI-leverantör. Slå på {{experimental}} och sedan {{postProcessing}} under {{advanced}}. Välj sedan en leverantör och en modell under {{postProcess}}.",
     "topicFailed": "Kunde inte hämta ett ämne: {{error}}",
     "start": "Börja prata",
     "stop": "Stopp",

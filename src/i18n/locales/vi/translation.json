@@ -1015,6 +1015,7 @@
     "topic": "Chủ đề của bạn",
     "newTopic": "Chủ đề mới",
     "findingTopic": "Đang tìm chủ đề...",
+    "noProvider": "Luyện tập cần một nhà cung cấp AI. Trong {{advanced}}, bật {{experimental}} rồi bật {{postProcessing}}. Sau đó chọn nhà cung cấp và mô hình trong {{postProcess}}.",
     "topicFailed": "Không lấy được chủ đề: {{error}}",
     "start": "Bắt đầu nói",
     "stop": "Dừng",

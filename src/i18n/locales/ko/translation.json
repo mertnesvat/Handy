@@ -1015,6 +1015,7 @@
     "topic": "주제",
     "newTopic": "새 주제",
     "findingTopic": "주제를 찾는 중...",
+    "noProvider": "연습하려면 AI 제공자가 필요합니다. {{advanced}}에서 {{experimental}}을(를) 켠 다음 {{postProcessing}}을(를) 켜세요. 그런 다음 {{postProcess}}에서 제공자와 모델을 선택하세요.",
     "topicFailed": "주제를 가져오지 못했어요: {{error}}",
     "start": "말하기 시작",
     "stop": "중지",

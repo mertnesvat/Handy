@@ -1,9 +1,11 @@
 //! Practice: a one-minute talk on a random topic, following one speaking
 //! framework, with feedback on how well it was followed.
 
+use std::collections::hash_map::RandomState;
+use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, PoisonError};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use log::{info, warn};
 use serde::{Deserialize, Serialize};
@@ -163,6 +165,25 @@ impl PracticeSetup {
     }
 }
 
+/// Why there's no topic. A missing provider gets its own case, so the page
+/// can explain where to set one up.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum TopicError {
+    NoProvider,
+    Failed { detail: String },
+}
+
+impl TopicError {
+    fn from_detail(detail: String) -> Self {
+        if detail == crate::session::NO_PROVIDER {
+            Self::NoProvider
+        } else {
+            Self::Failed { detail }
+        }
+    }
+}
+
 /// What the Practice page follows.
 #[derive(Clone, Debug, Serialize, Deserialize, Type, tauri_specta::Event)]
 #[serde(tag = "state", rename_all = "snake_case")]
@@ -244,12 +265,10 @@ pub fn ended(app: &AppHandle) {
 }
 
 fn random_theme() -> &'static str {
-    // The clock is random enough to pick a theme.
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.subsec_nanos())
-        .unwrap_or_default();
-    THEMES[nanos as usize % THEMES.len()]
+    // A fresh RandomState is randomly keyed, so it hashes nothing to a random
+    // number. (The clock's nanoseconds only ever picked every other theme.)
+    let random = RandomState::new().build_hasher().finish();
+    THEMES[(random % THEMES.len() as u64) as usize]
 }
 
 /// The request for a topic that suits `framework`.
@@ -272,7 +291,11 @@ knowledge. Reply with only the topic, as one question or prompt of at most 20 wo
 
 /// The topic in a reply, without quotes, bold or a "Topic:" label.
 fn clean_topic(reply: &str) -> Option<String> {
-    let line = reply.lines().map(str::trim).find(|line| !line.is_empty())?;
+    // A line ending in ":" is a lead-in ("Here's a topic:"), not the topic.
+    let line = reply
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty() && !line.ends_with(':'))?;
     let line = line.trim_start_matches('*');
     let line = line.strip_prefix("Topic:").unwrap_or(line);
     let topic = line.trim_matches(|c: char| {
@@ -337,10 +360,16 @@ Keep the whole feedback short enough to read in one minute.
 pub async fn practice_topic(
     app: AppHandle,
     framework: PracticeFramework,
-) -> Result<String, String> {
-    let reply =
-        crate::session::ask(&app, topic_prompt(framework, random_theme()), TOPIC_TIMEOUT).await?;
-    clean_topic(&reply).ok_or_else(|| "The AI provider returned no topic".to_string())
+) -> Result<String, TopicError> {
+    let reply = crate::session::ask(&app, topic_prompt(framework, random_theme()), TOPIC_TIMEOUT)
+        .await
+        .map_err(TopicError::from_detail)?;
+    clean_topic(&reply).ok_or_else(|| {
+        warn!("No topic in the AI provider's reply {reply:?}");
+        TopicError::Failed {
+            detail: "The AI provider returned no topic".to_string(),
+        }
+    })
 }
 
 /// Starts recording a practice; fails while Handy is already recording.
@@ -435,5 +464,33 @@ mod tests {
             Some("What's a habit you'd like to drop?".to_string())
         );
         assert_eq!(clean_topic("  \n \"\" "), None);
+    }
+
+    #[test]
+    fn clean_topic_skips_a_lead_in_line() {
+        assert_eq!(
+            clean_topic("Here's a topic for you:\n\n\"Should friends lend money?\""),
+            Some("Should friends lend money?".to_string())
+        );
+    }
+
+    #[test]
+    fn random_themes_cover_every_theme() {
+        let seen: std::collections::HashSet<_> = (0..1000).map(|_| random_theme()).collect();
+        assert_eq!(seen.len(), THEMES.len());
+    }
+
+    #[test]
+    fn a_missing_provider_is_its_own_topic_error() {
+        assert_eq!(
+            TopicError::from_detail(crate::session::NO_PROVIDER.to_string()),
+            TopicError::NoProvider
+        );
+        assert_eq!(
+            TopicError::from_detail("offline".to_string()),
+            TopicError::Failed {
+                detail: "offline".to_string()
+            }
+        );
     }
 }

@@ -1015,6 +1015,7 @@
     "topic": "موضوعك",
     "newTopic": "موضوع جديد",
     "findingTopic": "جارٍ البحث عن موضوع...",
+    "noProvider": "يحتاج التدريب إلى مزوّد ذكاء اصطناعي. في {{advanced}}، فعّل {{experimental}} ثم {{postProcessing}}. بعد ذلك اختر مزوّدًا ونموذجًا في {{postProcess}}.",
     "topicFailed": "تعذّر الحصول على موضوع: {{error}}",
     "start": "ابدأ الحديث",
     "stop": "إيقاف",

@@ -1015,6 +1015,7 @@
     "topic": "หัวข้อของคุณ",
     "newTopic": "หัวข้อใหม่",
     "findingTopic": "กำลังหาหัวข้อ...",
+    "noProvider": "การฝึกต้องใช้ผู้ให้บริการ AI ไปที่ {{advanced}} แล้วเปิด {{experimental}} และ {{postProcessing}} จากนั้นเลือกผู้ให้บริการและโมเดลใน {{postProcess}}",
     "topicFailed": "ไม่สามารถรับหัวข้อได้: {{error}}",
     "start": "เริ่มพูด",
     "stop": "หยุด",

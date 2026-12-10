@@ -1015,6 +1015,7 @@
     "topic": "El teu tema",
     "newTopic": "Tema nou",
     "findingTopic": "S'està cercant un tema...",
+    "noProvider": "La pràctica necessita un proveïdor d'IA. A {{advanced}}, activa {{experimental}} i després {{postProcessing}}. Després tria un proveïdor i un model a {{postProcess}}.",
     "topicFailed": "No s'ha pogut obtenir un tema: {{error}}",
     "start": "Comença a parlar",
     "stop": "Atura",

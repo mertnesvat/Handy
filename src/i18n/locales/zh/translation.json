@@ -1015,6 +1015,7 @@
     "topic": "你的话题",
     "newTopic": "换个话题",
     "findingTopic": "正在找话题...",
+    "noProvider": "练习需要 AI 服务提供商。请在{{advanced}}中先开启{{experimental}}，再开启{{postProcessing}}，然后在{{postProcess}}中选择提供商和模型。",
     "topicFailed": "没能获取话题：{{error}}",
     "start": "开始说话",
     "stop": "停止",

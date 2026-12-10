@@ -1015,6 +1015,7 @@
     "topic": "Topik Anda",
     "newTopic": "Topik Baru",
     "findingTopic": "Mencari topik...",
+    "noProvider": "Latihan membutuhkan penyedia AI. Di {{advanced}}, aktifkan {{experimental}} lalu {{postProcessing}}. Setelah itu pilih penyedia dan model di {{postProcess}}.",
     "topicFailed": "Gagal mendapatkan topik: {{error}}",
     "start": "Mulai Bicara",
     "stop": "Berhenti",
