@@ -1109,6 +1109,10 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
             as Arc<dyn ShortcutAction>,
     );
     map.insert(
+        "practice".to_string(),
+        Arc::new(crate::session::SessionAction(SessionKind::Practice)) as Arc<dyn ShortcutAction>,
+    );
+    map.insert(
         "cancel".to_string(),
         Arc::new(CancelAction) as Arc<dyn ShortcutAction>,
     );

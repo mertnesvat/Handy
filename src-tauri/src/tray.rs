@@ -726,11 +726,15 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &quit_i,
             ],
         )?;
-        if let Some(kind) = inputs.session_recording {
-            let (id, label) = match kind {
-                SessionKind::Meeting => ("stop_meeting", &strings.stop_meeting),
-                SessionKind::FriendsCall => ("stop_friends_call", &strings.stop_friends_call),
-            };
+        let stop = match inputs.session_recording {
+            Some(SessionKind::Meeting) => Some(("stop_meeting", &strings.stop_meeting)),
+            Some(SessionKind::FriendsCall) => {
+                Some(("stop_friends_call", &strings.stop_friends_call))
+            }
+            // A one-minute practice is stopped from its page; Cancel stays.
+            Some(SessionKind::Practice) | None => None,
+        };
+        if let Some((id, label)) = stop {
             let stop_i = MenuItem::with_id(app, id, label, true, None::<&str>)?;
             // One misclick on Cancel would throw the session away, so it
             // gives way to Stop; a session is discarded by deleting it.
@@ -1078,6 +1082,7 @@ mod tests {
             language: None,
             language_source: None,
             session: None,
+            practice: None,
         }
     }
 

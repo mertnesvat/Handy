@@ -21,6 +21,7 @@ mod notices;
 mod overlay;
 mod paste_tx;
 pub mod portable;
+mod practice;
 #[cfg(target_os = "linux")]
 mod primary_selection;
 mod secure_input;
@@ -828,6 +829,9 @@ pub fn run(cli_args: CliArgs) {
             commands::history::transcribe_file,
             commands::history::update_history_limit,
             commands::history::update_recording_retention_period,
+            practice::practice_topic,
+            practice::start_practice,
+            practice::stop_practice,
             helpers::clamshell::is_laptop,
             notices::get_active_notices,
             notices::dismiss_notice,
@@ -839,6 +843,7 @@ pub fn run(cli_args: CliArgs) {
             managers::transcription::StreamTextEvent,
             managers::transcription::StreamPhaseEvent,
             transcription_coordinator::RecordingStateEvent,
+            practice::PracticeState,
             actions::TranscriptionCompleteEvent,
             notices::NoticesChanged,
         ]);

@@ -11,6 +11,7 @@ use tauri::AppHandle;
 use tauri_specta::Event;
 
 use crate::language_detection::{LanguageDecision, LanguageSource};
+use crate::practice::PracticeSetup;
 
 /// Database migrations for transcription history.
 /// Each migration is applied in order. The library tracks which migrations
@@ -37,7 +38,13 @@ static MIGRATIONS: &[M] = &[
 
 /// Nullable columns added outside [`MIGRATIONS`]; see
 /// [`HistoryManager::apply_migrations`].
-const ADDED_COLUMNS: &[&str] = &["source_name", "language", "language_source", "session"];
+const ADDED_COLUMNS: &[&str] = &[
+    "source_name",
+    "language",
+    "language_source",
+    "session",
+    "practice",
+];
 
 /// A dictation: not a transcribed file and not a recorded session. Only
 /// dictations count toward retention and the "last transcript".
@@ -46,7 +53,7 @@ const DICTATION: &str = "source_name IS NULL AND session IS NULL";
 /// Every column a [`HistoryEntry`] is read from.
 const ENTRY_COLUMNS: &str = "id, file_name, timestamp, saved, title, transcription_text, \
     post_processed_text, post_process_prompt, post_process_requested, source_name, language, \
-    language_source, session";
+    language_source, session, practice";
 
 /// A long recording started from the tray rather than a dictation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -56,6 +63,9 @@ pub enum SessionKind {
     Meeting,
     /// A call with friends on speaker, recapped for fun.
     FriendsCall,
+    /// A one-minute talk from the Practice page, assessed against a
+    /// speaking framework.
+    Practice,
 }
 
 impl SessionKind {
@@ -64,12 +74,13 @@ impl SessionKind {
         match self {
             Self::Meeting => "meeting",
             Self::FriendsCall => "friends_call",
+            Self::Practice => "practice",
         }
     }
 
     /// Reads [`as_str`](Self::as_str); `None` for anything else.
     pub fn parse(value: &str) -> Option<Self> {
-        [Self::Meeting, Self::FriendsCall]
+        [Self::Meeting, Self::FriendsCall, Self::Practice]
             .into_iter()
             .find(|kind| kind.as_str() == value)
     }
@@ -114,6 +125,8 @@ pub struct HistoryEntry {
     pub language_source: Option<LanguageSource>,
     /// The recorded session this entry is; `None` for a dictation or a file.
     pub session: Option<SessionKind>,
+    /// What a practice was asked to do; `None` for anything else.
+    pub practice: Option<PracticeSetup>,
 }
 
 pub struct HistoryManager {
@@ -309,6 +322,10 @@ impl HistoryManager {
                 .get::<_, Option<String>>("session")?
                 .as_deref()
                 .and_then(SessionKind::parse),
+            practice: row
+                .get::<_, Option<String>>("practice")?
+                .as_deref()
+                .and_then(PracticeSetup::from_json),
         })
     }
 
@@ -342,6 +359,7 @@ impl HistoryManager {
             language,
             language_source,
             session: None,
+            practice: None,
         })?;
 
         self.cleanup_old_entries()?;
@@ -358,6 +376,7 @@ impl HistoryManager {
         file_name: String,
         source_name: String,
         session: Option<SessionKind>,
+        practice: Option<PracticeSetup>,
     ) -> Result<HistoryEntry> {
         self.insert_entry(HistoryEntry {
             id: 0,
@@ -373,6 +392,7 @@ impl HistoryManager {
             language: None,
             language_source: None,
             session,
+            practice,
         })
     }
 
@@ -394,8 +414,9 @@ impl HistoryManager {
                 source_name,
                 language,
                 language_source,
-                session
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+                session,
+                practice
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
             params![
                 &entry.file_name,
                 entry.timestamp,
@@ -409,6 +430,7 @@ impl HistoryManager {
                 &entry.language,
                 entry.language_source.map(LanguageSource::as_str),
                 entry.session.map(SessionKind::as_str),
+                entry.practice.as_ref().and_then(PracticeSetup::to_json),
             ],
         )?;
         entry.id = conn.last_insert_rowid();
@@ -807,6 +829,7 @@ impl HistoryManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::practice::PracticeFramework;
     use rusqlite::{params, Connection};
 
     fn setup_conn() -> Connection {
@@ -825,7 +848,8 @@ mod tests {
                 source_name TEXT,
                 language TEXT,
                 language_source TEXT,
-                session TEXT
+                session TEXT,
+                practice TEXT
             );",
         )
         .expect("create transcription_history table");
@@ -1006,10 +1030,54 @@ mod tests {
 
     #[test]
     fn session_kind_round_trips() {
-        for kind in [SessionKind::Meeting, SessionKind::FriendsCall] {
+        for kind in [
+            SessionKind::Meeting,
+            SessionKind::FriendsCall,
+            SessionKind::Practice,
+        ] {
             assert_eq!(SessionKind::parse(kind.as_str()), Some(kind));
         }
         assert_eq!(SessionKind::FriendsCall.as_str(), "friends_call");
+        assert_eq!(SessionKind::Practice.as_str(), "practice");
+    }
+
+    fn insert_practice(conn: &Connection, practice: &str) {
+        conn.execute(
+            "INSERT INTO transcription_history (file_name, timestamp, title, transcription_text, source_name, session, practice)
+             VALUES ('handy-file-1.wav', 100, 'practice', '', 'Practice', 'practice', ?1)",
+            params![practice],
+        )
+        .expect("insert practice entry");
+    }
+
+    #[test]
+    fn reads_the_practice_setup() {
+        let conn = setup_conn();
+        insert_practice(
+            &conn,
+            r#"{"framework":"star","topic":"A time you got lost"}"#,
+        );
+        let entry = HistoryManager::get_latest_entry_with_conn(&conn)
+            .unwrap()
+            .unwrap();
+        assert_eq!(entry.session, Some(SessionKind::Practice));
+        assert_eq!(
+            entry.practice,
+            Some(PracticeSetup {
+                framework: PracticeFramework::Star,
+                topic: "A time you got lost".to_string(),
+            })
+        );
+    }
+
+    #[test]
+    fn a_broken_practice_value_reads_as_none() {
+        let conn = setup_conn();
+        insert_practice(&conn, "not json");
+        let entry = HistoryManager::get_latest_entry_with_conn(&conn)
+            .unwrap()
+            .unwrap();
+        assert_eq!(entry.practice, None);
     }
 
     #[test]

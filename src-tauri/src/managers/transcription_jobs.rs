@@ -23,6 +23,7 @@ use crate::managers::transcription::{
     panic_payload_message, ChunkControl, Transcription, TranscriptionManager,
 };
 use crate::notices::{self, Notice, NoticeCode, NoticeSource};
+use crate::practice::PracticeSetup;
 
 /// How often a waiting chunk checks whether dictation has finished.
 const DICTATION_POLL: Duration = Duration::from_millis(200);
@@ -134,7 +135,7 @@ impl TranscriptionJobManager {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.display().to_string());
-        self.queue_recording(&samples, source_name, None)
+        self.queue_recording(&samples, source_name, None, None)
     }
 
     /// Saves `samples` as a recording, adds it to History and queues it.
@@ -144,6 +145,7 @@ impl TranscriptionJobManager {
         samples: &[f32],
         source_name: String,
         session: Option<SessionKind>,
+        practice: Option<PracticeSetup>,
     ) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
         let file_name = format!("handy-file-{}.wav", chrono::Utc::now().timestamp_millis());
@@ -157,7 +159,7 @@ impl TranscriptionJobManager {
             return Err(e);
         }
 
-        let entry = match hm.save_file_entry(file_name, source_name, session) {
+        let entry = match hm.save_file_entry(file_name, source_name, session, practice) {
             Ok(entry) => entry,
             Err(e) => {
                 remove_recording(&recording);
@@ -326,8 +328,11 @@ impl TranscriptionJobManager {
             cancelled,
             percent: Cell::new(0),
         };
-        // The coach needs the "um"s the setting would remove.
-        let keep_filler_words = entry.session == Some(SessionKind::Meeting);
+        // The coaches need the "um"s the setting would remove.
+        let keep_filler_words = matches!(
+            entry.session,
+            Some(SessionKind::Meeting | SessionKind::Practice)
+        );
         let Some(Transcription { text, language }) =
             tm.transcribe_in_chunks(samples, &control, keep_filler_words)?
         else {
@@ -345,7 +350,11 @@ impl TranscriptionJobManager {
         let (post_processed_text, post_process_prompt, post_process_error) =
             if let Some(kind) = entry.session {
                 let result = tauri::async_runtime::block_on(crate::session::analyze(
-                    &self.app, kind, entry.id, &text,
+                    &self.app,
+                    kind,
+                    entry.id,
+                    entry.practice.as_ref(),
+                    &text,
                 ));
                 if let Err(detail) = &result {
                     warn!(

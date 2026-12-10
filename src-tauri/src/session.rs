@@ -1,5 +1,6 @@
-//! Tray sessions: long recordings started from the menu bar. A meeting gets
-//! a speaking coach's report; a friends call gets a fun recap.
+//! Sessions: quiet recordings that get an AI report. A meeting (from the
+//! menu bar) gets a speaking coach's report, a friends call a fun recap, and
+//! a practice (from the Practice page) feedback on its framework.
 
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
@@ -15,6 +16,7 @@ use crate::managers::history::{HistoryManager, SessionKind};
 use crate::managers::transcription::TranscriptionManager;
 use crate::managers::transcription_jobs::TranscriptionJobManager;
 use crate::notices::{self, Notice, NoticeCode, NoticeSource};
+use crate::practice::PracticeSetup;
 use crate::settings::{get_settings, APPLE_INTELLIGENCE_PROVIDER_ID};
 use crate::tray::{set_tray_state, TrayIconState};
 
@@ -42,14 +44,15 @@ pub fn clear_recording() {
 // mid-session loses it; stream it to disk if that starts to matter.
 pub struct SessionAction(pub SessionKind);
 
-impl ShortcutAction for SessionAction {
-    fn start(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
+impl SessionAction {
+    /// Starts recording; whether it began.
+    fn begin(&self, app: &AppHandle, binding_id: &str) -> bool {
         let settings = get_settings(app);
         if settings.selected_model.is_empty() {
             warn!("Not starting a {:?}: no model is selected", self.0);
             app.state::<Arc<TranscriptionManager>>()
                 .raise_no_model_selected();
-            return;
+            return false;
         }
         let vad_policy = if settings.vad_enabled {
             VadPolicy::Offline
@@ -69,12 +72,36 @@ impl ShortcutAction for SessionAction {
                 Notice::new(recording_notice_code(&err), NoticeSource::Dictation)
                     .with_detail(format!("{err:#}")),
             );
-            return;
+            return false;
         }
         info!("{:?} recording started", self.0);
+        true
+    }
+}
+
+impl ShortcutAction for SessionAction {
+    fn start(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
+        if self.0 != SessionKind::Practice {
+            self.begin(app, binding_id);
+            return;
+        }
+        // Only the Practice page starts one, and it leaves its setup first.
+        if !crate::practice::pending() {
+            warn!("Not starting a practice the page didn't ask for");
+            return;
+        }
+        if self.begin(app, binding_id) {
+            crate::practice::started(app);
+        } else {
+            crate::practice::ended(app);
+        }
     }
 
     fn stop(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
+        // Taken first, so a stray start from now on is refused.
+        let practice = (self.0 == SessionKind::Practice)
+            .then(crate::practice::take)
+            .flatten();
         clear_recording();
         set_tray_state(app, TrayIconState::Transcribing);
         let rm = Arc::clone(&app.state::<Arc<AudioRecordingManager>>());
@@ -89,26 +116,44 @@ impl ShortcutAction for SessionAction {
                 Arc::clone(&app.state::<Arc<TranscriptionManager>>()),
             );
             // `None` means it was cancelled: nothing to report.
-            if let Some(samples) = rm.stop_recording(&binding_id, cancel_generation) {
-                info!("{kind:?} recording stopped: {} samples", samples.len());
-                if let Some(notice) = unusable_recording(&samples, rm.last_input_silent()) {
-                    warn!(
-                        "The {kind:?} recording can't be transcribed: {:?}",
-                        notice.code
-                    );
-                    // Never over a screen share: the overlay stays hidden.
-                    notices::raise_without_overlay(&app, notice);
-                } else if let Err(e) = app.state::<Arc<TranscriptionJobManager>>().queue_recording(
-                    &samples,
-                    source_name(kind).to_string(),
-                    Some(kind),
-                ) {
-                    error!("Failed to save the {kind:?} recording: {e:#}");
-                    notices::raise(
-                        &app,
-                        Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
-                            .with_detail(format!("{e:#}")),
-                    );
+            let saved = rm
+                .stop_recording(&binding_id, cancel_generation)
+                .and_then(|samples| {
+                    info!("{kind:?} recording stopped: {} samples", samples.len());
+                    if let Some(notice) = unusable_recording(&samples, rm.last_input_silent()) {
+                        warn!(
+                            "The {kind:?} recording can't be transcribed: {:?}",
+                            notice.code
+                        );
+                        // Never over a screen share: the overlay stays hidden.
+                        notices::raise_without_overlay(&app, notice);
+                        return None;
+                    }
+                    match app.state::<Arc<TranscriptionJobManager>>().queue_recording(
+                        &samples,
+                        source_name(kind).to_string(),
+                        Some(kind),
+                        practice,
+                    ) {
+                        Ok(entry) => Some(entry.id),
+                        Err(e) => {
+                            error!("Failed to save the {kind:?} recording: {e:#}");
+                            notices::raise(
+                                &app,
+                                Notice::new(
+                                    NoticeCode::FileTranscriptionFailed,
+                                    NoticeSource::File,
+                                )
+                                .with_detail(format!("{e:#}")),
+                            );
+                            None
+                        }
+                    }
+                });
+            if kind == SessionKind::Practice {
+                match saved {
+                    Some(entry_id) => crate::practice::saved(&app, entry_id),
+                    None => crate::practice::ended(&app),
                 }
             }
             set_tray_state(&app, TrayIconState::Idle);
@@ -134,10 +179,11 @@ fn source_name(kind: SessionKind) -> &'static str {
     match kind {
         SessionKind::Meeting => "Meeting",
         SessionKind::FriendsCall => "Friends call",
+        SessionKind::Practice => "Practice",
     }
 }
 
-const NO_PROVIDER: &str = "Pick an AI provider and model in Post Process settings to get a report";
+const NO_PROVIDER: &str = "Pick an AI provider and model in Post Process settings";
 
 /// Why a stopped session can't be transcribed, as the notice to show
 /// instead; `None` when it should be queued.
@@ -273,21 +319,42 @@ Keep it fun but never mean, and short enough to read in three minutes.
 }
 
 /// Asks the Post Process provider for a session's report: the coach's for
-/// a meeting, the recap for a friends call. The error is a short detail for
-/// the notice.
+/// a meeting, the recap for a friends call, feedback for a practice. The
+/// error is a short detail for the notice.
 pub async fn analyze(
     app: &AppHandle,
     kind: SessionKind,
     entry_id: i64,
+    practice: Option<&PracticeSetup>,
     transcript: &str,
 ) -> Result<String, String> {
+    let prompt = match kind {
+        SessionKind::Meeting => {
+            let previous = app
+                .state::<Arc<HistoryManager>>()
+                .recent_meeting_reports(entry_id, PREVIOUS_REPORTS)
+                .map_err(|e| format!("Couldn't read earlier reports: {e}"))?;
+            coach_prompt(transcript, &previous)
+        }
+        SessionKind::FriendsCall => friends_prompt(transcript),
+        SessionKind::Practice => crate::practice::feedback_prompt(
+            practice.ok_or_else(|| "This practice has no topic saved".to_string())?,
+            transcript,
+        ),
+    };
+    ask(app, prompt, ANALYZE_TIMEOUT).await
+}
+
+/// Sends `prompt` to the Post Process provider and returns its reply,
+/// without any thinking. The error is a short detail to show.
+pub async fn ask(app: &AppHandle, prompt: String, timeout: Duration) -> Result<String, String> {
     let settings = get_settings(app);
     let provider = settings
         .active_post_process_provider()
         .cloned()
         .ok_or_else(|| NO_PROVIDER.to_string())?;
     if provider.id == APPLE_INTELLIGENCE_PROVIDER_ID {
-        return Err("Apple Intelligence can't analyze a whole recording; pick another provider in Post Process settings".to_string());
+        return Err("Apple Intelligence can't write these reports; pick another provider in Post Process settings".to_string());
     }
     let model = settings
         .post_process_models
@@ -303,30 +370,24 @@ pub async fn analyze(
         .cloned()
         .unwrap_or_default();
 
-    let prompt = match kind {
-        SessionKind::Meeting => {
-            let previous = app
-                .state::<Arc<HistoryManager>>()
-                .recent_meeting_reports(entry_id, PREVIOUS_REPORTS)
-                .map_err(|e| format!("Couldn't read earlier reports: {e}"))?;
-            coach_prompt(transcript, &previous)
-        }
-        SessionKind::FriendsCall => friends_prompt(transcript),
-    };
-
     let reply = tokio::time::timeout(
-        ANALYZE_TIMEOUT,
+        timeout,
         llm_client::send_chat_completion(&provider, api_key, &model, prompt, false),
     )
     .await
-    .map_err(|_| "The AI provider didn't answer within 3 minutes".to_string())??;
-    let report = reply
+    .map_err(|_| {
+        format!(
+            "The AI provider didn't answer within {} seconds",
+            timeout.as_secs()
+        )
+    })??;
+    let text = reply
         .map(|text| strip_think_block(&text).trim().to_string())
         .unwrap_or_default();
-    if report.is_empty() {
-        return Err("The AI provider returned an empty report".to_string());
+    if text.is_empty() {
+        return Err("The AI provider returned an empty reply".to_string());
     }
-    Ok(report)
+    Ok(text)
 }
 
 #[cfg(test)]
@@ -394,6 +455,7 @@ mod tests {
     fn every_session_kind_has_its_own_source_name() {
         assert_eq!(source_name(SessionKind::Meeting), "Meeting");
         assert_eq!(source_name(SessionKind::FriendsCall), "Friends call");
+        assert_eq!(source_name(SessionKind::Practice), "Practice");
     }
 
     #[test]
