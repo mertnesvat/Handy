@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Kısayollar Secure Input tarafından engelleniyor",
     "language": "Dil",
     "autoLanguage": "Otomatik",
-    "otherLanguages": "Diğer Diller"
+    "otherLanguages": "Diğer Diller",
+    "startMeeting": "Toplantı Kaydını Başlat",
+    "stopMeeting": "Toplantı Kaydını Durdur",
+    "startFriendsCall": "Arkadaş Görüşmesi Kaydını Başlat",
+    "stopFriendsCall": "Arkadaş Görüşmesi Kaydını Durdur"
   },
   "sidebar": {
     "general": "Genel",
@@ -19,7 +23,8 @@
     "postProcessing": "Son İşlem",
     "history": "Geçmiş",
     "debug": "Hata Ayıklama",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "practice": "Pratik"
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
@@ -718,7 +723,13 @@
       "showMore": "Daha fazla göster",
       "showLess": "Daha az göster",
       "dropTitle": "Yazıya dökmek için bırakın",
-      "dropDescription": "Geçmiş'te görünecek."
+      "dropDescription": "Geçmiş'te görünecek.",
+      "meeting": "Toplantı",
+      "meetingReport": "Koç raporu",
+      "friendsCall": "Arkadaş görüşmesi",
+      "callRecap": "Görüşme özeti",
+      "practice": "Pratik",
+      "practiceFeedback": "Pratik geri bildirimi"
     },
     "debug": {
       "title": "Hata Ayıklama",
@@ -996,5 +1007,62 @@
     "learnMore": "Bu nasıl düzeltilir",
     "recorderBlocked": "Şu anda kısayol kaydedilemiyor — macOS Secure Input tuş olaylarını engelliyor. Önce Secure Input uyarısını giderin.",
     "dismiss": "Kapat"
+  },
+  "practice": {
+    "title": "Konuşma Pratiği",
+    "framework": "Çerçeve",
+    "howItWorks": "Nasıl çalışır?",
+    "topic": "Konun",
+    "newTopic": "Yeni Konu",
+    "findingTopic": "Konu aranıyor...",
+    "noProvider": "Pratik için bir yapay zekâ sağlayıcısı gerekiyor. {{advanced}} bölümünde önce {{experimental}}, sonra {{postProcessing}} seçeneğini aç. Ardından {{postProcess}} sayfasında bir sağlayıcı ve model seç.",
+    "topicFailed": "Konu alınamadı: {{error}}",
+    "start": "Konuşmaya Başla",
+    "stop": "Durdur",
+    "starting": "Başlıyor...",
+    "hint": "Bir dakika konuş ve yukarıdaki adımları izle. Süre dolunca kendiliğinden durur.",
+    "listening": "Kaydın dinleniyor...",
+    "assessing": "Geri bildirim hazırlanıyor...",
+    "feedback": "Geri bildirim",
+    "noFeedback": "Handy bu sefer geri bildirim alamadı. Nedeni bildirimde yazıyor; Geçmiş sayfasından tekrar deneyebilirsin.",
+    "busy": "Handy zaten kayıt yapıyor. Önce onu bitir.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Görüş → Gerekçe → Örnek → Görüş",
+        "when": "Fikrini söylemek ve akılda kalmasını sağlamak için kullan.",
+        "guide": "Görüş — Görüşünü tek cümleyle söyle.\nGerekçe — Neden öyle düşündüğünü anlat.\nÖrnek — Gerçek bir olay ya da kısa bir hikâye ver.\nGörüş — Bitirirken görüşünü bir kez daha söyle."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Durum → Görev → Eylem → Sonuç",
+        "when": "Yaptığın bir şeyi anlatmak için kullan.",
+        "guide": "Durum — Ne zaman ve nerede olduğunu söyle.\nGörev — Neyi yapman ya da çözmen gerekiyordu?\nEylem — Sen ne yaptın?\nSonuç — Nasıl bittiğini ve ne öğrendiğini anlat."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Ne? Yani? Şimdi ne?",
+        "steps": "Ne? → Yani? → Şimdi ne?",
+        "when": "Bir gelişmeyi ya da yaşanan bir olayı paylaşmak için kullan.",
+        "guide": "Ne? — Ne oldu, sade gerçekler.\nYani? — Bu neden önemli?\nŞimdi ne? — Şimdi ne olacak ya da ne yapılmalı?"
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Sonuç → Önemli ayrıntılar → Sonraki adım",
+        "when": "Zaman kısıtlıysa ve dinleyen önce cevabı bilmek istiyorsa kullan.",
+        "guide": "Sonuç — Önce vardığın sonucu ya da isteğini söyle.\nÖnemli ayrıntılar — Dinleyenin bilmesi gereken kadarını anlat.\nSonraki adım — Şimdi ne olacak, onlardan ne bekliyorsun?"
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Durum → Sorun → Soru → Cevap",
+        "when": "Bir sorunu ve çözümünü anlatmak için kullan.",
+        "guide": "Durum — Herkesin hemfikir olduğu arka plan.\nSorun — Neyin değiştiği ya da ters gittiği.\nSoru — Bunun akla getirdiği soru.\nCevap — Cevabın ya da çözümün."
+      },
+      "pastPresentFuture": {
+        "name": "Geçmiş, Şimdi, Gelecek",
+        "steps": "Geçmiş → Şimdi → Gelecek",
+        "when": "Durumu özetlemek ya da bir şeyin nasıl değiştiğini anlatmak için kullan.",
+        "guide": "Geçmiş — Eskiden nasıldı?\nŞimdi — Şimdi nasıl?\nGelecek — Nereye gidiyor, sen ne yapacaksın?"
+      }
+    }
   }
 }

@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Genveje blokeret af Secure Input",
     "language": "Sprog",
     "autoLanguage": "Automatisk",
-    "otherLanguages": "Andre sprog"
+    "otherLanguages": "Andre sprog",
+    "startMeeting": "Start optagelse af møde",
+    "stopMeeting": "Stop optagelse af møde",
+    "startFriendsCall": "Start optagelse af venneopkald",
+    "stopFriendsCall": "Stop optagelse af venneopkald"
   },
   "sidebar": {
     "general": "Generelt",
@@ -19,7 +23,8 @@
     "postProcessing": "Efterbehandling",
     "history": "Historik",
     "debug": "Fejlfinding",
-    "about": "Om"
+    "about": "Om",
+    "practice": "Øvelse"
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
@@ -718,7 +723,13 @@
       "showMore": "Vis mere",
       "showLess": "Vis mindre",
       "dropTitle": "Slip for at transskribere",
-      "dropDescription": "Den vises i historikken."
+      "dropDescription": "Den vises i historikken.",
+      "meeting": "Møde",
+      "meetingReport": "Coachrapport",
+      "friendsCall": "Venneopkald",
+      "callRecap": "Opkaldsresumé",
+      "practice": "Øvelse",
+      "practiceFeedback": "Feedback på øvelse"
     },
     "debug": {
       "title": "Fejlfinding",
@@ -996,5 +1007,62 @@
     "learnMore": "Sådan løser du det",
     "recorderBlocked": "Genveje kan ikke optages lige nu — macOS Secure Input blokerer tastehændelser. Løs advarslen om Secure Input først.",
     "dismiss": "Afvis"
+  },
+  "practice": {
+    "title": "Øvelse",
+    "framework": "Struktur",
+    "howItWorks": "Sådan virker det",
+    "topic": "Dit emne",
+    "newTopic": "Nyt emne",
+    "findingTopic": "Finder et emne...",
+    "noProvider": "Øvelsen kræver en AI-udbyder. Slå {{experimental}} og derefter {{postProcessing}} til under {{advanced}}. Vælg så en udbyder og en model under {{postProcess}}.",
+    "topicFailed": "Kunne ikke hente et emne: {{error}}",
+    "start": "Begynd at tale",
+    "stop": "Stop",
+    "starting": "Starter...",
+    "hint": "Tal i et minut og følg trinnene ovenfor. Det stopper af sig selv.",
+    "listening": "Lytter til optagelsen...",
+    "assessing": "Henter feedback...",
+    "feedback": "Feedback",
+    "noFeedback": "Handy kunne ikke hente feedback denne gang. Beskeden forklarer hvorfor, og du kan prøve igen fra Historik.",
+    "busy": "Handy optager allerede. Afslut det først.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Pointe → Begrundelse → Eksempel → Pointe",
+        "when": "Brug den til at give din mening, så den bliver husket.",
+        "guide": "Pointe — Sig din mening i én sætning.\nBegrundelse — Sig hvorfor du mener det.\nEksempel — Giv et rigtigt eksempel eller en kort historie.\nPointe — Sig din mening igen som afslutning."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situation → Opgave → Handling → Resultat",
+        "when": "Brug den til at fortælle om noget, du har gjort.",
+        "guide": "Situation — Hvor og hvornår det skete.\nOpgave — Hvad du skulle gøre eller løse.\nHandling — Hvad du gjorde.\nResultat — Hvordan det endte, og hvad du lærte."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Hvad? Hvad så? Hvad nu?",
+        "steps": "Hvad? → Hvad så? → Hvad nu?",
+        "when": "Brug den til at dele nyheder eller noget, der er sket.",
+        "guide": "Hvad? — Hvad der skete, de rene fakta.\nHvad så? — Hvorfor det betyder noget.\nHvad nu? — Hvad der sker nu, eller hvad man skal gøre."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Konklusion → Vigtige detaljer → Næste skridt",
+        "when": "Brug den, når tiden er knap, og lytteren har brug for svaret først.",
+        "guide": "Konklusion — Din konklusion eller anmodning, først.\nVigtige detaljer — Kun det, lytteren har brug for at vide.\nNæste skridt — Hvad der sker nu, eller hvad du har brug for fra dem."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situation → Komplikation → Spørgsmål → Svar",
+        "when": "Brug den til at forklare et problem og din løsning.",
+        "guide": "Situation — Baggrunden, som alle er enige om.\nKomplikation — Hvad der ændrede sig eller gik galt.\nSpørgsmål — Spørgsmålet, det rejser.\nSvar — Dit svar eller din løsning."
+      },
+      "pastPresentFuture": {
+        "name": "Fortid, nutid, fremtid",
+        "steps": "Fortid → Nutid → Fremtid",
+        "when": "Brug den til at opdatere andre eller beskrive, hvordan noget har ændret sig.",
+        "guide": "Fortid — Hvordan det var.\nNutid — Hvordan det er nu.\nFremtid — Hvor det er på vej hen, eller hvad du vil gøre."
+      }
+    }
   }
 }

@@ -9,14 +9,20 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { readFile } from "@tauri-apps/plugin-fs";
 import {
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
   FileAudio,
   FilePlus,
   FolderOpen,
+  GraduationCap,
+  PhoneCall,
   RotateCcw,
   Star,
   Trash2,
+  Users,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { notify } from "@/stores/noticeStore";
@@ -25,8 +31,10 @@ import {
   events,
   type HistoryEntry,
   type HistoryUpdatePayload,
+  type SessionKind,
 } from "@/bindings";
 import { useOsType } from "@/hooks/useOsType";
+import { FRAMEWORK_KEYS } from "@/lib/practice";
 import {
   useTranscriptionJobsStore,
   type ActiveJobStatus,
@@ -34,6 +42,7 @@ import {
 import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { MarkdownContent } from "../../whats-new/MarkdownContent";
 import { copyToClipboard } from "./clipboard";
 import {
   pickAndTranscribeFiles,
@@ -63,6 +72,29 @@ const IconButton: React.FC<{
 );
 
 const PAGE_SIZE = 30;
+
+// How each kind of tray session is labelled; its report shows above the
+// transcript.
+const SESSION_DISPLAY: Record<
+  SessionKind,
+  { icon: LucideIcon; label: string; report: string }
+> = {
+  meeting: {
+    icon: Users,
+    label: "settings.history.meeting",
+    report: "settings.history.meetingReport",
+  },
+  friends_call: {
+    icon: PhoneCall,
+    label: "settings.history.friendsCall",
+    report: "settings.history.callRecap",
+  },
+  practice: {
+    icon: GraduationCap,
+    label: "settings.history.practice",
+    report: "settings.history.practiceFeedback",
+  },
+};
 
 // Long text folds to this many lines until "Show more".
 const FOLDED_LINES = 4;
@@ -403,6 +435,7 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   const [cancelling, setCancelling] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
+  const [reportOpen, setReportOpen] = useState(true);
   const textRef = useRef<HTMLParagraphElement>(null);
 
   // Queued or being transcribed in the background.
@@ -412,6 +445,9 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   }, [retrying]);
   const hasTranscription = entry.transcription_text.trim().length > 0;
   const folded = hasTranscription && !retrying && !expanded;
+  const session = entry.session ? SESSION_DISPLAY[entry.session] : null;
+  // A tray session's post-processed text is its report.
+  const report = session && !retrying ? entry.post_processed_text : null;
 
   // Offer "Show more" only when the folded text is actually cut off.
   useLayoutEffect(() => {
@@ -469,13 +505,19 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
       <div className="flex justify-between items-center gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <p className="text-sm font-medium shrink-0">{formattedDate}</p>
-          {entry.source_name && (
+          {entry.source_name && !session && (
             <span
               className="flex items-center gap-1 min-w-0 text-sm text-ink-3"
               title={entry.source_name}
             >
               <FileAudio width={14} height={14} className="shrink-0" />
               <span className="truncate">{entry.source_name}</span>
+            </span>
+          )}
+          {session && (
+            <span className="flex items-center gap-1 text-sm text-ink-3">
+              <session.icon width={14} height={14} className="shrink-0" />
+              {t(session.label)}
             </span>
           )}
         </div>
@@ -533,6 +575,36 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
           </IconButton>
         </div>
       </div>
+
+      {session && report && (
+        <details
+          open={reportOpen}
+          onToggle={(e) => setReportOpen(e.currentTarget.open)}
+          className="w-full rounded-control bg-wash px-3 py-2.5"
+        >
+          <summary className="flex w-fit items-center gap-1 cursor-pointer text-xs font-medium uppercase tracking-wide text-ink-3 hover:text-text [&::-webkit-details-marker]:hidden">
+            {reportOpen ? (
+              <ChevronDown width={14} height={14} className="shrink-0" />
+            ) : (
+              <ChevronRight
+                width={14}
+                height={14}
+                className="shrink-0 rtl:rotate-180"
+              />
+            )}
+            {t(session.report)}
+          </summary>
+          <div dir="auto" className="mt-3 select-text cursor-text">
+            {entry.practice && (
+              <p className="mb-2 text-sm font-medium">
+                {t(`${FRAMEWORK_KEYS[entry.practice.framework]}.name`)} ·{" "}
+                {entry.practice.topic}
+              </p>
+            )}
+            <MarkdownContent markdown={report} />
+          </div>
+        </details>
+      )}
 
       <div className="flex flex-col items-start gap-1 pb-2">
         <p

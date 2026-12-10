@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Tastenkürzel durch Secure Input blockiert",
     "language": "Sprache",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Weitere Sprachen"
+    "otherLanguages": "Weitere Sprachen",
+    "startMeeting": "Meeting-Aufnahme starten",
+    "stopMeeting": "Meeting-Aufnahme beenden",
+    "startFriendsCall": "Freundesanruf-Aufnahme starten",
+    "stopFriendsCall": "Freundesanruf-Aufnahme beenden"
   },
   "sidebar": {
     "general": "Allgemein",
@@ -19,7 +23,8 @@
     "postProcessing": "Nachbearbeitung",
     "history": "Verlauf",
     "debug": "Debug",
-    "about": "Info"
+    "about": "Info",
+    "practice": "Üben"
   },
   "onboarding": {
     "customModelDescription": "Nicht offiziell unterstützt",
@@ -718,7 +723,13 @@
       "showMore": "Mehr anzeigen",
       "showLess": "Weniger anzeigen",
       "dropTitle": "Zum Transkribieren ablegen",
-      "dropDescription": "Es erscheint im Verlauf."
+      "dropDescription": "Es erscheint im Verlauf.",
+      "meeting": "Meeting",
+      "meetingReport": "Coach-Bericht",
+      "friendsCall": "Anruf mit Freunden",
+      "callRecap": "Anruf-Zusammenfassung",
+      "practice": "Üben",
+      "practiceFeedback": "Feedback zur Übung"
     },
     "debug": {
       "title": "Debug",
@@ -996,5 +1007,62 @@
     "learnMore": "So behebst du das",
     "recorderBlocked": "Tastenkürzel können gerade nicht aufgezeichnet werden — macOS Secure Input blockiert Tastenereignisse. Behebe zuerst die Secure-Input-Warnung.",
     "dismiss": "Ausblenden"
+  },
+  "practice": {
+    "title": "Üben",
+    "framework": "Struktur",
+    "howItWorks": "So funktioniert's",
+    "topic": "Dein Thema",
+    "newTopic": "Neues Thema",
+    "findingTopic": "Thema wird gesucht...",
+    "noProvider": "Das Training braucht einen KI-Anbieter. Schalte unter {{advanced}} zuerst {{experimental}} und dann {{postProcessing}} ein. Wähle danach unter {{postProcess}} einen Anbieter und ein Modell.",
+    "topicFailed": "Thema konnte nicht geladen werden: {{error}}",
+    "start": "Losreden",
+    "stop": "Stopp",
+    "starting": "Wird gestartet...",
+    "hint": "Sprich eine Minute und folge den Schritten oben. Es endet von selbst.",
+    "listening": "Aufnahme wird angehört...",
+    "assessing": "Feedback wird geholt...",
+    "feedback": "Feedback",
+    "noFeedback": "Handy konnte diesmal kein Feedback holen. Der Hinweis erklärt, warum, und du kannst es im Verlauf erneut versuchen.",
+    "busy": "Handy nimmt bereits auf. Beende das zuerst.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Punkt → Begründung → Beispiel → Punkt",
+        "when": "Nutze sie, um deine Meinung zu sagen und im Kopf zu bleiben.",
+        "guide": "Punkt — Sag deine Meinung in einem Satz.\nBegründung — Sag, warum du das denkst.\nBeispiel — Nenne einen echten Fall oder eine kurze Geschichte.\nPunkt — Sag zum Schluss noch einmal deine Meinung."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situation → Aufgabe → Aktion → Ergebnis",
+        "when": "Nutze sie, um von etwas zu erzählen, das du getan hast.",
+        "guide": "Situation — Wo und wann es passiert ist.\nAufgabe — Was du tun oder lösen musstest.\nAktion — Was du getan hast.\nErgebnis — Wie es ausging und was du gelernt hast."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Was? Und? Und jetzt?",
+        "steps": "Was? → Und? → Und jetzt?",
+        "when": "Nutze sie, um Neuigkeiten oder etwas Erlebtes zu teilen.",
+        "guide": "Was? — Was passiert ist, nur die Fakten.\nUnd? — Warum es wichtig ist.\nUnd jetzt? — Was als Nächstes passiert oder zu tun ist."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Kernaussage → Wichtige Details → Nächster Schritt",
+        "when": "Nutze sie, wenn die Zeit knapp ist und die Zuhörer zuerst die Antwort brauchen.",
+        "guide": "Kernaussage — Dein Fazit oder deine Bitte, zuerst.\nWichtige Details — Nur, was die Zuhörer wissen müssen.\nNächster Schritt — Was jetzt passiert oder was du von ihnen brauchst."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situation → Komplikation → Frage → Antwort",
+        "when": "Nutze sie, um ein Problem und deine Lösung zu erklären.",
+        "guide": "Situation — Der Hintergrund, über den sich alle einig sind.\nKomplikation — Was sich geändert hat oder schiefgelaufen ist.\nFrage — Die Frage, die sich daraus ergibt.\nAntwort — Deine Antwort oder Lösung."
+      },
+      "pastPresentFuture": {
+        "name": "Vergangenheit, Gegenwart, Zukunft",
+        "steps": "Vergangenheit → Gegenwart → Zukunft",
+        "when": "Nutze sie, um andere auf den neuesten Stand zu bringen oder eine Veränderung zu beschreiben.",
+        "guide": "Vergangenheit — Wie es war.\nGegenwart — Wie es jetzt ist.\nZukunft — Wohin es geht oder was du tun wirst."
+      }
+    }
   }
 }

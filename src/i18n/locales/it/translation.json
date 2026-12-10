@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Scorciatoie bloccate da Secure Input",
     "language": "Lingua",
     "autoLanguage": "Automatico",
-    "otherLanguages": "Altre lingue"
+    "otherLanguages": "Altre lingue",
+    "startMeeting": "Avvia registrazione riunione",
+    "stopMeeting": "Interrompi registrazione riunione",
+    "startFriendsCall": "Avvia registrazione chiamata con amici",
+    "stopFriendsCall": "Interrompi registrazione chiamata con amici"
   },
   "sidebar": {
     "general": "Generale",
@@ -19,7 +23,8 @@
     "postProcessing": "Post-Elaborazione",
     "history": "Cronologia",
     "debug": "Debug",
-    "about": "Informazioni"
+    "about": "Informazioni",
+    "practice": "Pratica"
   },
   "onboarding": {
     "customModelDescription": "Non ufficialmente supportato",
@@ -718,7 +723,13 @@
       "showMore": "Mostra di più",
       "showLess": "Mostra di meno",
       "dropTitle": "Rilascia per trascrivere",
-      "dropDescription": "Comparirà nella cronologia."
+      "dropDescription": "Comparirà nella cronologia.",
+      "meeting": "Riunione",
+      "meetingReport": "Report del coach",
+      "friendsCall": "Chiamata con amici",
+      "callRecap": "Riepilogo della chiamata",
+      "practice": "Pratica",
+      "practiceFeedback": "Feedback sulla pratica"
     },
     "debug": {
       "title": "Debug",
@@ -996,5 +1007,62 @@
     "learnMore": "Come risolvere",
     "recorderBlocked": "Non è possibile registrare scorciatoie in questo momento: Secure Input di macOS sta bloccando gli eventi dei tasti. Risolvi prima l'avviso di Secure Input.",
     "dismiss": "Ignora"
+  },
+  "practice": {
+    "title": "Pratica",
+    "framework": "Schema",
+    "howItWorks": "Come funziona",
+    "topic": "Il tuo argomento",
+    "newTopic": "Nuovo argomento",
+    "findingTopic": "Ricerca di un argomento...",
+    "noProvider": "La pratica richiede un fornitore di IA. In {{advanced}}, attiva {{experimental}} e poi {{postProcessing}}. Quindi scegli un fornitore e un modello in {{postProcess}}.",
+    "topicFailed": "Impossibile ottenere un argomento: {{error}}",
+    "start": "Inizia a parlare",
+    "stop": "Interrompi",
+    "starting": "Avvio...",
+    "hint": "Parla per un minuto e segui i passaggi qui sopra. Si ferma da solo.",
+    "listening": "Riascolto in corso...",
+    "assessing": "Recupero del feedback...",
+    "feedback": "Feedback",
+    "noFeedback": "Questa volta Handy non è riuscito a ottenere un feedback. La notifica ne spiega il motivo e puoi riprovare dalla Cronologia.",
+    "busy": "Handy sta già registrando. Prima finisci quella registrazione.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Punto → Motivo → Esempio → Punto",
+        "when": "Usalo per dare la tua opinione e farla ricordare.",
+        "guide": "Punto — Dì la tua opinione in una frase.\nMotivo — Dì perché la pensi così.\nEsempio — Porta un caso reale o una breve storia.\nPunto — Ripeti la tua opinione per chiudere."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situazione → Compito → Azione → Risultato",
+        "when": "Usalo per raccontare qualcosa che hai fatto.",
+        "guide": "Situazione — Dove e quando è successo.\nCompito — Cosa dovevi fare o risolvere.\nAzione — Cosa hai fatto.\nRisultato — Com'è finita e cosa hai imparato."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Cosa? E quindi? E ora?",
+        "steps": "Cosa? → E quindi? → E ora?",
+        "when": "Usalo per condividere una notizia o qualcosa che è successo.",
+        "guide": "Cosa? — Cosa è successo, i fatti semplici.\nE quindi? — Perché è importante.\nE ora? — Cosa succede dopo, o cosa fare."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Conclusione → Dettagli chiave → Prossimo passo",
+        "when": "Usalo quando c'è poco tempo e chi ascolta vuole prima la risposta.",
+        "guide": "Conclusione — La tua conclusione o richiesta, per prima.\nDettagli chiave — Solo ciò che chi ascolta deve sapere.\nProssimo passo — Cosa succede ora, o cosa ti serve da loro."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situazione → Complicazione → Domanda → Risposta",
+        "when": "Usalo per spiegare un problema e la tua soluzione.",
+        "guide": "Situazione — Il contesto su cui tutti concordano.\nComplicazione — Cosa è cambiato o è andato storto.\nDomanda — La domanda che ne nasce.\nRisposta — La tua risposta o soluzione."
+      },
+      "pastPresentFuture": {
+        "name": "Passato, presente, futuro",
+        "steps": "Passato → Presente → Futuro",
+        "when": "Usalo per aggiornare qualcuno o descrivere come è cambiato qualcosa.",
+        "guide": "Passato — Com'era.\nPresente — Com'è adesso.\nFuturo — Dove sta andando, o cosa farai."
+      }
+    }
   }
 }

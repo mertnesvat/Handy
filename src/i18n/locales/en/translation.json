@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Shortcuts blocked by Secure Input",
     "language": "Language",
     "autoLanguage": "Auto",
-    "otherLanguages": "Other Languages"
+    "otherLanguages": "Other Languages",
+    "startMeeting": "Start Meeting Recording",
+    "stopMeeting": "Stop Meeting Recording",
+    "startFriendsCall": "Start Friends Call Recording",
+    "stopFriendsCall": "Stop Friends Call Recording"
   },
   "sidebar": {
     "general": "General",
@@ -19,7 +23,8 @@
     "postProcessing": "Post Process",
     "history": "History",
     "debug": "Debug",
-    "about": "About"
+    "about": "About",
+    "practice": "Practice"
   },
   "onboarding": {
     "customModelDescription": "Not officially supported",
@@ -718,7 +723,13 @@
       "showMore": "Show more",
       "showLess": "Show less",
       "dropTitle": "Drop to transcribe",
-      "dropDescription": "It'll show up in History."
+      "dropDescription": "It'll show up in History.",
+      "meeting": "Meeting",
+      "meetingReport": "Coach report",
+      "friendsCall": "Friends call",
+      "callRecap": "Call recap",
+      "practice": "Practice",
+      "practiceFeedback": "Practice feedback"
     },
     "debug": {
       "title": "Debug",
@@ -996,5 +1007,62 @@
     "learnMore": "How to fix",
     "recorderBlocked": "Can't record shortcuts right now — macOS Secure Input is blocking key events. Resolve the Secure Input warning first.",
     "dismiss": "Dismiss"
+  },
+  "practice": {
+    "title": "Practice",
+    "framework": "Framework",
+    "howItWorks": "How it works",
+    "topic": "Your topic",
+    "newTopic": "New Topic",
+    "findingTopic": "Finding a topic...",
+    "noProvider": "Practice needs an AI provider. In {{advanced}}, turn on {{experimental}} and then {{postProcessing}}. Then pick a provider and model under {{postProcess}}.",
+    "topicFailed": "Couldn't get a topic: {{error}}",
+    "start": "Start Talking",
+    "stop": "Stop",
+    "starting": "Starting...",
+    "hint": "Talk for one minute and follow the steps above. It stops by itself.",
+    "listening": "Listening back...",
+    "assessing": "Getting feedback...",
+    "feedback": "Feedback",
+    "noFeedback": "Handy couldn't get feedback this time. The notice explains why, and you can try again from History.",
+    "busy": "Handy is already recording. Finish that first.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Point → Reason → Example → Point",
+        "when": "Use it to give your opinion and make it stick.",
+        "guide": "Point — say your view in one sentence.\nReason — say why you think so.\nExample — give a real case or a short story.\nPoint — say your view again to close."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situation → Task → Action → Result",
+        "when": "Use it to tell a story about something you did.",
+        "guide": "Situation — where and when it happened.\nTask — what you had to do or solve.\nAction — what you did.\nResult — how it ended and what you learned."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "What? So what? Now what?",
+        "steps": "What? → So what? → Now what?",
+        "when": "Use it to share news or something that happened.",
+        "guide": "What? — what happened, the plain facts.\nSo what? — why it matters.\nNow what? — what happens next, or what to do."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Bottom line → Key details → Next step",
+        "when": "Use it when time is short and the listener needs the answer first.",
+        "guide": "Bottom line — your conclusion or request, first.\nKey details — only what the listener needs to know.\nNext step — what happens now, or what you need from them."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situation → Complication → Question → Answer",
+        "when": "Use it to explain a problem and your solution.",
+        "guide": "Situation — the background everyone agrees on.\nComplication — what changed or went wrong.\nQuestion — the question that raises.\nAnswer — your answer or solution."
+      },
+      "pastPresentFuture": {
+        "name": "Past, Present, Future",
+        "steps": "Past → Present → Future",
+        "when": "Use it to catch up or describe how something has changed.",
+        "guide": "Past — how it was.\nPresent — how it is now.\nFuture — where it's going, or what you'll do."
+      }
+    }
   }
 }

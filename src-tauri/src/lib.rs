@@ -21,9 +21,11 @@ mod notices;
 mod overlay;
 mod paste_tx;
 pub mod portable;
+mod practice;
 #[cfg(target_os = "linux")]
 mod primary_selection;
 mod secure_input;
+mod session;
 mod settings;
 mod shortcut;
 mod signal_handle;
@@ -307,6 +309,13 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             }
             "copy_last_transcript" => {
                 tray::copy_last_transcript(app);
+            }
+            // The coordinator toggles it, like a dictation shortcut.
+            "start_meeting" | "stop_meeting" => {
+                signal_handle::send_transcription_input(app, "meeting", "tray");
+            }
+            "start_friends_call" | "stop_friends_call" => {
+                signal_handle::send_transcription_input(app, "friends_call", "tray");
             }
             "unload_model" => {
                 let transcription_manager = app.state::<Arc<TranscriptionManager>>();
@@ -820,6 +829,9 @@ pub fn run(cli_args: CliArgs) {
             commands::history::transcribe_file,
             commands::history::update_history_limit,
             commands::history::update_recording_retention_period,
+            practice::practice_topic,
+            practice::start_practice,
+            practice::stop_practice,
             helpers::clamshell::is_laptop,
             notices::get_active_notices,
             notices::dismiss_notice,
@@ -831,6 +843,7 @@ pub fn run(cli_args: CliArgs) {
             managers::transcription::StreamTextEvent,
             managers::transcription::StreamPhaseEvent,
             transcription_coordinator::RecordingStateEvent,
+            practice::PracticeState,
             actions::TranscriptionCompleteEvent,
             notices::NoticesChanged,
         ]);

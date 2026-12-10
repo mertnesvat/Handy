@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Phím tắt bị Secure Input chặn",
     "language": "Ngôn ngữ",
     "autoLanguage": "Tự động",
-    "otherLanguages": "Ngôn ngữ khác"
+    "otherLanguages": "Ngôn ngữ khác",
+    "startMeeting": "Bắt đầu ghi âm cuộc họp",
+    "stopMeeting": "Dừng ghi âm cuộc họp",
+    "startFriendsCall": "Bắt đầu ghi âm cuộc gọi với bạn bè",
+    "stopFriendsCall": "Dừng ghi âm cuộc gọi với bạn bè"
   },
   "sidebar": {
     "general": "Chung",
@@ -19,7 +23,8 @@
     "postProcessing": "Xử lý sau",
     "history": "Lịch sử",
     "debug": "Gỡ lỗi",
-    "about": "Giới thiệu"
+    "about": "Giới thiệu",
+    "practice": "Luyện nói"
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
@@ -718,7 +723,13 @@
       "showMore": "Xem thêm",
       "showLess": "Thu gọn",
       "dropTitle": "Thả để chép lời",
-      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử."
+      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử.",
+      "meeting": "Cuộc họp",
+      "meetingReport": "Báo cáo của huấn luyện viên",
+      "friendsCall": "Cuộc gọi với bạn bè",
+      "callRecap": "Tóm tắt cuộc gọi",
+      "practice": "Luyện nói",
+      "practiceFeedback": "Nhận xét luyện nói"
     },
     "debug": {
       "title": "Gỡ lỗi",
@@ -996,5 +1007,62 @@
     "learnMore": "Cách khắc phục",
     "recorderBlocked": "Hiện không thể ghi phím tắt — Secure Input của macOS đang chặn các sự kiện phím. Hãy xử lý cảnh báo Secure Input trước.",
     "dismiss": "Bỏ qua"
+  },
+  "practice": {
+    "title": "Luyện nói",
+    "framework": "Khung nói",
+    "howItWorks": "Cách hoạt động",
+    "topic": "Chủ đề của bạn",
+    "newTopic": "Chủ đề mới",
+    "findingTopic": "Đang tìm chủ đề...",
+    "noProvider": "Luyện tập cần một nhà cung cấp AI. Trong {{advanced}}, bật {{experimental}} rồi bật {{postProcessing}}. Sau đó chọn nhà cung cấp và mô hình trong {{postProcess}}.",
+    "topicFailed": "Không lấy được chủ đề: {{error}}",
+    "start": "Bắt đầu nói",
+    "stop": "Dừng",
+    "starting": "Đang bắt đầu...",
+    "hint": "Nói trong một phút theo các bước ở trên. Tự động dừng khi hết giờ.",
+    "listening": "Đang nghe lại...",
+    "assessing": "Đang lấy nhận xét...",
+    "feedback": "Nhận xét",
+    "noFeedback": "Lần này Handy không lấy được nhận xét. Thông báo sẽ cho biết lý do, và bạn có thể thử lại từ Lịch sử.",
+    "busy": "Handy đang ghi âm rồi. Hãy kết thúc phần đó trước.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Quan điểm → Lý do → Ví dụ → Quan điểm",
+        "when": "Dùng để nêu ý kiến và khiến người nghe nhớ.",
+        "guide": "Quan điểm — Nói quan điểm của bạn trong một câu.\nLý do — Nói vì sao bạn nghĩ vậy.\nVí dụ — Đưa một ví dụ thật hoặc câu chuyện ngắn.\nQuan điểm — Nhắc lại quan điểm để kết thúc."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Tình huống → Nhiệm vụ → Hành động → Kết quả",
+        "when": "Dùng để kể về điều bạn đã làm.",
+        "guide": "Tình huống — Xảy ra ở đâu, khi nào.\nNhiệm vụ — Bạn cần làm hoặc giải quyết gì.\nHành động — Bạn đã làm gì.\nKết quả — Kết thúc ra sao và bạn học được gì."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Gì? Rồi sao? Giờ sao?",
+        "steps": "Gì? → Rồi sao? → Giờ sao?",
+        "when": "Dùng để chia sẻ tin tức hoặc chuyện vừa xảy ra.",
+        "guide": "Gì? — Chuyện gì đã xảy ra, chỉ nêu sự thật.\nRồi sao? — Vì sao điều đó quan trọng.\nGiờ sao? — Tiếp theo sẽ ra sao, hoặc nên làm gì."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Kết luận → Chi tiết chính → Bước tiếp theo",
+        "when": "Dùng khi ít thời gian và người nghe muốn biết đáp án trước.",
+        "guide": "Kết luận — Nói kết luận hoặc yêu cầu trước.\nChi tiết chính — Chỉ nói điều người nghe cần biết.\nBước tiếp theo — Giờ sẽ ra sao, hoặc bạn cần gì từ họ."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Bối cảnh → Vướng mắc → Câu hỏi → Câu trả lời",
+        "when": "Dùng để giải thích một vấn đề và giải pháp của bạn.",
+        "guide": "Bối cảnh — Bối cảnh mà ai cũng đồng ý.\nVướng mắc — Điều gì thay đổi hoặc trục trặc.\nCâu hỏi — Câu hỏi được đặt ra từ đó.\nCâu trả lời — Câu trả lời hoặc giải pháp của bạn."
+      },
+      "pastPresentFuture": {
+        "name": "Quá khứ, hiện tại, tương lai",
+        "steps": "Quá khứ → Hiện tại → Tương lai",
+        "when": "Dùng để cập nhật tình hình hoặc kể điều gì đã thay đổi.",
+        "guide": "Quá khứ — Trước đây như thế nào.\nHiện tại — Bây giờ như thế nào.\nTương lai — Sắp tới ra sao, hoặc bạn sẽ làm gì."
+      }
+    }
   }
 }

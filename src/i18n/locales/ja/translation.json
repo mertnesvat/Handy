@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Secure Input でショートカットがブロック中",
     "language": "言語",
     "autoLanguage": "自動",
-    "otherLanguages": "その他の言語"
+    "otherLanguages": "その他の言語",
+    "startMeeting": "会議の録音を開始",
+    "stopMeeting": "会議の録音を停止",
+    "startFriendsCall": "友だちとの通話の録音を開始",
+    "stopFriendsCall": "友だちとの通話の録音を停止"
   },
   "sidebar": {
     "general": "一般",
@@ -19,7 +23,8 @@
     "postProcessing": "後処理",
     "history": "履歴",
     "debug": "デバッグ",
-    "about": "概要"
+    "about": "概要",
+    "practice": "練習"
   },
   "onboarding": {
     "customModelDescription": "公式サポート対象外",
@@ -718,7 +723,13 @@
       "showMore": "もっと見る",
       "showLess": "閉じる",
       "dropTitle": "ドロップして文字起こし",
-      "dropDescription": "履歴に表示されます。"
+      "dropDescription": "履歴に表示されます。",
+      "meeting": "会議",
+      "meetingReport": "コーチのレポート",
+      "friendsCall": "友だちとの通話",
+      "callRecap": "通話のまとめ",
+      "practice": "練習",
+      "practiceFeedback": "練習のフィードバック"
     },
     "debug": {
       "title": "デバッグ",
@@ -996,5 +1007,62 @@
     "learnMore": "解決方法",
     "recorderBlocked": "現在ショートカットを記録できません。macOS の Secure Input がキーイベントをブロックしています。先に Secure Input の警告を解消してください。",
     "dismiss": "閉じる"
+  },
+  "practice": {
+    "title": "スピーチ練習",
+    "framework": "フレームワーク",
+    "howItWorks": "使い方",
+    "topic": "お題",
+    "newTopic": "新しいお題",
+    "findingTopic": "お題を探しています…",
+    "noProvider": "練習にはAIプロバイダーが必要です。{{advanced}}で{{experimental}}をオンにしてから{{postProcessing}}をオンにし、{{postProcess}}でプロバイダーとモデルを選んでください。",
+    "topicFailed": "お題を取得できませんでした: {{error}}",
+    "start": "話し始める",
+    "stop": "停止",
+    "starting": "開始中…",
+    "hint": "1分間、上のステップに沿って話しましょう。自動で止まります。",
+    "listening": "録音を確認中…",
+    "assessing": "フィードバックを作成中…",
+    "feedback": "フィードバック",
+    "noFeedback": "今回はフィードバックを取得できませんでした。理由は通知に表示されています。履歴からもう一度試せます。",
+    "busy": "Handyはすでに録音中です。先にそちらを終えてください。",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "結論 → 理由 → 例 → 結論",
+        "when": "意見を伝えて、印象に残したいときに。",
+        "guide": "結論 — 考えを一言で伝える。\n理由 — そう考える理由を話す。\n例 — 実際の例や短い話を挙げる。\n結論 — 最後にもう一度、結論を言う。"
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "状況 → 課題 → 行動 → 結果",
+        "when": "自分がやったことを話すときに。",
+        "guide": "状況 — いつ、どこでの出来事か。\n課題 — 何をする、何を解決する必要があったか。\n行動 — 自分が何をしたか。\n結果 — どうなったか、何を学んだか。"
+      },
+      "whatSoWhatNowWhat": {
+        "name": "何が？ だから何？ これからどうする？",
+        "steps": "何が？ → だから何？ → これからどうする？",
+        "when": "ニュースや出来事を共有するときに。",
+        "guide": "何が？ — 何が起きたか、事実をそのまま。\nだから何？ — なぜ大事なのか。\nこれからどうする？ — 次に何が起きるか、何をすべきか。"
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "結論 → 要点 → 次のステップ",
+        "when": "時間がなく、聞き手が先に答えを知りたいときに。",
+        "guide": "結論 — 結論や依頼を最初に言う。\n要点 — 聞き手に必要なことだけ話す。\n次のステップ — これからどうなるか、相手に何をしてほしいか。"
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "状況 → 複雑化 → 問い → 答え",
+        "when": "問題とその解決策を説明するときに。",
+        "guide": "状況 — みんなが認める背景。\n複雑化 — 何が変わった、何がうまくいかなくなったか。\n問い — そこから生まれる問い。\n答え — あなたの答えや解決策。"
+      },
+      "pastPresentFuture": {
+        "name": "過去・現在・未来",
+        "steps": "過去 → 現在 → 未来",
+        "when": "近況を伝えたり、変化を説明したりするときに。",
+        "guide": "過去 — 以前はどうだったか。\n現在 — 今はどうか。\n未来 — これからどうなるか、何をするか。"
+      }
+    }
   }
 }

@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Kortkommandon blockeras av Secure Input",
     "language": "Språk",
     "autoLanguage": "Automatiskt",
-    "otherLanguages": "Andra språk"
+    "otherLanguages": "Andra språk",
+    "startMeeting": "Starta mötesinspelning",
+    "stopMeeting": "Stoppa mötesinspelning",
+    "startFriendsCall": "Starta inspelning av vänsamtal",
+    "stopFriendsCall": "Stoppa inspelning av vänsamtal"
   },
   "sidebar": {
     "general": "Allmänt",
@@ -19,7 +23,8 @@
     "postProcessing": "Efterbearbetning",
     "history": "Historik",
     "debug": "Felsökning",
-    "about": "Om"
+    "about": "Om",
+    "practice": "Öva"
   },
   "onboarding": {
     "customModelDescription": "Stöds inte officiellt",
@@ -718,7 +723,13 @@
       "showMore": "Visa mer",
       "showLess": "Visa mindre",
       "dropTitle": "Släpp för att transkribera",
-      "dropDescription": "Den visas i historiken."
+      "dropDescription": "Den visas i historiken.",
+      "meeting": "Möte",
+      "meetingReport": "Coachrapport",
+      "friendsCall": "Samtal med vänner",
+      "callRecap": "Sammanfattning av samtalet",
+      "practice": "Övning",
+      "practiceFeedback": "Övningsfeedback"
     },
     "debug": {
       "title": "Felsökning",
@@ -996,5 +1007,62 @@
     "learnMore": "Så här löser du det",
     "recorderBlocked": "Det går inte att spela in kortkommandon just nu — macOS Secure Input blockerar tangenthändelser. Lös varningen om Secure Input först.",
     "dismiss": "Avfärda"
+  },
+  "practice": {
+    "title": "Talövning",
+    "framework": "Struktur",
+    "howItWorks": "Så fungerar det",
+    "topic": "Ditt ämne",
+    "newTopic": "Nytt ämne",
+    "findingTopic": "Letar efter ett ämne...",
+    "noProvider": "Övningen behöver en AI-leverantör. Slå på {{experimental}} och sedan {{postProcessing}} under {{advanced}}. Välj sedan en leverantör och en modell under {{postProcess}}.",
+    "topicFailed": "Kunde inte hämta ett ämne: {{error}}",
+    "start": "Börja prata",
+    "stop": "Stopp",
+    "starting": "Startar...",
+    "hint": "Prata i en minut och följ stegen ovan. Det stoppar av sig självt.",
+    "listening": "Lyssnar igenom...",
+    "assessing": "Hämtar feedback...",
+    "feedback": "Feedback",
+    "noFeedback": "Handy kunde inte få feedback den här gången. Aviseringen förklarar varför, och du kan försöka igen från Historik.",
+    "busy": "Handy spelar redan in. Avsluta det först.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Poäng → Skäl → Exempel → Poäng",
+        "when": "Använd det för att ge din åsikt och få den att fastna.",
+        "guide": "Poäng — Säg din åsikt i en mening.\nSkäl — Säg varför du tycker så.\nExempel — Ge ett verkligt fall eller en kort historia.\nPoäng — Upprepa din åsikt för att avsluta."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situation → Uppgift → Handling → Resultat",
+        "when": "Använd det för att berätta om något du gjort.",
+        "guide": "Situation — Var och när det hände.\nUppgift — Vad du behövde göra eller lösa.\nHandling — Vad du gjorde.\nResultat — Hur det slutade och vad du lärde dig."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Vad? Än sen då? Vad nu?",
+        "steps": "Vad? → Än sen då? → Vad nu?",
+        "when": "Använd det för att dela nyheter eller något som hänt.",
+        "guide": "Vad? — Vad som hände, bara fakta.\nÄn sen då? — Varför det spelar roll.\nVad nu? — Vad som händer sedan, eller vad man bör göra."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Slutsats → Viktiga detaljer → Nästa steg",
+        "when": "Använd det när tiden är knapp och lyssnaren vill ha svaret först.",
+        "guide": "Slutsats — Din slutsats eller önskan, först.\nViktiga detaljer — Bara det lyssnaren behöver veta.\nNästa steg — Vad som händer nu, eller vad du behöver av dem."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situation → Komplikation → Fråga → Svar",
+        "when": "Använd det för att förklara ett problem och din lösning.",
+        "guide": "Situation — Bakgrunden som alla är överens om.\nKomplikation — Vad som ändrades eller gick fel.\nFråga — Frågan som det väcker.\nSvar — Ditt svar eller din lösning."
+      },
+      "pastPresentFuture": {
+        "name": "Dåtid, nutid, framtid",
+        "steps": "Dåtid → Nutid → Framtid",
+        "when": "Använd det för att uppdatera någon eller visa hur något förändrats.",
+        "guide": "Dåtid — Hur det var.\nNutid — Hur det är nu.\nFramtid — Vart det är på väg, eller vad du ska göra."
+      }
+    }
   }
 }

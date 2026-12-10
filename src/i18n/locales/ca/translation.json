@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ Dreceres blocades per l'entrada segura",
     "language": "Llengua",
     "autoLanguage": "Automàtica",
-    "otherLanguages": "Altres llengües"
+    "otherLanguages": "Altres llengües",
+    "startMeeting": "Inicia l'enregistrament de la reunió",
+    "stopMeeting": "Atura l'enregistrament de la reunió",
+    "startFriendsCall": "Inicia l'enregistrament de la trucada amb amics",
+    "stopFriendsCall": "Atura l'enregistrament de la trucada amb amics"
   },
   "sidebar": {
     "general": "General",
@@ -19,7 +23,8 @@
     "postProcessing": "Postprocessament",
     "history": "Historial",
     "debug": "Depuració",
-    "about": "Quant a"
+    "about": "Quant a",
+    "practice": "Pràctica"
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
@@ -718,7 +723,13 @@
       "showMore": "Mostra'n més",
       "showLess": "Mostra'n menys",
       "dropTitle": "Deixa anar per transcriure",
-      "dropDescription": "Apareixerà a l'historial."
+      "dropDescription": "Apareixerà a l'historial.",
+      "meeting": "Reunió",
+      "meetingReport": "Informe del coach",
+      "friendsCall": "Trucada amb amics",
+      "callRecap": "Resum de la trucada",
+      "practice": "Pràctica",
+      "practiceFeedback": "Comentaris de la pràctica"
     },
     "debug": {
       "title": "Depuració",
@@ -996,5 +1007,62 @@
     "learnMore": "Com es resol",
     "recorderBlocked": "Ara no se'n poden enregistrar dreceres: l'entrada segura del macOS bloca els esdeveniments de tecla. Resol primer l'avís d'entrada segura.",
     "dismiss": "Descarta"
+  },
+  "practice": {
+    "title": "Pràctica",
+    "framework": "Estructura",
+    "howItWorks": "Com funciona",
+    "topic": "El teu tema",
+    "newTopic": "Tema nou",
+    "findingTopic": "S'està cercant un tema...",
+    "noProvider": "La pràctica necessita un proveïdor d'IA. A {{advanced}}, activa {{experimental}} i després {{postProcessing}}. Després tria un proveïdor i un model a {{postProcess}}.",
+    "topicFailed": "No s'ha pogut obtenir un tema: {{error}}",
+    "start": "Comença a parlar",
+    "stop": "Atura",
+    "starting": "S'està iniciant...",
+    "hint": "Parla durant un minut i segueix els passos de dalt. S'atura sol.",
+    "listening": "S'està escoltant la gravació...",
+    "assessing": "S'estan obtenint comentaris...",
+    "feedback": "Comentaris",
+    "noFeedback": "Handy no ha pogut obtenir comentaris aquesta vegada. L'avís n'explica el motiu, i pots tornar-ho a provar des de l'Historial.",
+    "busy": "Handy ja està gravant. Acaba això primer.",
+    "frameworks": {
+      "prep": {
+        "name": "PREP",
+        "steps": "Punt → Motiu → Exemple → Punt",
+        "when": "Fes-la servir per donar la teva opinió i que es recordi.",
+        "guide": "Punt — Digues la teva opinió en una frase.\nMotiu — Digues per què ho penses.\nExemple — Posa un cas real o una història breu.\nPunt — Repeteix la teva opinió per tancar."
+      },
+      "star": {
+        "name": "STAR",
+        "steps": "Situació → Tasca → Acció → Resultat",
+        "when": "Fes-la servir per explicar alguna cosa que vas fer.",
+        "guide": "Situació — On i quan va passar.\nTasca — Què havies de fer o resoldre.\nAcció — Què vas fer.\nResultat — Com va acabar i què vas aprendre."
+      },
+      "whatSoWhatNowWhat": {
+        "name": "Què? I què? I ara què?",
+        "steps": "Què? → I què? → I ara què?",
+        "when": "Fes-la servir per compartir una notícia o una cosa que ha passat.",
+        "guide": "Què? — Què ha passat, els fets tal qual.\nI què? — Per què importa.\nI ara què? — Què passa després, o què cal fer."
+      },
+      "bluf": {
+        "name": "BLUF",
+        "steps": "Conclusió → Detalls clau → Pas següent",
+        "when": "Fes-la servir quan hi ha poc temps i qui t'escolta necessita la resposta primer.",
+        "guide": "Conclusió — La teva conclusió o petició, primer.\nDetalls clau — Només el que cal que sàpiga qui t'escolta.\nPas següent — Què passa ara, o què necessites d'ells."
+      },
+      "scqa": {
+        "name": "SCQA",
+        "steps": "Situació → Complicació → Pregunta → Resposta",
+        "when": "Fes-la servir per explicar un problema i la teva solució.",
+        "guide": "Situació — El context en què tothom està d'acord.\nComplicació — Què ha canviat o ha anat malament.\nPregunta — La pregunta que això planteja.\nResposta — La teva resposta o solució."
+      },
+      "pastPresentFuture": {
+        "name": "Passat, present, futur",
+        "steps": "Passat → Present → Futur",
+        "when": "Fes-la servir per posar algú al dia o descriure com ha canviat alguna cosa.",
+        "guide": "Passat — Com era.\nPresent — Com és ara.\nFutur — Cap a on va, o què faràs."
+      }
+    }
   }
 }

@@ -11,6 +11,7 @@ use tauri::AppHandle;
 use tauri_specta::Event;
 
 use crate::language_detection::{LanguageDecision, LanguageSource};
+use crate::practice::PracticeSetup;
 
 /// Database migrations for transcription history.
 /// Each migration is applied in order. The library tracks which migrations
@@ -37,12 +38,53 @@ static MIGRATIONS: &[M] = &[
 
 /// Nullable columns added outside [`MIGRATIONS`]; see
 /// [`HistoryManager::apply_migrations`].
-const ADDED_COLUMNS: &[&str] = &["source_name", "language", "language_source"];
+const ADDED_COLUMNS: &[&str] = &[
+    "source_name",
+    "language",
+    "language_source",
+    "session",
+    "practice",
+];
+
+/// A dictation: not a transcribed file and not a recorded session. Only
+/// dictations count toward retention and the "last transcript".
+const DICTATION: &str = "source_name IS NULL AND session IS NULL";
 
 /// Every column a [`HistoryEntry`] is read from.
 const ENTRY_COLUMNS: &str = "id, file_name, timestamp, saved, title, transcription_text, \
     post_processed_text, post_process_prompt, post_process_requested, source_name, language, \
-    language_source";
+    language_source, session, practice";
+
+/// A long recording started from the tray rather than a dictation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum SessionKind {
+    /// A meeting, analyzed by the speaking coach.
+    Meeting,
+    /// A call with friends on speaker, recapped for fun.
+    FriendsCall,
+    /// A one-minute talk from the Practice page, assessed against a
+    /// speaking framework.
+    Practice,
+}
+
+impl SessionKind {
+    /// How it is stored in history.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Meeting => "meeting",
+            Self::FriendsCall => "friends_call",
+            Self::Practice => "practice",
+        }
+    }
+
+    /// Reads [`as_str`](Self::as_str); `None` for anything else.
+    pub fn parse(value: &str) -> Option<Self> {
+        [Self::Meeting, Self::FriendsCall, Self::Practice]
+            .into_iter()
+            .find(|kind| kind.as_str() == value)
+    }
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize, Type)]
 pub struct PaginatedHistory {
@@ -81,6 +123,10 @@ pub struct HistoryEntry {
     pub language: Option<String>,
     /// How that language was chosen; `None` before it was recorded.
     pub language_source: Option<LanguageSource>,
+    /// The recorded session this entry is; `None` for a dictation or a file.
+    pub session: Option<SessionKind>,
+    /// What a practice was asked to do; `None` for anything else.
+    pub practice: Option<PracticeSetup>,
 }
 
 pub struct HistoryManager {
@@ -272,6 +318,14 @@ impl HistoryManager {
                 .get::<_, Option<String>>("language_source")?
                 .as_deref()
                 .and_then(LanguageSource::parse),
+            session: row
+                .get::<_, Option<String>>("session")?
+                .as_deref()
+                .and_then(SessionKind::parse),
+            practice: row
+                .get::<_, Option<String>>("practice")?
+                .as_deref()
+                .and_then(PracticeSetup::from_json),
         })
     }
 
@@ -304,6 +358,8 @@ impl HistoryManager {
             source_name: None,
             language,
             language_source,
+            session: None,
+            practice: None,
         })?;
 
         self.cleanup_old_entries()?;
@@ -311,10 +367,17 @@ impl HistoryManager {
         Ok(entry)
     }
 
-    /// Save the entry for a file whose audio is already at `file_name`.
-    /// Retention never removes it (only deleting it does); never
-    /// post-processed.
-    pub fn save_file_entry(&self, file_name: String, source_name: String) -> Result<HistoryEntry> {
+    /// Save the entry for a file or a recorded session whose audio is
+    /// already at `file_name`. Retention never removes it (only deleting it
+    /// does). Its source name is required: older Handy builds sharing this
+    /// database spare only entries that have one.
+    pub fn save_file_entry(
+        &self,
+        file_name: String,
+        source_name: String,
+        session: Option<SessionKind>,
+        practice: Option<PracticeSetup>,
+    ) -> Result<HistoryEntry> {
         self.insert_entry(HistoryEntry {
             id: 0,
             file_name,
@@ -328,6 +391,8 @@ impl HistoryManager {
             source_name: Some(source_name),
             language: None,
             language_source: None,
+            session,
+            practice,
         })
     }
 
@@ -348,8 +413,10 @@ impl HistoryManager {
                 post_process_requested,
                 source_name,
                 language,
-                language_source
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+                language_source,
+                session,
+                practice
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
             params![
                 &entry.file_name,
                 entry.timestamp,
@@ -362,6 +429,8 @@ impl HistoryManager {
                 &entry.source_name,
                 &entry.language,
                 entry.language_source.map(LanguageSource::as_str),
+                entry.session.map(SessionKind::as_str),
+                entry.practice.as_ref().and_then(PracticeSetup::to_json),
             ],
         )?;
         entry.id = conn.last_insert_rowid();
@@ -487,9 +556,9 @@ impl HistoryManager {
 
         // Unsaved dictations, newest first. Transcribed files are only ever
         // deleted explicitly, and don't count toward the limit.
-        let mut stmt = conn.prepare(
-            "SELECT id, file_name FROM transcription_history WHERE saved = 0 AND source_name IS NULL ORDER BY timestamp DESC"
-        )?;
+        let mut stmt = conn.prepare(&format!(
+            "SELECT id, file_name FROM transcription_history WHERE saved = 0 AND {DICTATION} ORDER BY timestamp DESC"
+        ))?;
 
         let rows = stmt.query_map([], |row| {
             Ok((row.get::<_, i64>("id")?, row.get::<_, String>("file_name")?))
@@ -529,9 +598,9 @@ impl HistoryManager {
 
         // Unsaved dictations older than the cutoff; transcribed files are only
         // ever deleted explicitly.
-        let mut stmt = conn.prepare(
-            "SELECT id, file_name FROM transcription_history WHERE saved = 0 AND source_name IS NULL AND timestamp < ?1",
-        )?;
+        let mut stmt = conn.prepare(&format!(
+            "SELECT id, file_name FROM transcription_history WHERE saved = 0 AND {DICTATION} AND timestamp < ?1",
+        ))?;
 
         let rows = stmt.query_map(params![cutoff_timestamp], |row| {
             Ok((row.get::<_, i64>("id")?, row.get::<_, String>("file_name")?))
@@ -635,13 +704,40 @@ impl HistoryManager {
         let mut stmt = conn.prepare(&format!(
             "SELECT {ENTRY_COLUMNS}
              FROM transcription_history
-             WHERE transcription_text != '' AND source_name IS NULL
+             WHERE transcription_text != '' AND {DICTATION}
              ORDER BY timestamp DESC
              LIMIT 1"
         ))?;
 
         let entry = stmt.query_row([], Self::map_history_entry).optional()?;
         Ok(entry)
+    }
+
+    /// The coach reports of up to `limit` meetings other than `exclude_id`,
+    /// newest first, for spotting mistakes that keep coming back.
+    pub fn recent_meeting_reports(&self, exclude_id: i64, limit: usize) -> Result<Vec<String>> {
+        let conn = self.get_connection()?;
+        Self::recent_meeting_reports_with_conn(&conn, exclude_id, limit)
+    }
+
+    fn recent_meeting_reports_with_conn(
+        conn: &Connection,
+        exclude_id: i64,
+        limit: usize,
+    ) -> Result<Vec<String>> {
+        let mut stmt = conn.prepare(
+            "SELECT post_processed_text FROM transcription_history
+             WHERE session = ?1 AND id != ?2 AND post_processed_text != ''
+             ORDER BY timestamp DESC
+             LIMIT ?3",
+        )?;
+        let reports = stmt
+            .query_map(
+                params![SessionKind::Meeting.as_str(), exclude_id, limit as i64],
+                |row| row.get(0),
+            )?
+            .collect::<std::result::Result<Vec<String>, _>>()?;
+        Ok(reports)
     }
 
     pub async fn toggle_saved_status(&self, id: i64) -> Result<()> {
@@ -733,6 +829,7 @@ impl HistoryManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::practice::PracticeFramework;
     use rusqlite::{params, Connection};
 
     fn setup_conn() -> Connection {
@@ -750,7 +847,9 @@ mod tests {
                 post_process_requested BOOLEAN NOT NULL DEFAULT 0,
                 source_name TEXT,
                 language TEXT,
-                language_source TEXT
+                language_source TEXT,
+                session TEXT,
+                practice TEXT
             );",
         )
         .expect("create transcription_history table");
@@ -894,5 +993,108 @@ mod tests {
             .expect("completed entry exists");
 
         assert_eq!(entry.transcription_text, "dictated");
+    }
+
+    fn insert_meeting(conn: &Connection, timestamp: i64, text: &str, report: Option<&str>) -> i64 {
+        conn.execute(
+            "INSERT INTO transcription_history (file_name, timestamp, title, transcription_text, post_processed_text, session)
+             VALUES ('handy-meeting.wav', ?1, 'meeting', ?2, ?3, 'meeting')",
+            params![timestamp, text, report],
+        )
+        .expect("insert meeting entry");
+        conn.last_insert_rowid()
+    }
+
+    #[test]
+    fn get_latest_completed_entry_skips_meetings() {
+        let conn = setup_conn();
+        insert_entry(&conn, 100, "dictated", None);
+        insert_meeting(&conn, 200, "what I said in the meeting", None);
+
+        let entry = HistoryManager::get_latest_completed_entry_with_conn(&conn)
+            .expect("fetch latest completed entry")
+            .expect("completed entry exists");
+
+        assert_eq!(entry.transcription_text, "dictated");
+    }
+
+    #[test]
+    fn reads_the_session() {
+        let conn = setup_conn();
+        insert_meeting(&conn, 100, "said", None);
+        let entry = HistoryManager::get_latest_entry_with_conn(&conn)
+            .unwrap()
+            .unwrap();
+        assert_eq!(entry.session, Some(SessionKind::Meeting));
+    }
+
+    #[test]
+    fn session_kind_round_trips() {
+        for kind in [
+            SessionKind::Meeting,
+            SessionKind::FriendsCall,
+            SessionKind::Practice,
+        ] {
+            assert_eq!(SessionKind::parse(kind.as_str()), Some(kind));
+        }
+        assert_eq!(SessionKind::FriendsCall.as_str(), "friends_call");
+        assert_eq!(SessionKind::Practice.as_str(), "practice");
+    }
+
+    fn insert_practice(conn: &Connection, practice: &str) {
+        conn.execute(
+            "INSERT INTO transcription_history (file_name, timestamp, title, transcription_text, source_name, session, practice)
+             VALUES ('handy-file-1.wav', 100, 'practice', '', 'Practice', 'practice', ?1)",
+            params![practice],
+        )
+        .expect("insert practice entry");
+    }
+
+    #[test]
+    fn reads_the_practice_setup() {
+        let conn = setup_conn();
+        insert_practice(
+            &conn,
+            r#"{"framework":"star","topic":"A time you got lost"}"#,
+        );
+        let entry = HistoryManager::get_latest_entry_with_conn(&conn)
+            .unwrap()
+            .unwrap();
+        assert_eq!(entry.session, Some(SessionKind::Practice));
+        assert_eq!(
+            entry.practice,
+            Some(PracticeSetup {
+                framework: PracticeFramework::Star,
+                topic: "A time you got lost".to_string(),
+            })
+        );
+    }
+
+    #[test]
+    fn a_broken_practice_value_reads_as_none() {
+        let conn = setup_conn();
+        insert_practice(&conn, "not json");
+        let entry = HistoryManager::get_latest_entry_with_conn(&conn)
+            .unwrap()
+            .unwrap();
+        assert_eq!(entry.practice, None);
+    }
+
+    #[test]
+    fn recent_meeting_reports_lists_newest_first_and_skips_the_current_one() {
+        let conn = setup_conn();
+        insert_meeting(&conn, 100, "a", Some("report 1"));
+        insert_meeting(&conn, 200, "b", None);
+        insert_meeting(&conn, 300, "c", Some("report 3"));
+        insert_entry(&conn, 400, "dictated", Some("not a report"));
+        let current = insert_meeting(&conn, 500, "d", Some("report 5"));
+
+        let reports = HistoryManager::recent_meeting_reports_with_conn(&conn, current, 5)
+            .expect("read reports");
+
+        assert_eq!(
+            reports,
+            vec!["report 3".to_string(), "report 1".to_string()]
+        );
     }
 }
